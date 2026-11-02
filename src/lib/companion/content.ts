@@ -1,3 +1,4 @@
+import { organizationId } from "@/config/structured-data";
 import { siteConfig } from "@/config/site";
 
 export const companionPageMeta = {
@@ -212,6 +213,7 @@ export function companionStructuredData() {
     operatingSystem: "Windows, macOS, Linux",
     url: pageUrl,
     description: companionPageMeta.description,
+    publisher: { "@id": organizationId },
     offers: {
       "@type": "Offer",
       price: "0",

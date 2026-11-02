@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { brand } from "@/config/brand";
@@ -17,6 +18,10 @@ import { CompareSection } from "@/components/marketing/CompareSection";
 import { ConversationSection } from "@/components/marketing/ConversationSection";
 import { CtaSection } from "@/components/marketing/CtaSection";
 import { FooterSection } from "@/components/marketing/FooterSection";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default function MarketingHomePage() {
   return (
