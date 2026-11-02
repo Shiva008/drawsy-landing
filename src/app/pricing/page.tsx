@@ -10,7 +10,6 @@ export const metadata: Metadata = {
   description:
     "Drawsy pricing: Free local work, or Pro cloud sync from $6.90/month and $69/year. Pay securely with Razorpay.",
   robots: { index: true, follow: true },
-  alternates: { canonical: "/pricing" },
 };
 
 export default function PricingPage() {

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { CompanionPage } from "@/components/companion/CompanionPage";
-import { workspaceSiteName } from "@/config/structured-data";
 import {
   companionPageMeta,
   companionStructuredData,
@@ -16,8 +15,6 @@ export const metadata: Metadata = {
     title: companionPageMeta.title,
     description: companionPageMeta.description,
     url: "/companion",
-    // This page sets its own openGraph, which replaces the layout object.
-    siteName: workspaceSiteName,
     type: "website",
   },
   twitter: {
