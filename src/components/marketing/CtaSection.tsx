@@ -1,9 +1,17 @@
 import Link from "next/link";
 import { brand } from "@/config/brand";
 import { authConfig } from "@/config/auth";
+import { siteConfig } from "@/config/site";
 
-/** Frame 26 — Ready to see it differently? (1360×360 @ ~14043) */
+const CTA_LINKS = [
+  { label: "Contact Us", href: `mailto:${siteConfig.email}` },
+  { label: "Pricing", href: "/pricing" },
+  { label: "Companion", href: "/companion" },
+  { label: "Terms & Conditions", href: "/terms" },
+  { label: "Privacy Policy", href: "/privacy" },
+] as const;
 
+/** Frame 26 — 1360×445, links in Frame 137. */
 export function CtaSection() {
   return (
     <section
@@ -25,6 +33,13 @@ export function CtaSection() {
           <Link href={authConfig.routes.signup} className="landing-cta-btn">
             Visualise with {brand.shortName}
           </Link>
+          <nav className="landing-cta-links" aria-label="More">
+            {CTA_LINKS.map((link) => (
+              <Link key={link.label} href={link.href} className="landing-cta-link">
+                {link.label}
+              </Link>
+            ))}
+          </nav>
         </div>
       </div>
     </section>

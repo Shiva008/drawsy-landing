@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
+import { getSmoothScroller, NAV_OFFSET } from "@/components/motion/SmoothScroll";
 
 /**
  * After sticky sections (audience runway) measure height, re-scroll to the
@@ -29,8 +30,14 @@ export function HashScrollRoot() {
       const el = document.getElementById(id);
       if (!el) return;
 
+      const lenis = getSmoothScroller();
+
       const go = () => {
-        el.scrollIntoView({ behavior: "auto", block: "start" });
+        if (lenis) {
+          lenis.scrollTo(el, { offset: NAV_OFFSET, immediate: true });
+        } else {
+          el.scrollIntoView({ behavior: "auto", block: "start" });
+        }
       };
 
       go();

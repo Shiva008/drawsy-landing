@@ -1,45 +1,33 @@
-import Link from "next/link";
+import Image from "next/image";
 
-const FOOTER_LINKS = [
-  { label: "Use Cases", href: "/#use-cases" },
-  { label: "Companion", href: "/companion" },
-  { label: "Connectors", href: "/#connectors" },
-  { label: "Resources", href: "/#resources" },
-  { label: "Pricing", href: "/pricing" },
-] as const;
-
-/**
- * Footer — links + original Drawsy sketch asset (unprocessed).
- */
+/** Frame 160 — mascot and clouds under the closing card. */
 export function FooterSection() {
   return (
     <footer className="landing-footer" id="resources">
       <div className="landing-footer-frame">
-        <nav className="landing-footer-nav" aria-label="Footer">
-          {FOOTER_LINKS.map((link) => (
-            <Link
-              key={link.label}
-              href={link.href}
-              className="landing-footer-link"
-            >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
-
-        <div className="landing-footer-mark-clip" aria-hidden>
-          <div className="landing-footer-mark">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/drawsy_sketch.png"
-              alt=""
-              width={1024}
-              height={433}
-              className="landing-footer-mark-img"
-              draggable={false}
-            />
-          </div>
-        </div>
+        <Image
+          src="/clude_price.png"
+          alt=""
+          width={933}
+          height={467}
+          className="landing-footer-cloud landing-footer-cloud-left"
+          aria-hidden
+        />
+        <Image
+          src="/clude_price.png"
+          alt=""
+          width={933}
+          height={467}
+          className="landing-footer-cloud landing-footer-cloud-right"
+          aria-hidden
+        />
+        <Image
+          src="/footer_drawsy.png"
+          alt=""
+          width={871}
+          height={756}
+          className="landing-footer-mascot"
+        />
       </div>
     </footer>
   );

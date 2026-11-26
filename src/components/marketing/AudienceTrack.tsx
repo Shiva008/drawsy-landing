@@ -4,7 +4,6 @@ import { useEffect, useRef, type ReactNode } from "react";
 
 type AudienceTrackProps = {
   children: ReactNode;
-  heading?: ReactNode;
 };
 
 /** Vertical scroll distance per card-step — higher = slower / more parallax. */
@@ -18,7 +17,7 @@ const EASE = 0.14;
  * screen at every snap (all breakpoints). After the last card, scroll
  * continues below.
  */
-export function AudienceTrack({ children, heading }: AudienceTrackProps) {
+export function AudienceTrack({ children }: AudienceTrackProps) {
   const runwayRef = useRef<HTMLDivElement>(null);
   const stickyRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -309,7 +308,6 @@ export function AudienceTrack({ children, heading }: AudienceTrackProps) {
   return (
     <div ref={runwayRef} className="landing-audience-runway">
       <div ref={stickyRef} className="landing-audience-sticky">
-        {heading}
         <div className="landing-audience-viewport">
           <div
             ref={trackRef}

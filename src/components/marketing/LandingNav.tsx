@@ -122,10 +122,11 @@ export function LandingNav() {
     ? authConfig.routes.profile
     : authConfig.routes.login;
   const accountLabel = !authReady ? "…" : signedIn ? "Account" : "Sign In";
+  const heroNav = pathname === "/" && !scrolled && !open;
 
   return (
     <header
-      className={`landing-nav${open ? " is-open" : ""}${scrolled ? " is-scrolled" : ""}`}
+      className={`landing-nav${open ? " is-open" : ""}${scrolled ? " is-scrolled" : ""}${heroNav ? " is-hero-top" : ""}`}
     >
       <svg
         className="landing-nav-liquid-filter"
