@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { useLayoutEffect, useRef } from "react";
 import {
   CanDoPrompt,
   CANDO_PROMPT,
@@ -22,10 +22,6 @@ function easeOutCubic(t: number) {
 /** “And, What can you actually do with drawsy?” → handoff to Clarity diagram. */
 export function CanDoSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const [typed, setTyped] = useState("");
-  const [typing, setTyping] = useState(false);
-  const [clicked, setClicked] = useState(false);
-  const [promptStyle, setPromptStyle] = useState<CSSProperties | undefined>();
 
   useLayoutEffect(() => {
     const section = sectionRef.current;
@@ -48,7 +44,13 @@ export function CanDoSection() {
 
     let frame = 0;
     let lastClick = false;
+    let lastCount = -1;
+    let lastTyping = false;
     let handoffDone = false;
+
+    const typedNode = section.querySelector<HTMLElement>(".landing-cando-prompt-typed");
+    const promptText = section.querySelector<HTMLElement>(".landing-cando-prompt-text");
+    const send = section.querySelector<HTMLElement>(".landing-cando-send");
 
     const clearClarity = (revealed: boolean) => {
       clarity?.style.removeProperty("opacity");
@@ -71,10 +73,19 @@ export function CanDoSection() {
       section.classList.remove("is-scrub", "is-handoff");
       title?.style.removeProperty("opacity");
       title?.style.removeProperty("transform");
-      setPromptStyle(undefined);
-      setTyped(CANDO_PROMPT);
-      setTyping(false);
-      setClicked(false);
+      if (box) {
+        box.style.removeProperty("transition");
+        box.style.removeProperty("transform");
+        box.style.removeProperty("opacity");
+        box.style.removeProperty("visibility");
+        box.style.removeProperty("pointer-events");
+        box.setAttribute("aria-label", CANDO_PROMPT);
+      }
+      if (typedNode) typedNode.textContent = CANDO_PROMPT;
+      promptText?.classList.remove("is-typing");
+      send?.classList.remove("is-clicked");
+      lastCount = CANDO_PROMPT.length;
+      lastTyping = false;
       lastClick = false;
       clearClarity(handoffDone);
     };
@@ -124,28 +135,36 @@ export function CanDoSection() {
           : Math.max(0, Math.min(1, rise));
       const promptVisible = promptOpacity > 0.05 && progress >= 0.08;
 
-      setPromptStyle({
-        transition: "none",
-        transform: `translate3d(0, ${(riseTravel + dropTravel).toFixed(2)}px, 0)`,
-        opacity: promptOpacity,
-        visibility: promptVisible ? "visible" : "hidden",
-        pointerEvents: promptVisible ? "auto" : "none",
-      });
+      box.style.transition = "none";
+      box.style.transform = `translate3d(0, ${(riseTravel + dropTravel).toFixed(2)}px, 0)`;
+      box.style.opacity = promptOpacity.toFixed(3);
+      box.style.visibility = promptVisible ? "visible" : "hidden";
+      box.style.pointerEvents = promptVisible ? "auto" : "none";
 
       const count = Math.min(
         CANDO_PROMPT.length,
         Math.floor(typeT * CANDO_PROMPT.length + (typeT > 0 ? 1 : 0)),
       );
-      setTyped(CANDO_PROMPT.slice(0, count));
-      setTyping(typeT > 0.02 && typeT < 0.98 && count < CANDO_PROMPT.length);
+      if (count !== lastCount) {
+        lastCount = count;
+        if (typedNode) typedNode.textContent = CANDO_PROMPT.slice(0, count);
+        if (count >= CANDO_PROMPT.length * 0.95) {
+          box.setAttribute("aria-label", CANDO_PROMPT);
+        } else {
+          box.removeAttribute("aria-label");
+        }
+      }
+
+      const typing = typeT > 0.02 && typeT < 0.98 && count < CANDO_PROMPT.length;
+      if (typing !== lastTyping) {
+        lastTyping = typing;
+        promptText?.classList.toggle("is-typing", typing);
+      }
 
       const sendPulse = typeT >= 0.98 && progress > 0.5 && progress < 0.58;
-      if (sendPulse && !lastClick) {
-        lastClick = true;
-        setClicked(true);
-      } else if (!sendPulse) {
-        lastClick = false;
-        setClicked(false);
+      if (sendPulse !== lastClick) {
+        lastClick = sendPulse;
+        send?.classList.toggle("is-clicked", sendPulse);
       }
 
       if (title) {
@@ -235,12 +254,7 @@ export function CanDoSection() {
             </span>
           </h2>
 
-          <CanDoPrompt
-            typed={typed}
-            typing={typing}
-            clicked={clicked}
-            style={promptStyle}
-          />
+          <CanDoPrompt />
         </div>
       </div>
     </section>

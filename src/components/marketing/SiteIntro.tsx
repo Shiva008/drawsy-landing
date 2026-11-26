@@ -6,6 +6,7 @@ import {
   useRef,
   useState,
   type RefObject,
+  type TransitionEvent,
 } from "react";
 import { getSmoothScroller } from "@/components/motion/SmoothScroll";
 import CursorGrid from "@/components/marketing/CursorGrid";
@@ -31,10 +32,14 @@ const TOTAL_BLOCKS = WORD.split("").reduce((count, letter) => {
   );
 }, 0);
 
+/** Opacity fade is 0.85s after a 0.35s delay. Finish even if transitionend never fires. */
+const ZOOM_FALLBACK_MS = 1500;
+
 function releaseSite() {
   const root = document.documentElement;
   root.classList.remove("is-site-intro", "is-site-intro-exit");
   getSmoothScroller()?.start();
+  window.dispatchEvent(new Event("site-intro-done"));
 }
 
 function BlockWord({
@@ -124,7 +129,30 @@ export function SiteIntro() {
     return () => window.clearInterval(stop);
   }, [phase]);
 
+  useEffect(() => {
+    if (phase !== "zoom") return;
+    const fallback = window.setTimeout(() => setPhase("done"), ZOOM_FALLBACK_MS);
+    return () => window.clearTimeout(fallback);
+  }, [phase]);
+
+  useEffect(() => {
+    return () => {
+      // Strict Mode runs this cleanup and remounts immediately. Wait a tick so a
+      // real navigation can release Lenis, without tearing the intro down in dev.
+      window.setTimeout(() => {
+        if (!document.querySelector(".site-intro")) releaseSite();
+      }, 0);
+    };
+  }, []);
+
   if (phase === "done") return null;
+
+  const finishZoom = (event: TransitionEvent<HTMLDivElement>) => {
+    if (phase !== "zoom") return;
+    if (event.target !== event.currentTarget) return;
+    if (event.type !== "transitioncancel" && event.propertyName !== "opacity") return;
+    setPhase("done");
+  };
 
   const enter = () => {
     if (phase !== "grid") return;
@@ -137,12 +165,8 @@ export function SiteIntro() {
   return (
     <div
       className={`site-intro${phase === "zoom" ? " is-zoom" : ""}`}
-      onTransitionEnd={(event) => {
-        if (phase !== "zoom") return;
-        if (event.target !== event.currentTarget) return;
-        if (event.propertyName !== "opacity") return;
-        setPhase("done");
-      }}
+      onTransitionEnd={finishZoom}
+      onTransitionCancel={finishZoom}
     >
       <div className="site-intro-stage">
         <CursorGrid

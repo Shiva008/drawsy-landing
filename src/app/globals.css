@@ -4366,13 +4366,17 @@ h2.landing-connectors-eyebrow {
 }
 
 .landing-cando-caret {
-  display: inline-block;
+  display: none;
   width: 2px;
   height: 0.9em;
   margin-left: 2px;
   background: #161616;
   vertical-align: text-bottom;
   animation: cando-caret 0.8s steps(1) infinite;
+}
+
+.landing-cando-prompt-text.is-typing .landing-cando-caret {
+  display: inline-block;
 }
 
 @keyframes cando-caret {

@@ -1,12 +1,13 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState, type MutableRefObject } from "react";
 import TechText from "@/components/marketing/TechText";
 
 const LEAD = "Meet everyone on one canvas, in real time.";
 
 type AloneLeadProps = {
-  introProgress: number;
+  progressRef: MutableRefObject<number>;
+  wakeRef: MutableRefObject<(() => void) | null>;
 };
 
 /** Same TechText type-on as audience lead, driven by parent scroll. */
@@ -17,7 +18,7 @@ type TitleMetrics = {
   lineHeight: number;
 };
 
-export function AloneLead({ introProgress }: AloneLeadProps) {
+export function AloneLead({ progressRef, wakeRef }: AloneLeadProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   const [metrics, setMetrics] = useState<TitleMetrics | null>(null);
   const [reduced, setReduced] = useState(false);
@@ -69,14 +70,8 @@ export function AloneLead({ introProgress }: AloneLeadProps) {
     };
   }, []);
 
-  const progress = reduced ? 1 : introProgress;
-
   return (
-    <div
-      ref={rootRef}
-      className="landing-alone-lead"
-      style={{ opacity: progress > 0.02 || reduced ? 1 : 0 }}
-    >
+    <div ref={rootRef} className="landing-alone-lead">
       <span className="sr-only">{LEAD}</span>
       {metrics ? (
         <TechText
@@ -95,7 +90,8 @@ export function AloneLead({ introProgress }: AloneLeadProps) {
         specks={0}
         intro={reduced ? "none" : "type"}
         introDuration={1.4}
-        introProgress={reduced ? undefined : progress}
+        introProgressRef={reduced ? null : progressRef}
+        introWakeRef={wakeRef}
         clickKick={false}
         guides={false}
         selection={false}

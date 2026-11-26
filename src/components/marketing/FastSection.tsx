@@ -135,10 +135,8 @@ export function FastSection() {
     const measureInline = () => {
       if (!artboard) return;
       const nodes = letters();
-      nodes.forEach((letter) => {
-        letter.style.removeProperty("transform");
-        letter.style.removeProperty("opacity");
-      });
+      // offsetLeft/Top ignore transforms. Clearing them mid-bend dropped the
+      // letters back to the baseline for a frame and they jumped.
       inlineLayout = Array.from(nodes).map((letter) =>
         offsetInArtboard(letter, artboard),
       );

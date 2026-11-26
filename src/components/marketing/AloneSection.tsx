@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { useLayoutEffect, useRef, type CSSProperties } from "react";
 import Image from "next/image";
 import { AloneLead } from "@/components/marketing/AloneLead";
 
@@ -98,7 +98,8 @@ function CursorArrow({ flip }: { flip?: boolean }) {
 /** Title + bar first; scroll unrolls projector screen, then teammates on canvas. */
 export function AloneSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const [leadIntro, setLeadIntro] = useState(0);
+  const leadProgressRef = useRef(0);
+  const leadWakeRef = useRef<(() => void) | null>(null);
 
   useLayoutEffect(() => {
     const section = sectionRef.current;
@@ -111,10 +112,17 @@ export function AloneSection() {
     const shell = section.querySelector<HTMLElement>(".landing-alone-shell");
     const shot = section.querySelector<HTMLElement>(".landing-alone-shot");
     const track = section.querySelector<HTMLElement>(".landing-alone-bar-track");
+    const lead = section.querySelector<HTMLElement>(".landing-alone-lead");
     const cursorNodes = () =>
       section.querySelectorAll<HTMLElement>(".landing-alone-cursor");
 
     let tick = 0;
+
+    const setLead = (progress: number) => {
+      leadProgressRef.current = progress;
+      if (lead) lead.style.opacity = progress > 0.02 ? "1" : "0";
+      leadWakeRef.current?.();
+    };
 
     const clearInline = () => {
       section.classList.remove(
@@ -128,7 +136,8 @@ export function AloneSection() {
       track?.style.removeProperty("--alone-line-bright");
 
       shot?.style.removeProperty("opacity");
-      setLeadIntro(1);
+      if (lead) lead.style.removeProperty("opacity");
+      setLead(1);
 
       cursorNodes().forEach((node) => {
         node.style.removeProperty("opacity");
@@ -151,7 +160,7 @@ export function AloneSection() {
         clearInline();
         shell?.style.setProperty("--alone-unroll", "1");
         track?.style.setProperty("--alone-track", "1");
-        setLeadIntro(1);
+        setLead(1);
         return;
       }
 
@@ -175,7 +184,7 @@ export function AloneSection() {
 
       shot.style.opacity = (shotIn * gatedUnroll).toFixed(3);
 
-      setLeadIntro(leadIn);
+      setLead(leadIn);
 
       cursorNodes().forEach((node, index) => {
         const local = easeOutCubic(
@@ -268,7 +277,7 @@ export function AloneSection() {
                 </ul>
               </div>
 
-              <AloneLead introProgress={leadIntro} />
+              <AloneLead progressRef={leadProgressRef} wakeRef={leadWakeRef} />
             </div>
           </div>
         </div>

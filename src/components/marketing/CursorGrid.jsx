@@ -208,7 +208,7 @@ const hexToRgb = hex => {
 const CursorGrid = ({
   cellSize = 60,
   color,
-  gridColor,
+  gridColor = undefined,
   radius = 140,
   falloff = 'smooth',
   highlight = 'area',
@@ -228,10 +228,10 @@ const CursorGrid = ({
   edgeFade = 0.2,
   intro = true,
   lightMode = false,
-  dpr,
+  dpr = undefined,
   children,
   className = '',
-  style
+  style = undefined
 }) => {
   const containerRef = useRef(null);
   const canvasRef = useRef(null);

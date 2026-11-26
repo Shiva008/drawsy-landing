@@ -1,6 +1,5 @@
-'use client';
-
 // @ts-nocheck
+'use client';
 
 import { useEffect, useRef } from 'react';
 
@@ -62,10 +61,12 @@ const TechText = ({
   clickKick = true,
   intro = 'none',
   introDuration = 2,
-  introProgress = undefined,
+  introProgress = undefined as number | undefined,
+  introProgressRef = null as { current: number } | null,
+  introWakeRef = null as { current: (() => void) | null } | null,
   guides = false,
   className = '',
-  style
+  style = undefined
 }) => {
   const containerRef = useRef(null);
   const canvasRef = useRef(null);
@@ -101,6 +102,8 @@ const TechText = ({
       intro,
       introDuration,
       introProgress,
+      introProgressRef,
+      introWakeRef,
       guides
     };
     wakeRef.current();
@@ -766,11 +769,13 @@ const TechText = ({
         introKind = s.intro;
         introClock = 0;
       }
-      const scripted = typeof s.introProgress === 'number' && !reducedMotion && s.intro !== 'none';
+      const liveProgress = s.introProgressRef ? s.introProgressRef.current : undefined;
+      const scriptedValue = typeof liveProgress === 'number' ? liveProgress : s.introProgress;
+      const scripted = typeof scriptedValue === 'number' && !reducedMotion && s.intro !== 'none';
       const introOn = !scripted && s.intro !== 'none' && !reducedMotion && glyphs.length > 0;
       if (introOn && fontsReady) introClock += dt;
       const progress = scripted
-        ? clamp01(s.introProgress)
+        ? clamp01(scriptedValue)
         : introOn
           ? clamp01((introClock - INTRO_DELAY) / Math.max(0.3, s.introDuration))
           : 1;
@@ -940,7 +945,7 @@ const TechText = ({
 
       const settling =
         moving ||
-        introducing ||
+        (introducing && !scripted) ||
         kicks.length > 0 ||
         (guideAlpha > 0.005 && guideAlpha < 0.995) ||
         Math.abs(presence - (s.reveal === 'area' && active && dragging < 0 ? 1 : 0)) > 0.002 ||
@@ -954,6 +959,9 @@ const TechText = ({
       raf = requestAnimationFrame(tick);
     };
     wakeRef.current = wake;
+    if (settingsRef.current?.introWakeRef) {
+      settingsRef.current.introWakeRef.current = wake;
+    }
 
     const resize = () => {
       sizeDirty = true;
@@ -1045,6 +1053,9 @@ const TechText = ({
       alive = false;
       cancelAnimationFrame(raf);
       wakeRef.current = () => {};
+      if (settingsRef.current?.introWakeRef) {
+        settingsRef.current.introWakeRef.current = null;
+      }
       resizeObserver.disconnect();
       window.removeEventListener('resize', resize);
       intersectionObserver.disconnect();

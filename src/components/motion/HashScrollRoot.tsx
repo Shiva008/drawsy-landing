@@ -19,7 +19,19 @@ export function HashScrollRoot() {
       timers = [];
     };
 
+    const introBlocking = () => {
+      const root = document.documentElement;
+      return (
+        root.classList.contains("is-site-intro") ||
+        root.classList.contains("is-site-intro-exit")
+      );
+    };
+
     const scrollToHash = () => {
+      // The opening overlay locks the page. Scrolling now lands under it,
+      // so dismissing the intro reveals a section instead of the hero.
+      if (introBlocking()) return;
+
       const id = window.location.hash.replace(/^#/, "");
       if (!id) return;
 
@@ -59,12 +71,19 @@ export function HashScrollRoot() {
       scrollToHash();
     };
 
+    const onIntroDone = () => {
+      clearTimers();
+      scrollToHash();
+    };
+
     window.addEventListener("hashchange", onHashChange);
     window.addEventListener("load", scrollToHash, { once: true });
+    window.addEventListener("site-intro-done", onIntroDone);
 
     return () => {
       clearTimers();
       window.removeEventListener("hashchange", onHashChange);
+      window.removeEventListener("site-intro-done", onIntroDone);
     };
   }, [pathname]);
 

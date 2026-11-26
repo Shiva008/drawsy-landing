@@ -1,32 +1,20 @@
 "use client";
 
-import type { CSSProperties } from "react";
-
 const PROMPT_DISPLAY =
   "Draw me a detailed visual workflow of how an LLM works, taking citation from “attention is all you need research paper”";
 
-type CanDoPromptProps = {
-  typed: string;
-  typing: boolean;
-  clicked: boolean;
-  style?: CSSProperties;
-};
-
-/** Prompt card UI; motion is driven by CanDoSection scroll scrub. */
-export function CanDoPrompt({ typed, typing, clicked, style }: CanDoPromptProps) {
-  const label =
-    typed.length >= PROMPT_DISPLAY.length * 0.95 ? PROMPT_DISPLAY : undefined;
-
+/** Prompt card UI. CanDoSection writes text, caret, and motion straight to the DOM. */
+export function CanDoPrompt() {
   return (
-    <div className="landing-cando-prompt" style={style} aria-label={label}>
+    <div className="landing-cando-prompt" aria-label={PROMPT_DISPLAY}>
       <span className="landing-cando-ring" aria-hidden />
       <p className="landing-cando-prompt-text" aria-live="polite">
-        {typed}
-        {typing ? <span className="landing-cando-caret" aria-hidden /> : null}
+        <span className="landing-cando-prompt-typed">{PROMPT_DISPLAY}</span>
+        <span className="landing-cando-caret" aria-hidden />
       </p>
       <button
         type="button"
-        className={`landing-cando-send${clicked ? " is-clicked" : ""}`}
+        className="landing-cando-send"
         aria-label="Send"
       >
         <svg
