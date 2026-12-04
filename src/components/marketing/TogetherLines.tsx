@@ -23,9 +23,9 @@ export function TogetherLines({ id }: { id: string }) {
           y2="206.154"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stopColor="#CE36E2" />
-          <stop offset="0.400506" stopColor="#8030F1" />
-          <stop offset="0.720651" stopColor="#322BFF" />
+          <stop stopColor="#ce36e2" />
+          <stop offset="0.4005" stopColor="#8030f1" />
+          <stop offset="0.7207" stopColor="#322bff" />
         </linearGradient>
       </defs>
     </svg>

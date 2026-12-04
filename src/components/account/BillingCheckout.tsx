@@ -355,7 +355,12 @@ function BillingCheckoutInner() {
           }
         },
         modal: { ondismiss: () => setBusy(false) },
-        theme: { color: "#6b5fe0" },
+        theme: {
+          color:
+            getComputedStyle(document.documentElement)
+              .getPropertyValue("--theme-primary")
+              .trim() || "#ff6b35",
+        },
       });
       instance.open();
     } catch (error) {

@@ -96,7 +96,7 @@ export function LocalAIBoard({
         <h3 className="landing-localai-tile-label">Companion</h3>
         <div className="landing-localai-tile-mark">
           <Image
-            src="/drawsy_logo.png"
+            src="/assets/drawsy-mark.svg"
             alt=""
             width={64}
             height={64}

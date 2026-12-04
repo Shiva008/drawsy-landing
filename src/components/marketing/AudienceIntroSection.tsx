@@ -9,16 +9,14 @@ export function AudienceIntroSection() {
       aria-labelledby="landing-audience-title"
     >
       <div className="landing-audience-intro-scene">
-        <div className="landing-audience-intro-artboard">
-          <div className="landing-audience-intro-copy" data-reveal="soft">
-            <h2 id="landing-audience-title" className="landing-audience-kicker">
-              Who is
-              <br />
-              <span className="landing-audience-kicker-brand">DrawsyAI</span>{" "}
-              for?
-            </h2>
-            <AudienceLead />
-          </div>
+        <div className="landing-audience-intro-copy">
+          <h2 id="landing-audience-title" className="landing-audience-kicker">
+            Who is
+            <br />
+            <span className="landing-audience-kicker-brand">DrawsyAI</span>{" "}
+            for?
+          </h2>
+          <AudienceLead />
         </div>
       </div>
     </section>

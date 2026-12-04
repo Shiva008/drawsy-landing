@@ -1,4 +1,3 @@
-// @ts-nocheck
 'use client';
 
 import { useEffect, useRef } from 'react';
@@ -61,9 +60,9 @@ const TechText = ({
   clickKick = true,
   intro = 'none',
   introDuration = 2,
-  introProgress = undefined as number | undefined,
-  introProgressRef = null as { current: number } | null,
-  introWakeRef = null as { current: (() => void) | null } | null,
+  introProgress = /** @type {number | undefined} */ (undefined),
+  introProgressRef = /** @type {{ current: number } | null} */ (null),
+  introWakeRef = /** @type {{ current: (() => void) | null } | null} */ (null),
   guides = false,
   className = '',
   style = undefined
@@ -161,9 +160,20 @@ const TechText = ({
     const family = s => s.fontFamily || getComputedStyle(container).fontFamily || 'sans-serif';
     const fontFor = (s, size) => `${s.fontWeight} ${size}px ${family(s)}`;
 
+    const resolveCssVar = value => {
+      const text = String(value || '').trim();
+      const match = /^var\(\s*(--[^,\s)]+)(?:\s*,\s*([^)]+))?\s*\)$/.exec(text);
+      if (!match) return text;
+      const computed = getComputedStyle(container).getPropertyValue(match[1]).trim();
+      return computed || (match[2] ? match[2].trim() : '');
+    };
+
     const palette = s => {
       const current = getComputedStyle(container).color || '#000000';
-      const pick = value => (!value || INHERIT.test(String(value).trim()) ? current : value);
+      const pick = value => {
+        if (!value || INHERIT.test(String(value).trim())) return current;
+        return resolveCssVar(value) || current;
+      };
       return { ink: pick(s.color), accent: pick(s.accentColor) };
     };
 

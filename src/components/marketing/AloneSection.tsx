@@ -4,7 +4,6 @@ import { useLayoutEffect, useRef, type CSSProperties } from "react";
 import Image from "next/image";
 import { AloneLead } from "@/components/marketing/AloneLead";
 
-const BAND_TOP = 12600;
 const FRAME_W = 1440;
 /** Projector unit: bar + shell (Figma y at 12700). */
 const CANVAS_BAND_TOP = 12600 + 100;

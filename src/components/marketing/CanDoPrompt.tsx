@@ -7,7 +7,9 @@ const PROMPT_DISPLAY =
 export function CanDoPrompt() {
   return (
     <div className="landing-cando-prompt" aria-label={PROMPT_DISPLAY}>
-      <span className="landing-cando-ring" aria-hidden />
+      <span className="landing-cando-prompt-origin-mark" aria-hidden>
+        ?
+      </span>
       <p className="landing-cando-prompt-text" aria-live="polite">
         <span className="landing-cando-prompt-typed">{PROMPT_DISPLAY}</span>
         <span className="landing-cando-caret" aria-hidden />

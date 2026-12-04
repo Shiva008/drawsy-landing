@@ -17,11 +17,11 @@ export function MagicVector() {
           y2="560"
           gradientUnits="userSpaceOnUse"
         >
-          {/* Left purple/magenta → right blue (Figma Vector 28) */}
-          <stop stopColor="#CE36E2" />
-          <stop offset="0.35" stopColor="#8030F1" />
-          <stop offset="0.65" stopColor="#6B5FE0" />
-          <stop offset="1" stopColor="#322BFF" />
+          {/* Theme gradient stops */}
+          <stop style={{ stopColor: "var(--theme-accent)" }} />
+          <stop offset="0.35" style={{ stopColor: "var(--theme-primary)" }} />
+          <stop offset="0.65" style={{ stopColor: "var(--brand-soft)" }} />
+          <stop offset="1" style={{ stopColor: "var(--brand-deep)" }} />
         </linearGradient>
 
         <filter id="magic-v28-boost" colorInterpolationFilters="sRGB">

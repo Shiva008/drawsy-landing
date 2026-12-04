@@ -425,8 +425,15 @@ const CursorGrid = ({
       gl.uniform2f(u.uOffset, Math.round(grid.offX * ratio) + snap, Math.round(grid.offY * ratio) + snap);
       gl.uniform1f(u.uCellSize, s.cellSize * ratio);
       gl.uniform2i(u.uCells, grid.cols, grid.rows);
-      gl.uniform3fv(u.uColor, hexToRgb(s.color));
-      gl.uniform3fv(u.uGridColor, hexToRgb(s.gridColor));
+      const resolveColor = val => {
+        const text = String(val || '').trim();
+        const match = /^var\(\s*(--[^,\s)]+)(?:\s*,\s*([^)]+))?\s*\)$/.exec(text);
+        if (!match) return text;
+        const computed = getComputedStyle(container).getPropertyValue(match[1]).trim();
+        return computed || (match[2] ? match[2].trim() : '#171717');
+      };
+      gl.uniform3fv(u.uColor, hexToRgb(resolveColor(s.color)));
+      gl.uniform3fv(u.uGridColor, hexToRgb(resolveColor(s.gridColor)));
       gl.uniform1f(u.uLineWidth, lineDevice);
       gl.uniform1f(u.uMaxOpacity, s.maxOpacity);
       gl.uniform1f(u.uFillOpacity, s.fillOpacity);

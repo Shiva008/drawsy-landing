@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import { getSmoothScroller, NAV_OFFSET } from "@/components/motion/SmoothScroll";
+import { getSmoothScroller } from "@/components/motion/SmoothScroll";
 
 /**
  * After sticky sections (audience runway) measure height, re-scroll to the
@@ -12,22 +12,20 @@ export function HashScrollRoot() {
   const pathname = usePathname();
 
   useEffect(() => {
-    let timers: number[] = [];
+    let correction: number | undefined;
 
-    const clearTimers = () => {
-      for (const id of timers) window.clearTimeout(id);
-      timers = [];
+    const clearCorrection = () => {
+      window.clearTimeout(correction);
+      correction = undefined;
     };
 
     const introBlocking = () => {
       const root = document.documentElement;
-      return (
-        root.classList.contains("is-site-intro") ||
-        root.classList.contains("is-site-intro-exit")
-      );
+      return root.classList.contains("is-site-intro");
     };
 
     const scrollToHash = () => {
+      clearCorrection();
       // The opening overlay locks the page. Scrolling now lands under it,
       // so dismissing the intro reveals a section instead of the hero.
       if (introBlocking()) return;
@@ -42,48 +40,37 @@ export function HashScrollRoot() {
       const el = document.getElementById(id);
       if (!el) return;
 
-      const lenis = getSmoothScroller();
-
       const go = () => {
+        const lenis = getSmoothScroller();
         if (lenis) {
-          lenis.scrollTo(el, { offset: NAV_OFFSET, immediate: true });
+          lenis.scrollTo(el, { immediate: true });
         } else {
           el.scrollIntoView({ behavior: "auto", block: "start" });
         }
       };
 
       go();
-      requestAnimationFrame(() => {
-        requestAnimationFrame(go);
-      });
-
-      // Audience runway / sticky nav finish measuring after first paint.
-      for (const ms of [80, 200, 450, 900]) {
-        timers.push(window.setTimeout(go, ms));
-      }
+      // Give sticky sections one chance to finish measuring after navigation.
+      correction = window.setTimeout(go, 150);
     };
 
-    clearTimers();
     scrollToHash();
 
-    const onHashChange = () => {
-      clearTimers();
-      scrollToHash();
-    };
-
-    const onIntroDone = () => {
-      clearTimers();
-      scrollToHash();
-    };
-
-    window.addEventListener("hashchange", onHashChange);
+    window.addEventListener("hashchange", scrollToHash);
     window.addEventListener("load", scrollToHash, { once: true });
-    window.addEventListener("site-intro-done", onIntroDone);
+    window.addEventListener("site-intro-done", scrollToHash);
+    window.addEventListener("wheel", clearCorrection, { passive: true });
+    window.addEventListener("touchstart", clearCorrection, { passive: true });
+    window.addEventListener("keydown", clearCorrection);
 
     return () => {
-      clearTimers();
-      window.removeEventListener("hashchange", onHashChange);
-      window.removeEventListener("site-intro-done", onIntroDone);
+      clearCorrection();
+      window.removeEventListener("hashchange", scrollToHash);
+      window.removeEventListener("load", scrollToHash);
+      window.removeEventListener("site-intro-done", scrollToHash);
+      window.removeEventListener("wheel", clearCorrection);
+      window.removeEventListener("touchstart", clearCorrection);
+      window.removeEventListener("keydown", clearCorrection);
     };
   }, [pathname]);
 

@@ -8,7 +8,7 @@ import { siteConfig } from "@/config/site";
 
 type BillingPeriod = "monthly" | "annual";
 
-const PRO_MONTHLY = 4999;
+const PRO_MONTHLY = 499;
 
 const freeFeatures = [
   "Unlimited local canvas boards",
@@ -49,30 +49,32 @@ export function PlansSection() {
 
   return (
     <section className="landing-plans" id="plans" aria-labelledby="landing-plans-title">
-      <Image
-        src="/clude_price.png"
-        alt=""
-        width={668}
-        height={334}
-        className="landing-plans-cloud landing-plans-cloud-left"
-        aria-hidden
-      />
-      <Image
-        src="/clude_price.png"
-        alt=""
-        width={668}
-        height={334}
-        className="landing-plans-cloud landing-plans-cloud-right"
-        aria-hidden
-      />
-
       <div className="landing-plans-frame">
+        <Image
+          src="/assets/plans-cloud.png"
+          alt=""
+          width={1088}
+          height={1336}
+          sizes="(max-width: 1440px) 19vw, 272px"
+          className="landing-plans-cloud landing-plans-cloud-left"
+        />
+        <Image
+          src="/assets/plans-cloud.png"
+          alt=""
+          width={1088}
+          height={1336}
+          sizes="(max-width: 1440px) 23vw, 332px"
+          className="landing-plans-cloud landing-plans-cloud-right"
+        />
         <div className="landing-plans-stack">
           <div className="landing-plans-head">
             <div className="landing-plans-intro">
               <h2 id="landing-plans-title" className="landing-plans-title">
-                <span className="landing-plans-title-accent">Plans</span> for
-                every way you work.
+                <span>
+                  <span className="landing-plans-title-accent">Plans</span> for
+                  every way
+                </span>{" "}
+                <span>you work.</span>
               </h2>
               <p className="landing-plans-lead">
                 Start free and upgrade when you need more. Cancel anytime.
@@ -119,7 +121,9 @@ export function PlansSection() {
               <div className="landing-plans-panel">
                 <h3 className="landing-plans-name">Free</h3>
                 <p className="landing-plans-sub">Explore Drawsy</p>
-                <p className="landing-plans-price">₹0/month</p>
+                <p className="landing-plans-price">
+                  ₹0<span className="landing-plans-price-unit">/month</span>
+                </p>
                 <Link
                   href={authConfig.routes.signup}
                   className="landing-plans-cta"
@@ -143,7 +147,8 @@ export function PlansSection() {
                   For individuals, building more
                 </p>
                 <p className="landing-plans-price">
-                  {formatInr(proAmount)}/month
+                  {formatInr(proAmount)}
+                  <span className="landing-plans-price-unit">/month</span>
                 </p>
                 <Link
                   href={`/billing/start?cadence=${cadence}`}

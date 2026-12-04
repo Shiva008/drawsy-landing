@@ -4,19 +4,15 @@ import { authConfig } from "@/config/auth";
 import { LandingNav } from "@/components/marketing/LandingNav";
 import { HeroFloatingFrames } from "@/components/marketing/HeroFloatingFrames";
 import { HeroScene } from "@/components/marketing/HeroScene";
+import { HeroRibbon } from "@/components/marketing/HeroRibbon";
 import { AudienceIntroSection } from "@/components/marketing/AudienceIntroSection";
 import { AudienceSection } from "@/components/marketing/AudienceSection";
-import { CascadeBall } from "@/components/marketing/CascadeBall";
 import { ContextSection } from "@/components/marketing/ContextSection";
 import { CanDoSection } from "@/components/marketing/CanDoSection";
 import { ClaritySection } from "@/components/marketing/ClaritySection";
-import { FastSection } from "@/components/marketing/FastSection";
-import { LoveSection } from "@/components/marketing/LoveSection";
-import { MagicSection } from "@/components/marketing/MagicSection";
+import { HarnessSection } from "@/components/marketing/HarnessSection";
 import { ConnectedSection } from "@/components/marketing/ConnectedSection";
-import { ConnectedMagentaSection } from "@/components/marketing/ConnectedMagentaSection";
 import { AloneSection } from "@/components/marketing/AloneSection";
-import { DesktopDownloadSection } from "@/components/marketing/DesktopDownloadSection";
 import { PlansSection } from "@/components/marketing/PlansSection";
 import { CtaSection } from "@/components/marketing/CtaSection";
 import { FooterSection } from "@/components/marketing/FooterSection";
@@ -65,19 +61,15 @@ export default function MarketingHomePage() {
         </HeroScene>
       </section>
 
+      <HeroRibbon />
       <AudienceIntroSection />
       <AudienceSection />
-      <CascadeBall />
-      <ContextSection />
       <CanDoSection />
       <ClaritySection />
-      <FastSection />
-      <LoveSection />
-      <MagicSection />
+      <ContextSection />
+      <HarnessSection />
       <ConnectedSection />
-      <ConnectedMagentaSection />
       <AloneSection />
-      <DesktopDownloadSection />
       <PlansSection />
       <CtaSection />
       <FooterSection />

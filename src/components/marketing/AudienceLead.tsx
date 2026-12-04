@@ -1,46 +1,43 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState } from "react";
-import TechText from "@/components/marketing/TechText";
+import { type CSSProperties, useLayoutEffect, useRef } from "react";
 
 const LEAD =
   "It's designed for everyone, but primarily for people who want to build or visualize something while maintaining complete control over the final output.";
+
+const WORDS = Array.from(LEAD.matchAll(/\S+/g));
 
 function clamp01(value: number) {
   return Math.min(1, Math.max(0, value));
 }
 
-/** Letters type on as the paragraph rises through the viewport. */
+/** The orange highlight follows reading order while the intro is pinned. */
 export function AudienceLead() {
-  const ref = useRef<HTMLDivElement>(null);
-  const [progress, setProgress] = useState(0);
-  const [reduced, setReduced] = useState(false);
-  const [fontSize, setFontSize] = useState(48);
+  const ref = useRef<HTMLParagraphElement>(null);
 
   useLayoutEffect(() => {
     const root = ref.current;
-    if (!root) return;
+    const section = root?.closest<HTMLElement>(".landing-audience-intro-section");
+    const scene = section?.querySelector<HTMLElement>(".landing-audience-intro-scene");
+    if (!root || !section || !scene) return;
 
+    const nav = document.querySelector<HTMLElement>(".landing-nav");
     const reduceQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const narrowQuery = window.matchMedia("(max-width: 767px)");
-
     let frame = 0;
+    let pinTop = 0;
+    let pinDistance = 0;
+    let lastPosition: number | undefined;
 
     const paint = () => {
       frame = 0;
-      const narrow = narrowQuery.matches;
-      const reduce = reduceQuery.matches;
-      setReduced(reduce);
-      setFontSize(narrow ? 22 : 48);
-      if (reduce) {
-        setProgress(1);
-        return;
-      }
-      const viewHeight = window.innerHeight || 1;
-      const top = root.getBoundingClientRect().top;
-      const start = viewHeight * 0.92;
-      const end = viewHeight * 0.28;
-      setProgress(clamp01((start - top) / (start - end || 1)));
+      if (pinDistance <= 0) return;
+
+      const scrolled = pinTop - section.getBoundingClientRect().top;
+      const progress = clamp01((scrolled / pinDistance - 0.02) / 0.88);
+      const position = Math.round((progress * (LEAD.length + 12) - 1) * 100) / 100;
+      if (position === lastPosition) return;
+      lastPosition = position;
+      root.style.setProperty("--lead-position", String(position));
     };
 
     const requestPaint = () => {
@@ -48,52 +45,59 @@ export function AudienceLead() {
       frame = requestAnimationFrame(paint);
     };
 
-    paint();
+    const measure = () => {
+      const viewport = window.innerHeight;
+      const navBottom = Math.max(0, nav?.getBoundingClientRect().bottom ?? 0);
+      const sceneHeight = scene.offsetHeight;
+      const canPin = !reduceQuery.matches && viewport - navBottom >= sceneHeight + 24;
+      pinTop = Math.max(0, Math.round((viewport + navBottom - sceneHeight) / 2));
+      section.toggleAttribute("data-intro-pinned", canPin);
+      section.style.setProperty("--intro-pin-top", `${pinTop}px`);
+      pinDistance = canPin ? section.offsetHeight - sceneHeight : 0;
+      requestPaint();
+    };
+
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(scene);
+    if (nav) observer.observe(nav);
     window.addEventListener("scroll", requestPaint, { passive: true });
-    window.addEventListener("resize", requestPaint);
-    reduceQuery.addEventListener("change", requestPaint);
-    narrowQuery.addEventListener("change", requestPaint);
+    window.addEventListener("resize", measure);
+    reduceQuery.addEventListener("change", measure);
 
     return () => {
       window.removeEventListener("scroll", requestPaint);
-      window.removeEventListener("resize", requestPaint);
-      reduceQuery.removeEventListener("change", requestPaint);
-      narrowQuery.removeEventListener("change", requestPaint);
+      window.removeEventListener("resize", measure);
+      reduceQuery.removeEventListener("change", measure);
+      observer.disconnect();
       if (frame) cancelAnimationFrame(frame);
+      section.removeAttribute("data-intro-pinned");
+      section.style.removeProperty("--intro-pin-top");
+      root.style.removeProperty("--lead-position");
     };
   }, []);
 
   return (
-    <div ref={ref} className="landing-audience-lead">
+    <p ref={ref} className="landing-audience-lead">
       <span className="sr-only">{LEAD}</span>
-      <TechText
-        text={LEAD}
-        fontWeight={600}
-        fontSize={fontSize}
-        letterSpacing={0}
-        align="left"
-        color="#161616"
-        accentColor="#8030f1"
-        reveal="letter"
-        dashLength={4}
-        dashGap={2}
-        specks={0}
-        intro={reduced ? "none" : "type"}
-        introDuration={1.4}
-        introProgress={reduced ? undefined : progress}
-        clickKick={false}
-        guides={false}
-        selection={false}
-        labels={false}
-        draggable={false}
-        sweep={false}
-        lineStyle="dashed"
-        strokeWidth={1.5}
-        speed={1}
-        bounce={0.4}
-        reach={160}
-        softness={0.7}
-      />
-    </div>
+      <span aria-hidden="true">
+        {WORDS.map(({ 0: word, index: wordStart }, index) => (
+          <span key={index}>
+            {index > 0 && " "}
+            <span className="landing-audience-lead-word">
+              {Array.from(word, (character, offset) => (
+                <span
+                  key={offset}
+                  className="landing-audience-lead-letter"
+                  style={{ "--lead-index": wordStart + offset } as CSSProperties}
+                >
+                  {character}
+                </span>
+              ))}
+            </span>
+          </span>
+        ))}
+      </span>
+    </p>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useMemo, useRef, type CSSProperties } from "react";
+import { useLayoutEffect, useRef, type CSSProperties } from "react";
 
 type Point = { x: number; y: number };
 
@@ -49,23 +49,27 @@ function fastArcPlacement(index: number, count: number) {
 
 /** F small, each next letter taller. Pull stays 0 so glyphs touch but do not stack. */
 const FAST_LETTERS = [
-  { ch: "F", size: 50, pull: 0, color: "#ff4eb8" },
-  { ch: "a", size: 56, pull: 0, color: "#ff5cc0" },
-  { ch: "a", size: 64, pull: 0, color: "#f85cc8" },
-  { ch: "a", size: 74, pull: 0, color: "#ee58d4" },
-  { ch: "a", size: 86, pull: 0, color: "#e054dc" },
-  { ch: "s", size: 100, pull: 0, color: "#d050e4" },
-  { ch: "t", size: 116, pull: 0, color: "#c04cec" },
-  { ch: "t", size: 134, pull: 0, color: "#b048f0" },
-  { ch: "t", size: 154, pull: 0, color: "#a046f4" },
-  { ch: "t", size: 176, pull: 0, color: "#9044f6" },
-  { ch: "t", size: 200, pull: 0, color: "#8246f4" },
-  { ch: "t", size: 226, pull: 0, color: "#7648f2" },
-  { ch: "t", size: 254, pull: 0, color: "#6e4af0" },
-  { ch: "t", size: 284, pull: 0, color: "#684cec" },
-  { ch: "t", size: 316, pull: 0, color: "#6450e8" },
-  { ch: "t", size: 350, pull: 0, color: "#6150ff" },
+  { ch: "F", size: 50, pull: 0 },
+  { ch: "a", size: 56, pull: 0 },
+  { ch: "a", size: 64, pull: 0 },
+  { ch: "a", size: 74, pull: 0 },
+  { ch: "a", size: 86, pull: 0 },
+  { ch: "s", size: 100, pull: 0 },
+  { ch: "t", size: 116, pull: 0 },
+  { ch: "t", size: 134, pull: 0 },
+  { ch: "t", size: 154, pull: 0 },
+  { ch: "t", size: 176, pull: 0 },
+  { ch: "t", size: 200, pull: 0 },
+  { ch: "t", size: 226, pull: 0 },
+  { ch: "t", size: 254, pull: 0 },
+  { ch: "t", size: 284, pull: 0 },
+  { ch: "t", size: 316, pull: 0 },
+  { ch: "t", size: 350, pull: 0 },
 ] as const;
+
+const arcPlacements = FAST_LETTERS.map((_, index) =>
+  fastArcPlacement(index, FAST_LETTERS.length),
+);
 
 function clamp01(value: number) {
   return Math.min(1, Math.max(0, value));
@@ -95,12 +99,6 @@ function offsetInArtboard(el: HTMLElement, artboard: HTMLElement) {
 /** Inline “really FAST…” then scroll bends the word along a C toward #love */
 export function FastSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const arcPlacements = useMemo(
-    () => FAST_LETTERS.map((_, i) => fastArcPlacement(i, FAST_LETTERS.length)),
-    [],
-  );
-  const arcPlacementsRef = useRef(arcPlacements);
-  arcPlacementsRef.current = arcPlacements;
   const arcOffsetRef = useRef<Point>({ x: 0, y: 0 });
 
   useLayoutEffect(() => {
@@ -144,7 +142,7 @@ export function FastSection() {
 
       if (inlineLayout.length >= 1) {
         const first = inlineLayout[0];
-        const arc0 = arcPlacementsRef.current[0];
+        const arc0 = arcPlacements[0];
         if (arc0) {
           arcOffsetRef.current = {
             x: first.x - arc0.x,
@@ -194,7 +192,7 @@ export function FastSection() {
       }
 
       const clipRight = clipRightForLetters();
-      const arc = arcPlacementsRef.current;
+      const arc = arcPlacements;
       const { x: arcOx, y: arcOy } = arcOffsetRef.current;
 
       nodes.forEach((letter, index) => {
@@ -289,7 +287,7 @@ export function FastSection() {
                           {
                             "--s": letter.size,
                             "--pull": letter.pull,
-                            "--c": letter.color,
+                            "--t": (i / Math.max(1, FAST_LETTERS.length - 1)).toFixed(3),
                           } as CSSProperties
                         }
                       >

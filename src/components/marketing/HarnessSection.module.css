@@ -1,0 +1,167 @@
+.section {
+  container-type: inline-size;
+  background: #ff6600;
+  scroll-margin-block-start: 72px;
+}
+
+.frame {
+  --figma-unit: min(1px, calc(100cqi / 1440));
+  --panel-width: min(1060px, max(73.611111%, min(760px, 86%)));
+  --panel-inset: calc((100% - var(--panel-width)) / 2);
+  --panel-top: calc(150 * var(--figma-unit));
+  --clap-height: calc(236 * var(--figma-unit));
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  min-block-size: calc(683 * var(--figma-unit));
+  padding-block: var(--panel-top) max(112px, calc(170 * var(--figma-unit)));
+}
+
+.leftCable,
+.rightCable {
+  position: absolute;
+  inset-block-start: 0;
+  inline-size: calc(var(--panel-inset) + 1px);
+  block-size: calc(var(--panel-top) + max(24px, 41 * var(--figma-unit)));
+  stroke-width: max(3px, 5 * var(--figma-unit));
+  overflow: visible;
+  pointer-events: none;
+}
+
+.leftCable {
+  inset-inline-start: 0;
+}
+
+.rightCable {
+  inset-inline-end: 0;
+  transform: scaleX(-1);
+}
+
+.panel {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 426fr) minmax(0, 539fr);
+  align-items: center;
+  gap: max(18px, 31 * var(--figma-unit));
+  inline-size: var(--panel-width);
+  min-block-size: max(198px, 260 * var(--figma-unit));
+  margin-inline: auto;
+  padding: max(18px, 24 * var(--figma-unit)) max(20px, 32 * var(--figma-unit));
+  border-radius: max(18px, 24 * var(--figma-unit));
+  background: #fff;
+  box-shadow: 0 0 0 max(6px, 10 * var(--figma-unit)) rgb(255 255 255 / 20%);
+  font-family: var(--font-body);
+}
+
+.intro {
+  display: grid;
+  gap: 12px;
+}
+
+.title {
+  margin: 0;
+  color: #181818;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 30px;
+}
+
+.description {
+  max-inline-size: 365px;
+  margin: 0;
+  color: #737373;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: max(6px, 8 * var(--figma-unit));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: max(5px, 7 * var(--figma-unit));
+  min-block-size: max(57px, 73.5 * var(--figma-unit));
+  padding: 6px max(4px, 6 * var(--figma-unit));
+  border: 1px solid #dedede;
+  border-radius: 8px;
+  color: #666;
+  font-family: var(--font-display);
+  font-size: 10px;
+  line-height: 1.2;
+}
+
+.icon {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  inline-size: max(17px, 21 * var(--figma-unit));
+  block-size: max(17px, 21 * var(--figma-unit));
+}
+
+.icon :is(svg, img) {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+}
+
+.claudeIcon {
+  display: block;
+  inline-size: 125%;
+  block-size: 125%;
+  background: #d97757;
+  mask: url("/claude.svg") center / contain no-repeat;
+}
+
+.applause {
+  position: absolute;
+  inset: auto 0 0;
+  block-size: var(--clap-height);
+  background: url("/assets/harness-clap.svg") center bottom / auto 100% repeat-x;
+  opacity: .5;
+  pointer-events: none;
+}
+
+@container (max-width: 879px) {
+  .frame {
+    --panel-width: min(680px, calc(100% - 2 * clamp(20px, 6cqi, 52px)));
+    --panel-top: clamp(52px, 11cqi, 88px);
+    --clap-height: clamp(112px, 33cqi, 178px);
+    min-block-size: auto;
+    padding-block-end: max(92px, calc(var(--clap-height) * .65 + 24px));
+  }
+
+  .panel {
+    grid-template-columns: 1fr;
+    gap: clamp(18px, 3.4cqi, 24px);
+    padding: clamp(20px, 4cqi, 28px);
+  }
+
+  .tile {
+    min-block-size: 56px;
+    font-size: 12px;
+  }
+
+  .icon {
+    inline-size: 20px;
+    block-size: 20px;
+  }
+
+  .applause {
+    background-image: url("/assets/harness-clap-narrow.svg");
+  }
+}
+
+@container (max-width: 549px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

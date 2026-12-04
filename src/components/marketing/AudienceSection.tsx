@@ -45,22 +45,6 @@ export function cardGrowProgress(top: number, viewHeight: number) {
   return Math.min(1, Math.max(0, (start - top) / span));
 }
 
-/** Card grows from a smaller size to its final size as it rises through the viewport. */
-function paintCardGrow(cascade: HTMLElement) {
-  const cards = cascade.querySelectorAll<HTMLElement>(
-    ".landing-audience-cascade-card",
-  );
-  const viewHeight = window.innerHeight || 1;
-
-  for (const card of cards) {
-    const progress = cardGrowProgress(card.getBoundingClientRect().top, viewHeight);
-    const scale = 0.78 + 0.22 * progress;
-    const opacity = 0.7 + 0.3 * progress;
-    card.style.transform = `scale(${scale.toFixed(3)})`;
-    card.style.opacity = opacity.toFixed(3);
-  }
-}
-
 export function AudienceSection() {
   const cascadeRef = useRef<HTMLDivElement>(null);
 
@@ -73,10 +57,22 @@ export function AudienceSection() {
     ).matches;
     if (reduce) return;
 
+    const cards = Array.from(cascade.querySelectorAll<HTMLElement>(".landing-audience-cascade-card"));
+    const lastProgress: number[] = [];
     let frame = 0;
     const paint = () => {
       frame = 0;
-      paintCardGrow(cascade);
+      const viewHeight = window.innerHeight || 1;
+      const progress = cards.map((card) =>
+        cardGrowProgress(card.getBoundingClientRect().top, viewHeight),
+      );
+      cards.forEach((card, index) => {
+        const value = progress[index];
+        if (value === lastProgress[index]) return;
+        lastProgress[index] = value;
+        card.style.transform = `scale(${(0.78 + 0.22 * value).toFixed(3)})`;
+        card.style.opacity = (0.7 + 0.3 * value).toFixed(3);
+      });
     };
     const requestPaint = () => {
       if (frame) return;
@@ -93,12 +89,10 @@ export function AudienceSection() {
       window.removeEventListener("resize", requestPaint);
       if (frame) cancelAnimationFrame(frame);
       cascade.classList.remove("is-scrub");
-      cascade
-        .querySelectorAll<HTMLElement>(".landing-audience-cascade-card")
-        .forEach((card) => {
-          card.style.removeProperty("transform");
-          card.style.removeProperty("opacity");
-        });
+      cards.forEach((card) => {
+        card.style.removeProperty("transform");
+        card.style.removeProperty("opacity");
+      });
     };
   }, []);
 

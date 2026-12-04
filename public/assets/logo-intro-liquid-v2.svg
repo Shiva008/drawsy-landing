@@ -1,0 +1,314 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1100 -1100 3285 3285" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Logo intro">
+<title>Logo intro</title>
+<!--
+  Logo splash intro · liquid v2 · ~3.4s · plays once, ends fully transparent
+  Assemble → anticipation → pulled into orange (camera centres on it) → orange squash & pop
+  → droplets burst out, hang, grow, drift back and merge like water → wind-up → liquid splash
+  with brand-colour spray → organic liquid hole reveals the site
+-->
+<style><![CDATA[
+  * { transform-box: view-box; }
+
+  /* 1 ─ assemble: masked reveals, expo-out, overlapping */
+  #purple { animation: rise-purple .62s cubic-bezier(.16,1,.3,1) .05s both; }
+  #green  { animation: rise-green  .55s cubic-bezier(.16,1,.3,1) .16s both; }
+  #blue   { animation: drop-blue   .5s  cubic-bezier(.16,1,.3,1) .28s both; }
+  #pink   { transform-origin: 516px 374px; animation: pink-drop .62s .38s both; }
+  #orange { transform-origin: 540px 790px; animation: spin-in .55s cubic-bezier(.34,1.56,.64,1) .52s both; }
+  @keyframes rise-purple { from { transform: translate(-480px,548px); } to { transform: none; } }
+  @keyframes rise-green  { from { transform: translate(-150px,620px); } to { transform: none; } }
+  @keyframes drop-blue   { from { transform: translate(125px,-460px); } to { transform: none; } }
+  @keyframes pink-drop {
+    0%   { transform: translateY(-420px) scale(.6,1.3); opacity: 0; animation-timing-function: cubic-bezier(.55,0,1,.45); }
+    10%  { opacity: 1; }
+    55%  { transform: translateY(0) scale(1.35,.65); animation-timing-function: cubic-bezier(.16,1,.3,1); }
+    78%  { transform: translateY(-38px) scale(.92,1.1); animation-timing-function: cubic-bezier(.55,0,1,.45); }
+    100% { transform: none; }
+  }
+  @keyframes spin-in { from { transform: scale(0) rotate(-120deg); } to { transform: none; } }
+
+  /* 2 ─ breathe + camera re-centres on orange */
+  #logo { transform-origin: 542px 560px; animation: breathe .45s cubic-bezier(.45,0,.55,1) .98s both; }
+  @keyframes breathe { 0%,100% { transform: scale(1); } 50% { transform: scale(1.035); } }
+  #cam { animation: cam .55s cubic-bezier(.65,0,.35,1) 1.08s both; }
+  @keyframes cam { to { transform: translate(2px,-248px); } }
+
+  /* 3 ─ anticipation, then pulled into orange */
+  .suck { transform-origin: 540px 790px; animation: suck .42s both; }
+  #s-blue { animation-delay: 1.14s; } #s-green { animation-delay: 1.18s; }
+  #s-pink { animation-delay: 1.2s; }  #s-purple { animation-delay: 1.23s; }
+  @keyframes suck {
+    0%   { transform: none; animation-timing-function: cubic-bezier(.33,1,.68,1); }
+    30%  { transform: scale(1.07); animation-timing-function: cubic-bezier(.7,0,.84,0); }
+    100% { transform: scale(0) rotate(35deg); opacity: .6; }
+  }
+
+  /* 4 ─ orange holds, squash, stretch, pops */
+  #o-pop { transform-origin: 540px 790px; animation: bubble .46s 1.3s both; }
+  @keyframes bubble {
+    0%   { transform: none; animation-timing-function: cubic-bezier(.3,0,.5,1); }
+    20%  { transform: scale(1.06); animation-timing-function: cubic-bezier(.45,0,.55,1); }
+    50%  { transform: scale(.72,.84) rotate(-8deg); animation-timing-function: cubic-bezier(.34,1.56,.64,1); }
+    80%  { transform: scale(1.3) rotate(6deg); opacity: 1; animation-timing-function: cubic-bezier(.7,0,.84,0); }
+    100% { transform: scale(1.75) rotate(9deg); opacity: 0; }
+  }
+  #ring { transform-origin: 540px 790px; animation: ring .5s cubic-bezier(.16,1,.3,1) 1.66s both; }
+  @keyframes ring { from { transform: scale(.5); opacity: 0; stroke-width: 34; } 15% { opacity: .8; } to { transform: scale(3.4); opacity: 0; stroke-width: 2; } }
+
+  /* 5 ─ droplets: burst out → hang → grow & merge → wind-up → splash */
+  .drop { transform-origin: 540px 790px; }
+  #core { transform-origin: 540px 790px; animation: core 1.2s 1.60s both; }
+  @keyframes core {
+    0%   { transform: scale(0); }
+    46%  { transform: scale(0); animation-timing-function: cubic-bezier(.34,1.56,.64,1); }
+    62%  { transform: scale(1.55); animation-timing-function: cubic-bezier(.45,0,.55,1); }
+    70%  { transform: scale(1.3,1.38); animation-timing-function: cubic-bezier(.6,0,.85,.25); }
+    100% { transform: scale(80); }
+  }
+    #d0{animation:d0 1.2s 1.62s both}
+  #d1{animation:d1 1.2s 1.63s both}
+  #d2{animation:d2 1.2s 1.63s both}
+  #d3{animation:d3 1.2s 1.62s both}
+  #d4{animation:d4 1.2s 1.61s both}
+  #d5{animation:d5 1.2s 1.63s both}
+  #d6{animation:d6 1.2s 1.62s both}
+  #d7{animation:d7 1.2s 1.63s both}
+  #d8{animation:d8 1.2s 1.63s both}
+  #s0{animation:s0 .55s cubic-bezier(.16,1,.3,1) 2.57s both}
+  #s1{animation:s1 .55s cubic-bezier(.16,1,.3,1) 2.56s both}
+  #s2{animation:s2 .55s cubic-bezier(.16,1,.3,1) 2.50s both}
+  #s3{animation:s3 .55s cubic-bezier(.16,1,.3,1) 2.50s both}
+  #s4{animation:s4 .55s cubic-bezier(.16,1,.3,1) 2.50s both}
+  #s5{animation:s5 .55s cubic-bezier(.16,1,.3,1) 2.55s both}
+  #s6{animation:s6 .55s cubic-bezier(.16,1,.3,1) 2.51s both}
+  #s7{animation:s7 .55s cubic-bezier(.16,1,.3,1) 2.50s both}
+  #s8{animation:s8 .55s cubic-bezier(.16,1,.3,1) 2.57s both}
+  #s9{animation:s9 .55s cubic-bezier(.16,1,.3,1) 2.51s both}
+  #s10{animation:s10 .55s cubic-bezier(.16,1,.3,1) 2.50s both}
+  #s11{animation:s11 .55s cubic-bezier(.16,1,.3,1) 2.55s both}
+  #s12{animation:s12 .55s cubic-bezier(.16,1,.3,1) 2.50s both}
+  #s13{animation:s13 .55s cubic-bezier(.16,1,.3,1) 2.52s both}
+  #s14{animation:s14 .55s cubic-bezier(.16,1,.3,1) 2.54s both}
+  #s15{animation:s15 .55s cubic-bezier(.16,1,.3,1) 2.56s both}
+@keyframes d0{
+ 0%{transform:translate(0.0px,-0.0px) rotate(-1.4deg) scale(0);animation-timing-function:cubic-bezier(.16,1,.3,1)}
+ 12%{transform:translate(440.9px,-10.5px) rotate(-1.4deg) scale(.5,.22);animation-timing-function:cubic-bezier(.33,1,.68,1)}
+ 22%{transform:translate(408.3px,-9.7px) rotate(-1.4deg) scale(.34);animation-timing-function:cubic-bezier(.45,0,.55,1)}
+ 50%{transform:translate(183.7px,-4.4px) rotate(-1.4deg) scale(.95,.78);animation-timing-function:cubic-bezier(.45,0,.55,1)}
+ 62%{transform:translate(69.4px,-1.7px) rotate(-1.4deg) scale(1);animation-timing-function:cubic-bezier(.3,0,.5,1)}
+ 70%{transform:translate(40.8px,-1.0px) rotate(-1.4deg) scale(.9,1.05);animation-timing-function:cubic-bezier(.6,0,.85,.25)}
+ 100%{transform:translate(8028.9px,-191.2px) rotate(-1.4deg) scale(34.0,18.1)}}
+@keyframes d1{
+ 0%{transform:translate(0.0px,0.0px) rotate(42.5deg) scale(0);animation-timing-function:cubic-bezier(.16,1,.3,1)}
+ 12%{transform:translate(283.3px,259.7px) rotate(42.5deg) scale(.5,.22);animation-timing-function:cubic-bezier(.33,1,.68,1)}
+ 22%{transform:translate(262.3px,240.4px) rotate(42.5deg) scale(.34);animation-timing-function:cubic-bezier(.45,0,.55,1)}
+ 50%{transform:translate(118.1px,108.2px) rotate(42.5deg) scale(.95,.78);animation-timing-function:cubic-bezier(.45,0,.55,1)}
+ 62%{transform:translate(44.6px,40.9px) rotate(42.5deg) scale(1);animation-timing-function:cubic-bezier(.3,0,.5,1)}
+ 70%{transform:translate(26.2px,24.0px) rotate(42.5deg) scale(.9,1.05);animation-timing-function:cubic-bezier(.6,0,.85,.25)}
+ 100%{transform:translate(5404.1px,4952.6px) rotate(42.5deg) scale(36.4,19.4)}}
+@keyframes d2{
+ 0%{transform:translate(0.0px,0.0px) rotate(68.4deg) scale(0);animation-timing-function:cubic-bezier(.16,1,.3,1)}
+ 12%{transform:translate(148.3px,374.0px) rotate(68.4deg) scale(.5,.22);animation-timing-function:cubic-bezier(.33,1,.68,1)}
+ 22%{transform:translate(137.3px,346.3px) rotate(68.4deg) scale(.34);animation-timing-function:cubic-bezier(.45,0,.55,1)}
+ 50%{transform:translate(61.8px,155.8px) rotate(68.4deg) scale(.95,.78);animation-timing-function:cubic-bezier(.45,0,.55,1)}
+ 62%{transform:translate(23.3px,58.9px) rotate(68.4deg) scale(1);animation-timing-function:cubic-bezier(.3,0,.5,1)}
+ 70%{transform:translate(13.7px,34.6px) rotate(68.4deg) scale(.9,1.05);animation-timing-function:cubic-bezier(.6,0,.85,.25)}
+ 100%{transform:translate(2437.8px,6148.5px) rotate(68.4deg) scale(39.1,20.9)}}
+@keyframes d3{
+ 0%{transform:translate(-0.0px,0.0px) rotate(106.9deg) scale(0);animation-timing-function:cubic-bezier(.16,1,.3,1)}
+ 12%{transform:translate(-146.6px,483.2px) rotate(106.9deg) scale(.5,.22);animation-timing-function:cubic-bezier(.33,1,.68,1)}
+ 22%{transform:translate(-135.7px,447.4px) rotate(106.9deg) scale(.34);animation-timing-function:cubic-bezier(.45,0,.55,1)}
+ 50%{transform:translate(-61.1px,201.3px) rotate(106.9deg) scale(.95,.78);animation-timing-function:cubic-bezier(.45,0,.55,1)}
+ 62%{transform:translate(-23.1px,76.1px) rotate(106.9deg) scale(1);animation-timing-function:cubic-bezier(.3,0,.5,1)}
+ 70%{transform:translate(-13.6px,44.7px) rotate(106.9deg) scale(.9,1.05);animation-timing-function:cubic-bezier(.6,0,.85,.25)}
+ 100%{transform:translate(-2351.4px,7751.3px) rotate(106.9deg) scale(36.8,19.6)}}
+@keyframes d4{
+ 0%{transform:translate(-0.0px,0.0px) rotate(150.2deg) scale(0);animation-timing-function:cubic-bezier(.16,1,.3,1)}
+ 12%{transform:translate(-311.2px,178.3px) rotate(150.2deg) scale(.5,.22);animation-timing-function:cubic-bezier(.33,1,.68,1)}
+ 22%{transform:translate(-288.2px,165.1px) rotate(150.2deg) scale(.34);animation-timing-function:cubic-bezier(.45,0,.55,1)}
+ 50%{transform:translate(-129.7px,74.3px) rotate(150.2deg) scale(.95,.78);animation-timing-function:cubic-bezier(.45,0,.55,1)}
+ 62%{transform:translate(-49.0px,28.1px) rotate(150.2deg) scale(1);animation-timing-function:cubic-bezier(.3,0,.5,1)}
+ 70%{transform:translate(-28.8px,16.5px) rotate(150.2deg) scale(.9,1.05);animation-timing-function:cubic-bezier(.6,0,.85,.25)}
+ 100%{transform:translate(-6384.5px,3658.2px) rotate(150.2deg) scale(27.9,14.9)}}
+@keyframes d5{
+ 0%{transform:translate(-0.0px,-0.0px) rotate(192.6deg) scale(0);animation-timing-function:cubic-bezier(.16,1,.3,1)}
+ 12%{transform:translate(-352.2px,-78.8px) rotate(192.6deg) scale(.5,.22);animation-timing-function:cubic-bezier(.33,1,.68,1)}
+ 22%{transform:translate(-326.2px,-72.9px) rotate(192.6deg) scale(.34);animation-timing-function:cubic-bezier(.45,0,.55,1)}
+ 50%{transform:translate(-146.8px,-32.8px) rotate(192.6deg) scale(.95,.78);animation-timing-function:cubic-bezier(.45,0,.55,1)}
+ 62%{transform:translate(-55.4px,-12.4px) rotate(192.6deg) scale(1);animation-timing-function:cubic-bezier(.3,0,.5,1)}
+ 70%{transform:translate(-32.6px,-7.3px) rotate(192.6deg) scale(.9,1.05);animation-timing-function:cubic-bezier(.6,0,.85,.25)}
+ 100%{transform:translate(-7073.9px,-1582.1px) rotate(192.6deg) scale(33.6,17.9)}}
+@keyframes d6{
+ 0%{transform:translate(-0.0px,-0.0px) rotate(240.5deg) scale(0);animation-timing-function:cubic-bezier(.16,1,.3,1)}
+ 12%{transform:translate(-222.8px,-394.6px) rotate(240.5deg) scale(.5,.22);animation-timing-function:cubic-bezier(.33,1,.68,1)}
+ 22%{transform:translate(-206.3px,-365.4px) rotate(240.5deg) scale(.34);animation-timing-function:cubic-bezier(.45,0,.55,1)}
+ 50%{transform:translate(-92.9px,-164.4px) rotate(240.5deg) scale(.95,.78);animation-timing-function:cubic-bezier(.45,0,.55,1)}
+ 62%{transform:translate(-35.1px,-62.1px) rotate(240.5deg) scale(1);animation-timing-function:cubic-bezier(.3,0,.5,1)}
+ 70%{transform:translate(-20.6px,-36.5px) rotate(240.5deg) scale(.9,1.05);animation-timing-function:cubic-bezier(.6,0,.85,.25)}
+ 100%{transform:translate(-3594.1px,-6365.0px) rotate(240.5deg) scale(36.9,19.7)}}
+@keyframes d7{
+ 0%{transform:translate(0.0px,-0.0px) rotate(273.6deg) scale(0);animation-timing-function:cubic-bezier(.16,1,.3,1)}
+ 12%{transform:translate(32.2px,-506.2px) rotate(273.6deg) scale(.5,.22);animation-timing-function:cubic-bezier(.33,1,.68,1)}
+ 22%{transform:translate(29.9px,-468.7px) rotate(273.6deg) scale(.34);animation-timing-function:cubic-bezier(.45,0,.55,1)}
+ 50%{transform:translate(13.4px,-210.9px) rotate(273.6deg) scale(.95,.78);animation-timing-function:cubic-bezier(.45,0,.55,1)}
+ 62%{transform:translate(5.1px,-79.7px) rotate(273.6deg) scale(1);animation-timing-function:cubic-bezier(.3,0,.5,1)}
+ 70%{transform:translate(3.0px,-46.9px) rotate(273.6deg) scale(.9,1.05);animation-timing-function:cubic-bezier(.6,0,.85,.25)}
+ 100%{transform:translate(518.3px,-8136.2px) rotate(273.6deg) scale(39.6,21.1)}}
+@keyframes d8{
+ 0%{transform:translate(0.0px,-0.0px) rotate(314.7deg) scale(0);animation-timing-function:cubic-bezier(.16,1,.3,1)}
+ 12%{transform:translate(275.2px,-278.0px) rotate(314.7deg) scale(.5,.22);animation-timing-function:cubic-bezier(.33,1,.68,1)}
+ 22%{transform:translate(254.8px,-257.4px) rotate(314.7deg) scale(.34);animation-timing-function:cubic-bezier(.45,0,.55,1)}
+ 50%{transform:translate(114.6px,-115.8px) rotate(314.7deg) scale(.95,.78);animation-timing-function:cubic-bezier(.45,0,.55,1)}
+ 62%{transform:translate(43.3px,-43.8px) rotate(314.7deg) scale(1);animation-timing-function:cubic-bezier(.3,0,.5,1)}
+ 70%{transform:translate(25.5px,-25.7px) rotate(314.7deg) scale(.9,1.05);animation-timing-function:cubic-bezier(.6,0,.85,.25)}
+ 100%{transform:translate(4890.3px,-4940.3px) rotate(314.7deg) scale(28.1,15.0)}}
+@keyframes s0{
+ 0%{transform:translate(-121.6px,87.9px) rotate(144.1deg) scale(0,0);opacity:1}
+ 20%{transform:translate(-681.0px,492.1px) rotate(144.1deg) scale(2.09,0.52);opacity:1}
+ 100%{transform:translate(-1945.6px,1406.1px) rotate(144.1deg) scale(0.44);opacity:0}}
+@keyframes s1{
+ 0%{transform:translate(86.1px,-122.8px) rotate(305.0deg) scale(0,0);opacity:1}
+ 20%{transform:translate(261.3px,-372.8px) rotate(305.0deg) scale(1.79,0.45);opacity:1}
+ 100%{transform:translate(746.6px,-1065.1px) rotate(305.0deg) scale(0.37);opacity:0}}
+@keyframes s2{
+ 0%{transform:translate(-147.3px,28.1px) rotate(169.2deg) scale(0,0);opacity:1}
+ 20%{transform:translate(-885.1px,168.9px) rotate(169.2deg) scale(2.11,0.53);opacity:1}
+ 100%{transform:translate(-2528.8px,482.6px) rotate(169.2deg) scale(0.44);opacity:0}}
+@keyframes s3{
+ 0%{transform:translate(-103.1px,-109.0px) rotate(226.6deg) scale(0,0);opacity:1}
+ 20%{transform:translate(-556.0px,-588.0px) rotate(226.6deg) scale(1.89,0.47);opacity:1}
+ 100%{transform:translate(-1588.5px,-1680.0px) rotate(226.6deg) scale(0.39);opacity:0}}
+@keyframes s4{
+ 0%{transform:translate(-74.4px,130.3px) rotate(119.7deg) scale(0,0);opacity:1}
+ 20%{transform:translate(-443.2px,776.0px) rotate(119.7deg) scale(2.71,0.68);opacity:1}
+ 100%{transform:translate(-1266.2px,2217.2px) rotate(119.7deg) scale(0.57);opacity:0}}
+@keyframes s5{
+ 0%{transform:translate(3.4px,150.0px) rotate(88.7deg) scale(0,0);opacity:1}
+ 20%{transform:translate(11.4px,500.8px) rotate(88.7deg) scale(1.54,0.39);opacity:1}
+ 100%{transform:translate(32.5px,1431.0px) rotate(88.7deg) scale(0.32);opacity:0}}
+@keyframes s6{
+ 0%{transform:translate(65.8px,134.8px) rotate(64.0deg) scale(0,0);opacity:1}
+ 20%{transform:translate(311.4px,637.5px) rotate(64.0deg) scale(2.19,0.55);opacity:1}
+ 100%{transform:translate(889.8px,1821.4px) rotate(64.0deg) scale(0.46);opacity:0}}
+@keyframes s7{
+ 0%{transform:translate(-17.0px,-149.0px) rotate(263.5deg) scale(0,0);opacity:1}
+ 20%{transform:translate(-58.4px,-511.3px) rotate(263.5deg) scale(2.52,0.63);opacity:1}
+ 100%{transform:translate(-166.9px,-1460.8px) rotate(263.5deg) scale(0.53);opacity:0}}
+@keyframes s8{
+ 0%{transform:translate(-131.8px,71.6px) rotate(151.5deg) scale(0,0);opacity:1}
+ 20%{transform:translate(-484.8px,263.6px) rotate(151.5deg) scale(1.89,0.47);opacity:1}
+ 100%{transform:translate(-1385.3px,753.0px) rotate(151.5deg) scale(0.39);opacity:0}}
+@keyframes s9{
+ 0%{transform:translate(49.4px,-141.6px) rotate(289.2deg) scale(0,0);opacity:1}
+ 20%{transform:translate(195.4px,-560.3px) rotate(289.2deg) scale(2.93,0.73);opacity:1}
+ 100%{transform:translate(558.3px,-1600.8px) rotate(289.2deg) scale(0.61);opacity:0}}
+@keyframes s10{
+ 0%{transform:translate(-118.1px,92.5px) rotate(141.9deg) scale(0,0);opacity:1}
+ 20%{transform:translate(-664.3px,520.2px) rotate(141.9deg) scale(2.52,0.63);opacity:1}
+ 100%{transform:translate(-1898.1px,1486.2px) rotate(141.9deg) scale(0.52);opacity:0}}
+@keyframes s11{
+ 0%{transform:translate(149.7px,-10.1px) rotate(356.1deg) scale(0,0);opacity:1}
+ 20%{transform:translate(550.8px,-37.1px) rotate(356.1deg) scale(1.87,0.47);opacity:1}
+ 100%{transform:translate(1573.7px,-105.9px) rotate(356.1deg) scale(0.39);opacity:0}}
+@keyframes s12{
+ 0%{transform:translate(-71.4px,131.9px) rotate(118.4deg) scale(0,0);opacity:1}
+ 20%{transform:translate(-280.8px,518.7px) rotate(118.4deg) scale(1.56,0.39);opacity:1}
+ 100%{transform:translate(-802.2px,1482.1px) rotate(118.4deg) scale(0.33);opacity:0}}
+@keyframes s13{
+ 0%{transform:translate(-130.2px,-74.5px) rotate(209.8deg) scale(0,0);opacity:1}
+ 20%{transform:translate(-490.9px,-280.9px) rotate(209.8deg) scale(2.45,0.61);opacity:1}
+ 100%{transform:translate(-1402.5px,-802.7px) rotate(209.8deg) scale(0.51);opacity:0}}
+@keyframes s14{
+ 0%{transform:translate(-143.6px,43.5px) rotate(163.2deg) scale(0,0);opacity:1}
+ 20%{transform:translate(-853.2px,258.3px) rotate(163.2deg) scale(2.25,0.56);opacity:1}
+ 100%{transform:translate(-2437.6px,738.0px) rotate(163.2deg) scale(0.47);opacity:0}}
+@keyframes s15{
+ 0%{transform:translate(100.3px,-111.6px) rotate(311.9deg) scale(0,0);opacity:1}
+ 20%{transform:translate(359.8px,-400.3px) rotate(311.9deg) scale(1.70,0.42);opacity:1}
+ 100%{transform:translate(1027.9px,-1143.6px) rotate(311.9deg) scale(0.35);opacity:0}}
+
+  /* 6 ─ organic liquid hole */
+  #hole { transform-origin: 542px 542px; animation: hole .72s cubic-bezier(.55,0,.15,1) 2.78s both; }
+  @keyframes hole { from { transform: scale(0) rotate(0); } to { transform: scale(105) rotate(40deg); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: .01s !important; animation-delay: 0s !important; }
+    #scene { animation: fadeout .4s .6s both !important; }
+    @keyframes fadeout { to { opacity: 0; } }
+  }
+]]></style>
+<defs>
+  <clipPath id="floor"><rect x="-6000" y="-6000" width="13000" height="6906"/></clipPath>
+  <clipPath id="ceil"><rect x="-6000" y="178.6" width="13000" height="7000"/></clipPath>
+  <!-- The viewBox plus camera travel and blur bleed bounds the visible filter. -->
+  <filter id="goo" filterUnits="userSpaceOnUse" x="-1180" y="-1180" width="3450" height="3700" color-interpolation-filters="sRGB">
+    <feGaussianBlur stdDeviation="15"/>
+    <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 26 -10"/>
+  </filter>
+  <filter id="goo-s" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur stdDeviation="6"/>
+    <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -9"/>
+  </filter>
+  <mask id="reveal" maskUnits="userSpaceOnUse" x="-6000" y="-6000" width="13000" height="13000">
+    <rect x="-6000" y="-6000" width="13000" height="13000" fill="#fff"/>
+    <g id="hole"><g filter="url(#goo-s)" fill="#000">
+      <circle cx="542" cy="542" r="34"/>
+      <circle cx="565.8" cy="545.0" r="18.5"/><circle cx="559.2" cy="558.8" r="23.4"/><circle cx="532.6" cy="564.1" r="18.0"/><circle cx="518.9" cy="548.4" r="24.8"/><circle cx="520.8" cy="530.7" r="20.2"/><circle cx="533.0" cy="519.7" r="16.4"/><circle cx="560.2" cy="526.3" r="18.4"/>
+    </g></g>
+  </mask>
+</defs>
+
+<g id="scene" mask="url(#reveal)">
+  <rect x="-6000" y="-6000" width="13000" height="13000" fill="#fff8f2"/>
+  <g id="cam">
+    <g id="logo">
+      <g class="suck" id="s-purple"><g clip-path="url(#floor)">
+        <path id="purple" d="M86.56 809.036L433.657 252.824L638.487 179.119V431.515L172.692 905.881L86.56 809.036Z" fill="#685ED8" stroke="#685ED8"/>
+      </g></g>
+      <g class="suck" id="s-green"><g clip-path="url(#floor)">
+        <path id="green" d="M776.469 425.944L664.198 905.881H809.893L915.737 480.365L776.469 425.944Z" fill="#3A994C" stroke="#3A994C"/>
+      </g></g>
+      <g class="suck" id="s-blue"><g clip-path="url(#ceil)">
+        <path id="blue" d="M827.462 241.254L797.038 349.24L938.019 404.09L998.011 179.119L827.462 241.254Z" fill="#56A2E8" stroke="#56A2E8"/>
+      </g></g>
+      <g class="suck" id="s-pink">
+        <circle id="pink" cx="515.932" cy="373.665" r="51.7788" fill="#FF8383" stroke="#FF8383"/>
+      </g>
+      <g id="o-pop">
+        <path id="orange" d="M593.065 601.635L446.513 752.472L472.652 905.452H638.487L593.065 601.635Z" fill="#F17634" stroke="#F17634"/>
+      </g>
+    </g>
+    <circle id="ring" cx="540" cy="790" r="160" fill="none" stroke="#F17634"/>
+    <g>
+      <circle id="s0" class="drop" cx="540" cy="790" r="22" fill="#685ED8"/>
+      <circle id="s1" class="drop" cx="540" cy="790" r="22" fill="#FF8383"/>
+      <circle id="s2" class="drop" cx="540" cy="790" r="22" fill="#3A994C"/>
+      <circle id="s3" class="drop" cx="540" cy="790" r="22" fill="#56A2E8"/>
+      <circle id="s4" class="drop" cx="540" cy="790" r="22" fill="#F17634"/>
+      <circle id="s5" class="drop" cx="540" cy="790" r="22" fill="#685ED8"/>
+      <circle id="s6" class="drop" cx="540" cy="790" r="22" fill="#FF8383"/>
+      <circle id="s7" class="drop" cx="540" cy="790" r="22" fill="#3A994C"/>
+      <circle id="s8" class="drop" cx="540" cy="790" r="22" fill="#56A2E8"/>
+      <circle id="s9" class="drop" cx="540" cy="790" r="22" fill="#F17634"/>
+      <circle id="s10" class="drop" cx="540" cy="790" r="22" fill="#685ED8"/>
+      <circle id="s11" class="drop" cx="540" cy="790" r="22" fill="#FF8383"/>
+      <circle id="s12" class="drop" cx="540" cy="790" r="22" fill="#3A994C"/>
+      <circle id="s13" class="drop" cx="540" cy="790" r="22" fill="#56A2E8"/>
+      <circle id="s14" class="drop" cx="540" cy="790" r="22" fill="#F17634"/>
+      <circle id="s15" class="drop" cx="540" cy="790" r="22" fill="#685ED8"/>
+    </g>
+    <g filter="url(#goo)" fill="#F17634">
+      <circle id="core" cx="540" cy="790" r="85"/>
+      <circle id="d0" class="drop" cx="540" cy="790" r="95"/>
+      <circle id="d1" class="drop" cx="540" cy="790" r="95"/>
+      <circle id="d2" class="drop" cx="540" cy="790" r="95"/>
+      <circle id="d3" class="drop" cx="540" cy="790" r="95"/>
+      <circle id="d4" class="drop" cx="540" cy="790" r="95"/>
+      <circle id="d5" class="drop" cx="540" cy="790" r="95"/>
+      <circle id="d6" class="drop" cx="540" cy="790" r="95"/>
+      <circle id="d7" class="drop" cx="540" cy="790" r="95"/>
+      <circle id="d8" class="drop" cx="540" cy="790" r="95"/>
+    </g>
+  </g>
+</g>
+</svg>

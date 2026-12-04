@@ -3,7 +3,7 @@ import { siteConfig } from "./site";
 export const seoConfig = {
   titleTemplate: `%s | ${siteConfig.name}`,
 
-  defaultTitle: `${siteConfig.name} — AI-Native Visual Workspace`,
+  defaultTitle: `${siteConfig.name} : AI Native Visual Canvas`,
 
   description: siteConfig.description,
 

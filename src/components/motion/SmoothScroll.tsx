@@ -3,25 +3,23 @@
 import Lenis from "lenis";
 import { useEffect } from "react";
 
-/** Matches main Drawsy marketing site nav clearance (see scroll-padding-top). */
-export const NAV_OFFSET = -72;
-
 let scroller: Lenis | null = null;
 
 export function getSmoothScroller() {
   return scroller;
 }
 
-/** Lenis smooth scroll — same tuning as D:\\DrawsyAI\\drawsyai. */
+/** Match the wheel response on the Two26 Studio homepage. */
 export function SmoothScroll() {
   useEffect(() => {
+    const coarsePointer = window.matchMedia("(pointer: coarse)").matches;
     const lenis = new Lenis({
       autoRaf: true,
       autoResize: true,
       smoothWheel: true,
       syncTouch: false,
-      lerp: 0.048,
-      wheelMultiplier: 0.42,
+      duration: coarsePointer ? 1.1 : 1.7,
+      wheelMultiplier: 0.9,
       touchMultiplier: 1,
       gestureOrientation: "vertical",
       overscroll: true,

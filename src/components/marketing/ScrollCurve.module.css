@@ -1,0 +1,431 @@
+.section {
+  position: relative;
+  z-index: 5;
+  overflow: clip;
+  background: var(--background);
+}
+
+.track {
+  position: relative;
+  width: min(100%, 1440px);
+  margin-inline: auto;
+  container: curve / inline-size;
+  --curve-orange: #ff7c25;
+  --mobile-height: clamp(1053px, 236.42cqi, 1332px);
+}
+
+.desktopPath,
+.mobilePath {
+  display: block;
+  width: 100%;
+  pointer-events: none;
+}
+
+.desktopPath {
+  aspect-ratio: 1440 / 2013;
+}
+
+.entry {
+  --entry-gutter: 0px;
+  position: absolute;
+  top: var(--pen-y);
+  left: calc(-1 * var(--entry-gutter));
+  width: calc((var(--pen-x) + var(--entry-gutter)) * var(--entry-progress, 0));
+  height: calc(100cqi * 50 * 2013 / 1440 / 2205);
+  border-radius: 0 999px 999px 0;
+  background: var(--curve-orange);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+@media (width > 1440px) {
+  .track::before {
+    position: absolute;
+    top: var(--pen-y);
+    left: 0;
+    width: 50vw;
+    height: calc(50px * 2013 / 2205);
+    background: color-mix(in srgb, var(--curve-orange) 20%, transparent);
+    transform: translate(-100%, -50%);
+    pointer-events: none;
+    content: "";
+  }
+
+  .entry {
+    --entry-gutter: calc((100vw - 1440px) / 2);
+  }
+}
+
+.mobilePath {
+  display: none;
+  height: var(--mobile-height);
+}
+
+.guide {
+  stroke: var(--curve-orange);
+  stroke-opacity: 0.2;
+}
+
+.fill {
+  stroke: var(--curve-orange);
+  visibility: hidden;
+}
+
+.fill[data-drawing] {
+  visibility: visible;
+}
+
+.fill.exit {
+  visibility: visible;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 720ms cubic-bezier(0.3, 0.72, 0.26, 1);
+}
+
+.track[data-orion-reached] .exit {
+  stroke-dashoffset: 0;
+}
+
+.copy {
+  position: absolute;
+  z-index: 2;
+  width: min(43cqi, 620px);
+  color: #161616;
+}
+
+.copy h2 {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: clamp(25px, 3.34cqi, 48px);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.copy p {
+  max-width: 580px;
+  margin: clamp(8px, 1.1cqi, 16px) 0 0;
+  font-family: var(--font-body);
+  font-size: clamp(14px, 1.39cqi, 20px);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.hand,
+.accent {
+  font-family: var(--font-hand);
+  font-weight: 400;
+}
+
+.accent {
+  color: #ff6600;
+}
+
+.firstCopy {
+  left: 32.25%;
+  top: 17.55%;
+  width: min(35cqi, 504px);
+}
+
+.secondCopy {
+  left: 33.15%;
+  top: 42.81%;
+}
+
+.thirdCopy {
+  left: 10.8%;
+  top: 72.11%;
+  width: min(47cqi, 677px);
+}
+
+.card {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 22.22cqi;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 0.695cqi solid var(--curve-orange);
+  border-radius: 1.67cqi;
+  background: #fff;
+  transform: translate(-50%, -50%) rotate(var(--card-tilt));
+}
+
+.firstCard {
+  --card-tilt: 15.12deg;
+  left: 83.5%;
+  top: 25.91%;
+}
+
+.diagram {
+  object-fit: cover;
+  object-position: center;
+  border-radius: inherit;
+}
+
+.secondCard {
+  --card-tilt: -11.98deg;
+  left: 17.6%;
+  top: 47.01%;
+}
+
+.thirdCard {
+  --card-tilt: 7.37deg;
+  left: var(--orion-x);
+  top: var(--orion-y);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .track[data-card-1-reached] .firstCard,
+  .track[data-card-2-reached] .secondCard,
+  .track[data-card-3-reached] .thirdCard {
+    animation: card-pop 490ms ease-out both;
+  }
+}
+
+@keyframes card-pop {
+  0%, 100% { transform: translate(-50%, -50%) rotate(var(--card-tilt)); }
+  36% { transform: translate(-50%, -52%) rotate(var(--card-tilt)) scale(1.055); }
+  65% { transform: translate(-50%, -49.5%) rotate(var(--card-tilt)) scale(0.991); }
+}
+
+.orion {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.logos {
+  display: grid;
+  grid-template: repeat(4, 1fr) / repeat(3, 1fr);
+  gap: 5%;
+  width: 78%;
+  height: 80%;
+}
+
+.logos > span {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  margin: auto;
+  width: 64%;
+  aspect-ratio: 1;
+}
+
+.logos :is(svg, img) {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.logos > :nth-child(2) { grid-column: 3; }
+.logos > :nth-child(3) { grid-area: 2 / 2; }
+.logos > :nth-child(4) { grid-area: 2 / 3; }
+.logos > :nth-child(5) { grid-area: 2 / 1; }
+.logos > :nth-child(6) { grid-area: 3 / 2; }
+.logos > :nth-child(7) { grid-area: 4 / 3; }
+.logos > :nth-child(8) { grid-area: 4 / 1; }
+
+.pen,
+.eyes,
+.emoji {
+  position: absolute;
+  z-index: 1;
+  max-width: none;
+  pointer-events: none;
+  user-select: none;
+}
+
+.pen {
+  left: var(--pen-x);
+  top: var(--pen-y);
+  width: clamp(52px, 8.34cqi, 120px);
+  height: auto;
+  transform: translate(-50%, -50%);
+}
+
+.track[data-pen-reached] .pen {
+  animation: pen-nod 560ms ease-out both;
+}
+
+@keyframes pen-nod {
+  0%, 100% { transform: translate(-50%, -50%); }
+  32% { transform: translate(-50%, -54%) rotate(-13deg) scale(1.1); }
+  63% { transform: translate(-50%, -49%) rotate(5deg); }
+}
+
+.eyes {
+  --gaze-target: -19px 8px;
+  left: var(--eyes-x);
+  top: var(--eyes-y);
+  width: 15.42cqi;
+  height: auto;
+  transform: translate(-50%, -50%);
+}
+
+.eyelid,
+.pupil {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.track[data-eyes-reached] .eyelid {
+  animation: eyes-open 680ms cubic-bezier(0.25, 0.72, 0.28, 1) both;
+}
+
+.track[data-eyes-reached] .pupil {
+  animation: pupils-startle 780ms cubic-bezier(0.22, 0.75, 0.25, 1) both;
+}
+
+.pupil {
+  transition: translate 280ms ease-out;
+}
+
+.track[data-eyes-follow] .pupil {
+  translate: var(--gaze-target);
+  transition-delay: 420ms;
+}
+
+@keyframes eyes-open {
+  0%, 100% { transform: scale(1); }
+  12% { transform: scale(0.98, 0.72); }
+  34% { transform: scale(1.07, 1.15); }
+  60% { transform: scale(0.97, 0.96); }
+}
+
+@keyframes pupils-startle {
+  0%, 100% { transform: none; }
+  34% { transform: translate(22px, -2px) scale(0.65); }
+  64% { transform: translateX(2px) scale(1.035); }
+}
+
+.emoji {
+  left: var(--emoji-x);
+  top: var(--emoji-y);
+  width: 10.85cqi;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+}
+
+/* Preserve the SVG export's artboard and tilt around the original PNG. */
+.emoji img {
+  position: absolute;
+  top: 0;
+  left: 19.92%;
+  width: 82%;
+  height: auto;
+  transform: rotate(14.06deg);
+  transform-origin: top left;
+}
+
+.track[data-emoji-reached] .emoji {
+  animation: emoji-pop 540ms ease-out both;
+}
+
+@keyframes emoji-pop {
+  0%, 100% { transform: translate(-50%, -50%); }
+  34% { transform: translate(-50%, -58%) rotate(-7deg) scale(1.21); }
+  65% { transform: translate(-50%, -47%) rotate(5deg) scale(0.96); }
+}
+
+@container curve (width <= 680px) {
+  .desktopPath {
+    display: none;
+  }
+
+  .mobilePath {
+    display: block;
+  }
+
+  .entry {
+    top: var(--mobile-pen-y);
+    width: calc(var(--mobile-pen-x) * var(--entry-progress, 0));
+    height: calc(var(--mobile-height) * 14 / 1275);
+  }
+
+  .copy {
+    left: 7%;
+    width: 82%;
+  }
+
+  .copy h2 {
+    font-size: clamp(26px, 5.8cqi, 39px);
+  }
+
+  .copy p {
+    max-width: 48ch;
+    font-size: clamp(15px, 2.65cqi, 18px);
+  }
+
+  .firstCopy { top: 7.75%; }
+  .secondCopy { top: 38.36%; }
+  .thirdCopy { top: 67.51%; }
+
+  .card {
+    width: clamp(126px, 36cqi, 200px);
+    border-width: clamp(5px, 1.4cqi, 9px);
+    border-radius: clamp(11px, 3cqi, 20px);
+  }
+
+  .firstCard {
+    left: 69%;
+    top: 25.47%;
+  }
+
+  .secondCard {
+    left: 28.8%;
+    top: 55.99%;
+  }
+
+  .thirdCard {
+    left: var(--mobile-orion-x);
+    top: var(--mobile-orion-y);
+  }
+
+  .pen {
+    left: var(--mobile-pen-x);
+    top: var(--mobile-pen-y);
+    width: clamp(52px, 12cqi, 72px);
+  }
+
+  .eyes {
+    --gaze-target: -16px 11px;
+    left: var(--mobile-eyes-x);
+    top: var(--mobile-eyes-y);
+    width: clamp(60px, 19cqi, 105px);
+  }
+
+  .emoji {
+    left: var(--mobile-emoji-x);
+    top: var(--mobile-emoji-y);
+    width: clamp(54px, 12.75cqi, 86px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entry {
+    --entry-progress: 1;
+  }
+
+  .fill,
+  .fill.exit {
+    visibility: visible;
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+
+  .track[data-pen-reached] .pen,
+  .track[data-eyes-reached] .eyelid,
+  .track[data-eyes-reached] .pupil,
+  .track[data-emoji-reached] .emoji {
+    animation: none;
+  }
+
+  .pupil,
+  .track[data-eyes-follow] .pupil {
+    translate: none;
+    transition: none;
+  }
+}

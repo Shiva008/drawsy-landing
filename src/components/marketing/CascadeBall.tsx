@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import {
   CARD_GROW_END,
@@ -67,13 +67,11 @@ function place(ball: HTMLElement, point: Point, opacity: number) {
   ball.style.transform = `translate(-50%, -50%) rotate(${roll}deg)`;
 }
 
+const subscribe = () => () => {};
+
 export function CascadeBall() {
   const ballRef = useRef<HTMLDivElement>(null);
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useSyncExternalStore(subscribe, () => true, () => false);
 
   useEffect(() => {
     const ball = ballRef.current;

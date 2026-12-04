@@ -1,0 +1,90 @@
+.ribbon {
+  position: relative;
+  inline-size: 100%;
+  overflow: clip;
+  scroll-margin-top: 72px;
+  --ribbon-orange: #ff6600;
+}
+
+.art {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.band {
+  fill: none;
+  stroke: var(--ribbon-orange);
+  stroke-width: 100;
+  stroke-linecap: round;
+}
+
+.lettering {
+  fill: #fff;
+  font-family: var(--font-display);
+  font-size: 52px;
+  font-weight: 600;
+  white-space: pre;
+  clip-path: inset(0 0 0 100%) view-box;
+}
+
+.separator {
+  fill-opacity: 0.35;
+}
+
+.pause {
+  position: absolute;
+  inset-inline-end: clamp(12px, 2vw, 32px);
+  inset-block-end: 10px;
+  z-index: 1;
+  padding: 6px 12px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: var(--background);
+  color: var(--foreground);
+  font: 600 12px var(--font-display);
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .ribbon:not(:hover) .pause:not(:focus-visible) {
+    opacity: 0;
+  }
+}
+
+.messages {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .band {
+    stroke-dasharray: none;
+  }
+
+  .lettering {
+    clip-path: none !important;
+  }
+
+  .pause {
+    display: none;
+  }
+
+  .messages {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1.5rem;
+    inline-size: auto;
+    block-size: auto;
+    padding: 0 1rem 1rem;
+    clip-path: none;
+    white-space: normal;
+    text-align: center;
+  }
+}

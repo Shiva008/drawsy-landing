@@ -31,20 +31,6 @@ function hashFromHref(href: string) {
   return i >= 0 ? href.slice(i + 1) : "";
 }
 
-/** Same-page hash links: reveal content + scroll after sticky runway layout. */
-function goToHashTarget(id: string) {
-  document.querySelectorAll("[data-reveal]").forEach((el) => {
-    el.classList.add("is-revealed");
-  });
-  const el = document.getElementById(id);
-  if (!el) return;
-  const go = () => el.scrollIntoView({ behavior: "auto", block: "start" });
-  go();
-  requestAnimationFrame(() => requestAnimationFrame(go));
-  window.setTimeout(go, 120);
-  window.setTimeout(go, 400);
-}
-
 export function LandingNav() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -163,10 +149,10 @@ export function LandingNav() {
       <div className="landing-nav-inner">
         <Link href="/" className="landing-nav-logo" aria-label={brand.name}>
           <Image
-            src="/drawsy_logo.png"
+            src="/assets/drawsy-mark.svg"
             alt=""
-            width={44}
-            height={28}
+            width={32}
+            height={32}
             className="landing-nav-logo-mark"
             priority
           />
@@ -189,7 +175,6 @@ export function LandingNav() {
                   if (window.location.hash !== `#${hashId}`) {
                     window.history.pushState(null, "", `/#${hashId}`);
                   }
-                  goToHashTarget(hashId);
                   window.dispatchEvent(new HashChangeEvent("hashchange"));
                 }}
               >
@@ -245,7 +230,6 @@ export function LandingNav() {
                 if (window.location.hash !== `#${hashId}`) {
                   window.history.pushState(null, "", `/#${hashId}`);
                 }
-                goToHashTarget(hashId);
                 window.dispatchEvent(new HashChangeEvent("hashchange"));
               }}
             >
