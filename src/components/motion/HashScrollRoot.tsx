@@ -12,12 +12,31 @@ export function HashScrollRoot() {
   const pathname = usePathname();
 
   useEffect(() => {
-    let correction: number | undefined;
+    let observer: ResizeObserver | undefined;
+    let frame = 0;
+    let deadline: number | undefined;
 
     const clearCorrection = () => {
-      window.clearTimeout(correction);
-      correction = undefined;
+      observer?.disconnect();
+      observer = undefined;
+      cancelAnimationFrame(frame);
+      window.clearTimeout(deadline);
+      window.removeEventListener("load", align);
     };
+
+    // A route change can mount the scrolling page after the root effect.
+    // Sync Lenis to the browser position and the new document height first.
+    function align() {
+      const el = document.getElementById(window.location.hash.slice(1));
+      if (!el || introBlocking()) return;
+      const lenis = getSmoothScroller();
+      if (lenis) {
+        lenis.resize();
+        lenis.scrollTo(el, { immediate: true });
+      } else {
+        el.scrollIntoView({ behavior: pathname === "/" ? "instant" : "auto", block: "start" });
+      }
+    }
 
     const introBlocking = () => {
       const root = document.documentElement;
@@ -40,24 +59,30 @@ export function HashScrollRoot() {
       const el = document.getElementById(id);
       if (!el) return;
 
-      const go = () => {
-        const lenis = getSmoothScroller();
-        if (lenis) {
-          lenis.scrollTo(el, { immediate: true });
-        } else {
-          el.scrollIntoView({ behavior: "auto", block: "start" });
-        }
-      };
+      if (pathname !== "/") {
+        align();
+        return;
+      }
 
-      go();
-      // Give sticky sections one chance to finish measuring after navigation.
-      correction = window.setTimeout(go, 150);
+      // Follow actual changes to the sticky sections above the destination.
+      // Stop on user input so a late font/image load cannot pull them back.
+      frame = requestAnimationFrame(align);
+      observer = new ResizeObserver(() => {
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(align);
+      });
+      for (const section of document.querySelectorAll("main > *")) {
+        observer.observe(section);
+        if (section === el || section.contains(el)) break;
+      }
+      window.addEventListener("load", align, { once: true });
+      deadline = window.setTimeout(clearCorrection, 2000);
     };
 
     scrollToHash();
 
     window.addEventListener("hashchange", scrollToHash);
-    window.addEventListener("load", scrollToHash, { once: true });
+    window.addEventListener("pointerdown", clearCorrection, { passive: true });
     window.addEventListener("site-intro-done", scrollToHash);
     window.addEventListener("wheel", clearCorrection, { passive: true });
     window.addEventListener("touchstart", clearCorrection, { passive: true });
@@ -66,7 +91,7 @@ export function HashScrollRoot() {
     return () => {
       clearCorrection();
       window.removeEventListener("hashchange", scrollToHash);
-      window.removeEventListener("load", scrollToHash);
+      window.removeEventListener("pointerdown", clearCorrection);
       window.removeEventListener("site-intro-done", scrollToHash);
       window.removeEventListener("wheel", clearCorrection);
       window.removeEventListener("touchstart", clearCorrection);

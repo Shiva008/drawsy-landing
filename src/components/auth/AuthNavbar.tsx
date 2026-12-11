@@ -143,6 +143,7 @@ export function AuthNavbar() {
               <Link
                 key={link.label}
                 href={link.href}
+                scroll={!link.href.startsWith("/#")}
                 className={`auth-nav-link${active ? " is-active" : ""}`}
                 aria-current={active ? "page" : undefined}
               >
@@ -189,6 +190,7 @@ export function AuthNavbar() {
               <Link
                 key={link.label}
                 href={link.href}
+                scroll={!link.href.startsWith("/#")}
                 className={`auth-nav-drawer-link${active ? " is-active" : ""}`}
                 aria-current={active ? "page" : undefined}
                 onClick={() => setOpen(false)}

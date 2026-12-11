@@ -167,9 +167,10 @@ export function LandingNav() {
               <Link
                 key={link.label}
                 href={link.href}
+                scroll={!hashId}
                 className={`landing-nav-link${active ? " is-active" : ""}`}
                 aria-current={active ? "page" : undefined}
-                onClick={(event) => {
+                onNavigate={(event) => {
                   if (!hashId || pathname !== "/") return;
                   event.preventDefault();
                   if (window.location.hash !== `#${hashId}`) {
@@ -221,9 +222,10 @@ export function LandingNav() {
             <Link
               key={link.label}
               href={link.href}
+              scroll={!hashId}
               className={`landing-nav-drawer-link${active ? " is-active" : ""}`}
               aria-current={active ? "page" : undefined}
-              onClick={(event) => {
+              onNavigate={(event) => {
                 setOpen(false);
                 if (!hashId || pathname !== "/") return;
                 event.preventDefault();
