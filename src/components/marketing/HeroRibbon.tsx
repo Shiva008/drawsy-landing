@@ -14,7 +14,6 @@ const arc = "M -79 325.69 C 190 84 746 52 1044 52 C 1244 52 1423 76 1555.5 127";
 const separator = "\u00a0 | \u00a0";
 const sampleCount = 64;
 const artWidth = 1440;
-const drawDuration = 1100;
 // Two26 advances about 72 units per second in the same 1440-wide SVG space.
 const headlineSpeed = 72;
 
@@ -48,7 +47,8 @@ export function HeroRibbon() {
     });
 
     let frame: number | null = null;
-    let startedAt: number | null = null;
+    let targetReveal = 0;
+    let progress = 0;
     let previousFrame: number | null = null;
     let visible = false;
     let cycleLength = cycle.getComputedTextLength();
@@ -58,6 +58,9 @@ export function HeroRibbon() {
     const paintReveal = (reveal: number) => {
       if (reveal === lastReveal) return;
 
+      if ((reveal > 0.1) !== (lastReveal > 0.1)) {
+        ribbon.toggleAttribute("data-started", reveal > 0.1);
+      }
       band.setAttribute("stroke-dashoffset", String(reveal - 1));
       const sample = reveal * sampleCount;
       const index = Math.min(sampleCount - 1, Math.floor(sample));
@@ -71,20 +74,22 @@ export function HeroRibbon() {
 
     const paint = (now: number) => {
       frame = null;
-      if (!canAnimate() || startedAt === null) return;
+      if (!canAnimate()) return;
 
-      const progress = Math.min(1, Math.max(0, (now - startedAt) / drawDuration));
+      const elapsed = previousFrame === null ? 16 : Math.min(64, now - previousFrame);
+      progress += (targetReveal - progress) * (1 - Math.exp(-elapsed / 90));
+      if (Math.abs(targetReveal - progress) < 0.001) progress = targetReveal;
       // Ease the rounded tip into view and let it settle off the left edge.
       paintReveal(progress * progress * (3 - 2 * progress));
 
-      if (!pausedRef.current && cycleLength > 0 && previousFrame !== null) {
-        const seconds = (now - previousFrame) / 1000;
+      if (progress > 0 && !pausedRef.current && cycleLength > 0 && previousFrame !== null) {
+        const seconds = elapsed / 1000;
         travel = (travel + seconds * headlineSpeed) % cycleLength;
         text.setAttribute("startOffset", String(-travel));
       }
       previousFrame = now;
 
-      if (progress < 1 || !pausedRef.current) {
+      if (progress !== targetReveal || (progress > 0 && !pausedRef.current)) {
         frame = window.requestAnimationFrame(paint);
       } else {
         previousFrame = null;
@@ -101,7 +106,13 @@ export function HeroRibbon() {
       }
 
       if (!cycleLength) cycleLength = cycle.getComputedTextLength();
-      if (startedAt === null) startedAt = performance.now();
+      // The whole ribbon can already fit behind the splash on a tall phone.
+      // Measure travel from the hero instead of starting a timer on intersection.
+      const top = ribbon.getBoundingClientRect().top;
+      const viewport = window.innerHeight;
+      const entrance = Math.min(viewport, top + window.scrollY);
+      const distance = Math.max(1, Math.min(viewport * 0.42, entrance * 0.65, ribbon.clientHeight * 1.6));
+      targetReveal = Math.min(1, Math.max(0, (entrance - top) / distance));
       if (frame === null) frame = window.requestAnimationFrame(paint);
     };
 
@@ -111,10 +122,16 @@ export function HeroRibbon() {
 
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
+      if (!visible && entry.boundingClientRect.top >= window.innerHeight) {
+        progress = targetReveal = 0;
+        paintReveal(0);
+      }
       syncAnimation();
-    }, { rootMargin: "0px 0px -8% 0px" });
+    });
     observer.observe(ribbon);
     wakeRef.current = syncAnimation;
+    window.addEventListener("scroll", syncAnimation, { passive: true });
+    window.addEventListener("resize", syncAnimation);
     document.addEventListener("visibilitychange", syncAnimation);
     motion.addEventListener("change", syncAnimation);
     document.fonts.addEventListener("loadingdone", measureText);
@@ -122,6 +139,8 @@ export function HeroRibbon() {
     return () => {
       observer.disconnect();
       wakeRef.current = null;
+      window.removeEventListener("scroll", syncAnimation);
+      window.removeEventListener("resize", syncAnimation);
       document.removeEventListener("visibilitychange", syncAnimation);
       motion.removeEventListener("change", syncAnimation);
       document.fonts.removeEventListener("loadingdone", measureText);

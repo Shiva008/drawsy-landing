@@ -50,6 +50,10 @@
   cursor: pointer;
 }
 
+.art:not([data-started]) + .pause {
+  visibility: hidden;
+}
+
 @media (hover: hover) {
   .ribbon:not(:hover) .pause:not(:focus-visible) {
     opacity: 0;
