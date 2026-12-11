@@ -1,11 +1,12 @@
 import Image from "next/image";
 import { LandingNav } from "@/components/marketing/LandingNav";
+import { CtaSection } from "@/components/marketing/CtaSection";
 import { FooterSection } from "@/components/marketing/FooterSection";
-import { LocalAIBoard } from "@/components/marketing/LocalAIBoard";
 import { CompanionSmartDownloadButton } from "@/components/companion/CompanionSmartDownloadButton";
 import { CompanionPlatformLogos } from "@/components/companion/CompanionPlatformLogos";
 import { CompanionInstallFlow } from "@/components/companion/CompanionInstallFlow";
 import { companionHero } from "@/lib/companion/content";
+import { SakuraScene } from "@/components/companion/sakura/SakuraScene";
 import { CompanionHelpSection } from "@/components/companion/CompanionHelpSection";
 
 export function CompanionPage() {
@@ -17,16 +18,31 @@ export function CompanionPage() {
         className="landing-companion-hero"
         aria-labelledby="companion-hero-title"
       >
+        {/* Desktop-43 clouds: image 75 / image 76 use public/companion_coud_2.png (left) and public/companion_coud.png (right). */}
         <div className="landing-companion-hero-bg" aria-hidden>
-          <Image
-            src="/bg_landing_auth.png"
-            alt=""
-            fill
-            priority
-            className="object-cover object-center"
-            sizes="100vw"
-          />
-          <div className="landing-companion-hero-fade" />
+          <div className="landing-companion-hero-sky">
+            {/* Frame 261 > Group 3 */}
+            <div className="landing-companion-cloud-group">
+            <Image
+              src="/companion_coud_2.png"
+              alt=""
+              width={3564}
+              height={1868}
+              priority
+              sizes="(max-width: 1440px) 65vw, 933px"
+              className="landing-companion-cloud landing-companion-cloud-left"
+            />
+            <Image
+              src="/companion_coud.png"
+              alt=""
+              width={1384}
+              height={1708}
+              priority
+              sizes="(max-width: 1440px) 65vw, 933px"
+              className="landing-companion-cloud landing-companion-cloud-right"
+            />
+            </div>
+          </div>
         </div>
 
         {/* Hero budget: brand eyebrow + headline + one sub + CTAs + platforms + one image */}
@@ -60,12 +76,8 @@ export function CompanionPage() {
           <div
             className="landing-companion-hero-media"
             data-reveal="soft"
-            aria-label="Codex and OpenCode connect through Companion to your canvas"
           >
-            <LocalAIBoard
-              className="landing-companion-hero-board"
-              reveal={false}
-            />
+            <SakuraScene className="landing-companion-sakura" />
           </div>
         </div>
       </section>
@@ -74,6 +86,7 @@ export function CompanionPage() {
 
       <CompanionHelpSection />
 
+      <CtaSection />
       <FooterSection />
     </main>
   );

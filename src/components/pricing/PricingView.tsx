@@ -1,10 +1,9 @@
 "use client";
 
-import Link from "next/link";
+import { PlanPicker } from "@/components/marketing/PlansSection";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useState } from "react";
 import { siteConfig } from "@/config/site";
-import { proPricesFromCatalog } from "@/lib/billing/catalog";
 import {
   isProEntitlement,
   useBillingEntitlement,
@@ -12,75 +11,25 @@ import {
   type BillingEntitlementState,
 } from "@/lib/billing/useBillingEntitlement";
 import {
+  checkoutHref,
   compareRows,
   pricingPlans,
   pricingTrust,
   type BillingPeriod,
-  type PricingPlan,
 } from "@/lib/pricing";
 
-function CheckIcon() {
-  return (
-    <svg
-      width="14"
-      height="14"
-      viewBox="0 0 14 14"
-      fill="none"
-      aria-hidden
-      className="pricing-check"
-    >
-      <path
-        d="M2.5 7.2 5.4 10l6.1-6.5"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function BillingToggle({
-  billing,
-  onChange,
-}: {
-  billing: BillingPeriod;
-  onChange: (next: BillingPeriod) => void;
-}) {
-  return (
-    <div className="pricing-toggle-wrap">
-      <div className="pricing-toggle" role="group" aria-label="Billing period">
-        <button
-          type="button"
-          onClick={() => onChange("monthly")}
-          className={`pricing-toggle-btn${billing === "monthly" ? " is-active" : ""}`}
-          aria-pressed={billing === "monthly"}
-        >
-          Pay monthly
-        </button>
-        <button
-          type="button"
-          onClick={() => onChange("yearly")}
-          className={`pricing-toggle-btn${billing === "yearly" ? " is-active" : ""}`}
-          aria-pressed={billing === "yearly"}
-        >
-          Pay yearly
-        </button>
-      </div>
-      <p className="pricing-save-hint">
-        {billing === "yearly"
-          ? "Nice — yearly keeps about 20% in your pocket."
-          : "Switch to yearly anytime and keep about 20%."}
-      </p>
-    </div>
-  );
-}
+const trustIcons = [
+  "M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM2 10h20M6 15h4",
+  "M21 12a9 9 0 1 1-9-9 9 9 0 0 1 9 9ZM12 7v5l3 2",
+  "M12 2 4 5v6c0 5 4 9 8 11 4-2 8-6 8-11V5ZM8.5 12l2.5 2.5 5-5",
+  "M15 21v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M12 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0ZM16 4a3.5 3.5 0 0 1 0 7M18 14a5 5 0 0 1 4 5v2",
+];
 
 function proCta(entitlement: BillingEntitlementState, billing: BillingPeriod) {
   if (entitlement.status === "loading") {
     return {
       label: "Checking plan…",
-      href: `/billing/start?cadence=${billing === "yearly" ? "annual" : "monthly"}`,
+      href: checkoutHref("pro", billing),
       variant: "primary" as const,
       busy: true,
       current: false,
@@ -153,157 +102,50 @@ function proCta(entitlement: BillingEntitlementState, billing: BillingPeriod) {
   }
   return {
     label: "Start Pro",
-    href: `/billing/start?cadence=${billing === "yearly" ? "annual" : "monthly"}`,
+    href: checkoutHref("pro", billing),
     variant: "primary" as const,
     busy: false,
     current: false,
   };
 }
 
-function PlanCard({
-  plan,
-  billing,
-  proPrices,
-  catalogReady,
-  entitlement,
-}: {
-  plan: PricingPlan;
-  billing: BillingPeriod;
-  proPrices: Partial<Record<"monthly" | "annual", string>>;
-  catalogReady: boolean;
-  entitlement: BillingEntitlementState;
-}) {
-  const catalogPeriod = billing === "yearly" ? "annual" : "monthly";
-  const price =
-    plan.id === "pro"
-      ? proPrices[catalogPeriod] || (catalogReady ? "—" : "…")
-      : billing === "yearly"
-        ? plan.price.yearly
-        : plan.price.monthly;
-  const note =
-    billing === "yearly" ? plan.price.noteYearly : plan.price.noteMonthly;
-  const isCustom = price === "Custom" || price === "Coming soon";
-  const pro = plan.id === "pro" ? proCta(entitlement, billing) : null;
-  const ctaHref = pro?.href ?? plan.ctaHref;
-  const ctaLabel = pro?.label ?? plan.cta;
-  const ctaVariant = pro?.variant ?? plan.ctaVariant;
-  const ctaBusy = Boolean(pro?.busy);
-  const showCurrent = Boolean(pro?.current);
-  const external =
-    ctaHref.startsWith("http") || ctaHref.startsWith("mailto:");
-
-  const proSubtitle = (() => {
-    if (plan.id !== "pro" || !isProEntitlement(entitlement)) return plan.subtitle;
-    const cadenceLabel =
-      entitlement.cadence === "annual"
-        ? "yearly"
-        : entitlement.cadence === "monthly"
-          ? "monthly"
-          : null;
-    const sameCadence = viewingMatchesCadence(entitlement, billing);
-    if (entitlement.pending && !entitlement.active) {
-      if (sameCadence) {
-        return cadenceLabel
-          ? `Pro ${cadenceLabel} checkout is pending.`
-          : "Pro checkout is pending.";
-      }
-      if (entitlement.cadence === "monthly" && billing === "yearly") {
-        return "Save more on yearly — switch from billing.";
-      }
+function proSubtitle(entitlement: BillingEntitlementState, billing: BillingPeriod) {
+  if (!isProEntitlement(entitlement)) return undefined;
+  const cadenceLabel =
+    entitlement.cadence === "annual"
+      ? "yearly"
+      : entitlement.cadence === "monthly"
+        ? "monthly"
+        : null;
+  const sameCadence = viewingMatchesCadence(entitlement, billing);
+  if (entitlement.pending && !entitlement.active) {
+    if (sameCadence) {
       return cadenceLabel
-        ? `You already started Pro ${cadenceLabel}.`
-        : "You already started a Pro checkout.";
-    }
-    if (entitlement.cancelAtCycleEnd) {
-      return "Your Pro plan — cancellation scheduled.";
-    }
-    if (showCurrent) {
-      return cadenceLabel ? `Your active ${cadenceLabel} plan.` : "Your active plan.";
+        ? `Pro ${cadenceLabel} checkout is pending.`
+        : "Pro checkout is pending.";
     }
     if (entitlement.cadence === "monthly" && billing === "yearly") {
-      return "Upgrade to yearly and keep about 20%.";
-    }
-    if (entitlement.cadence === "annual" && billing === "monthly") {
-      return "You’re on yearly Pro — manage from billing.";
+      return "Save more on yearly — switch from billing.";
     }
     return cadenceLabel
-      ? `You’re on Pro ${cadenceLabel}.`
-      : "You already have Pro.";
-  })();
-
-  const card = (
-    <article
-      className={`pricing-card${plan.featured ? " is-featured" : ""}${
-        showCurrent ? " is-current" : ""
-      }`}
-    >
-      <header className="pricing-card-top">
-        <h3 className="pricing-card-name">{plan.name}</h3>
-        <p className="pricing-card-subtitle">{proSubtitle}</p>
-      </header>
-
-      <div className="pricing-card-price-block">
-        <div className="pricing-card-price-row">
-          <span className="pricing-card-price">{price}</span>
-          {!isCustom && plan.price.suffix ? (
-            <span className="pricing-card-suffix">{plan.price.suffix}</span>
-          ) : null}
-        </div>
-        {note ? <p className="pricing-card-note">{note}</p> : null}
-      </div>
-
-      <a
-        href={ctaHref}
-        aria-disabled={ctaBusy || undefined}
-        className={
-          ctaVariant === "primary"
-            ? "pricing-card-cta is-primary"
-            : "pricing-card-cta is-outline"
-        }
-        onClick={ctaBusy ? (event) => event.preventDefault() : undefined}
-        {...(external && !ctaBusy
-          ? {
-              target: ctaHref.startsWith("http") ? "_blank" : undefined,
-              rel: "noopener noreferrer",
-            }
-          : {})}
-      >
-        {ctaLabel}
-      </a>
-
-      <ul className="pricing-card-features">
-        {plan.features.map((feature) => {
-          const key = typeof feature === "string" ? feature : feature.label;
-          return (
-            <li key={key}>
-              <CheckIcon />
-              <span>
-                {typeof feature === "string" ? (
-                  feature
-                ) : (
-                  <>
-                    <span className="pricing-feature-prev">
-                      {feature.previous}
-                    </span>
-                    {feature.label}
-                  </>
-                )}
-              </span>
-            </li>
-          );
-        })}
-      </ul>
-
-      {plan.footer ? (
-        <p className="pricing-card-footer">{plan.footer}</p>
-      ) : null}
-    </article>
-  );
-
-  if (!plan.featured) return card;
-
-  /* Same rotating brand border as auth-card */
-  return <div className="pricing-card-frame">{card}</div>;
+      ? `You already started Pro ${cadenceLabel}.`
+      : "You already started a Pro checkout.";
+  }
+  if (entitlement.cancelAtCycleEnd) {
+    return "Your Pro plan — cancellation scheduled.";
+  }
+  if (sameCadence) {
+    return cadenceLabel ? `Your active ${cadenceLabel} plan.` : "Your active plan.";
+  }
+  if (entitlement.cadence === "monthly" && billing === "yearly") {
+    return "Get 2 months free with yearly billing.";
+  }
+  if (entitlement.cadence === "annual" && billing === "monthly") {
+    return "You’re on yearly Pro — manage from billing.";
+  }
+  return cadenceLabel
+    ? `You’re on Pro ${cadenceLabel}.`
+    : "You already have Pro.";
 }
 
 function PricingViewInner() {
@@ -311,44 +153,10 @@ function PricingViewInner() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const [billing, setBilling] = useState<BillingPeriod>(() =>
-    searchParams.get("cadence") === "monthly" ? "monthly" : "yearly",
+    searchParams.get("cadence") === "annual" ? "yearly" : "monthly",
   );
-  const [proPrices, setProPrices] = useState<
-    Partial<Record<"monthly" | "annual", string>>
-  >({});
-  const [catalogReady, setCatalogReady] = useState(false);
   const entitlement = useBillingEntitlement();
   const proAction = proCta(entitlement, billing);
-
-  useEffect(() => {
-    let active = true;
-    void fetch("/api/billing/catalog", { cache: "no-store" })
-      .then(async (response) => {
-        if (!response.ok) {
-          if (active) setCatalogReady(true);
-          return;
-        }
-        const payload = (await response.json()) as {
-          variants?: Array<{
-            id?: string;
-            plan?: string;
-            currency?: string;
-            period?: "monthly" | "annual";
-            displayPrice?: string;
-          }>;
-        };
-        if (!active) return;
-        const { prices } = proPricesFromCatalog(payload.variants);
-        setProPrices(prices);
-        setCatalogReady(true);
-      })
-      .catch(() => {
-        if (active) setCatalogReady(true);
-      });
-    return () => {
-      active = false;
-    };
-  }, []);
 
   const setBillingPeriod = (next: BillingPeriod) => {
     setBilling(next);
@@ -360,33 +168,11 @@ function PricingViewInner() {
 
   return (
     <>
-      <section className="pricing-hero" data-reveal="soft">
-        <p className="pricing-eyebrow">Simple pricing</p>
-        <h1 className="pricing-title">Plans for every way you work</h1>
-        <p className="pricing-lead">
-          Start free and upgrade when you need more. Cancel anytime.
-        </p>
-        <BillingToggle billing={billing} onChange={setBillingPeriod} />
-      </section>
-
-      <section
-        className="pricing-grid"
-        aria-label="Plans"
-        data-reveal
-        data-reveal-stagger
-      >
-        {pricingPlans.map((plan) => (
-          <div key={plan.id} data-reveal-child className="pricing-grid-cell">
-            <PlanCard
-              plan={plan}
-              billing={billing}
-              proPrices={proPrices}
-              catalogReady={catalogReady}
-              entitlement={entitlement}
-            />
-          </div>
-        ))}
-      </section>
+      <PlanPicker
+        period={billing}
+        setPeriod={setBillingPeriod}
+        proAction={{ ...proAction, subtitle: proSubtitle(entitlement, billing) }}
+      />
 
       <section
         className="pricing-trust"
@@ -394,31 +180,37 @@ function PricingViewInner() {
         data-reveal
         data-reveal-stagger
       >
-        {pricingTrust.map((item) => (
+        {pricingTrust.map((item, index) => (
           <div key={item.title} className="pricing-trust-item" data-reveal-child>
-            <p className="pricing-trust-title">{item.title}</p>
-            <p className="pricing-trust-desc">{item.description}</p>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
+              <path d={trustIcons[index]} />
+            </svg>
+            <div>
+              <p className="pricing-trust-title">{item.title}</p>
+              <p className="pricing-trust-desc">{item.description}</p>
+            </div>
           </div>
         ))}
       </section>
 
       <section className="pricing-compare" id="compare" data-reveal>
         <div className="pricing-compare-head">
-          <h2 className="pricing-compare-title">Compare plans</h2>
+          <h2 className="pricing-compare-title"><span>Choose</span> what fits how you work</h2>
           <p className="pricing-lead">
-            What changes as you move from Free to Enterprise.
+            A quick look at what changes as you move from Free to Pro, Pro 2 and Enterprise.
           </p>
         </div>
 
-        <div className="pricing-table-wrap">
+        <p className="pricing-swipe">Swipe to compare all plans →</p>
+        <div className="pricing-table-wrap" tabIndex={0} role="region" aria-label="Plan comparison">
           <table className="pricing-table">
             <thead>
               <tr>
-                <th>Feature</th>
+                <th scope="col">Features</th>
                 {pricingPlans.map((plan) => (
                   <th
                     key={plan.id}
-                    className={plan.featured ? "is-featured" : undefined}
+                    scope="col"
                   >
                     {plan.name}
                   </th>
@@ -431,7 +223,7 @@ function PricingViewInner() {
                   <th scope="row">{row.feature}</th>
                   <td>{row.free}</td>
                   <td>{row.pro}</td>
-                  <td>{row.team}</td>
+                  <td>{row.pro2}</td>
                   <td>{row.enterprise}</td>
                 </tr>
               ))}
@@ -439,25 +231,9 @@ function PricingViewInner() {
           </table>
         </div>
 
-        <div className="pricing-compare-cta">
-          <Link href={siteConfig.appUrl} className="pricing-card-cta is-outline">
-            Start building free
-          </Link>
-          <Link
-            href={proAction.href}
-            className={
-              proAction.variant === "primary"
-                ? "pricing-card-cta is-primary"
-                : "pricing-card-cta is-outline"
-            }
-            aria-disabled={proAction.busy || undefined}
-            onClick={
-              proAction.busy ? (event) => event.preventDefault() : undefined
-            }
-          >
-            {proAction.label}
-          </Link>
-        </div>
+        <a href={siteConfig.appUrl} className="pricing-compare-cta landing-plans-cta is-primary">
+          Start building free
+        </a>
       </section>
     </>
   );

@@ -1,4 +1,5 @@
 .section {
+  container: clarity / inline-size;
   position: relative;
   z-index: 5;
   overflow: clip;
@@ -11,7 +12,7 @@
   margin-inline: auto;
   container: curve / inline-size;
   --curve-orange: #ff7c25;
-  --mobile-height: clamp(1053px, 236.42cqi, 1332px);
+
 }
 
 .desktopPath,
@@ -38,13 +39,27 @@
   pointer-events: none;
 }
 
-@media (width > 1440px) {
+@media (width > 1296px) {
+  .track { width: 1296px; }
+  .track::after {
+    content: "";
+    position: absolute;
+    right: 100%;
+    bottom: calc(100% * 157 / 2205);
+    width: 50vw;
+    height: calc(45px * 2013 / 2205);
+    transform: translateY(50%);
+    background: var(--curve-orange);
+    opacity: .2;
+    transition: opacity .2s .64s;
+  }
+  .track[data-orion-reached]::after { opacity: 1; }
   .track::before {
     position: absolute;
     top: var(--pen-y);
     left: 0;
     width: 50vw;
-    height: calc(50px * 2013 / 2205);
+    height: calc(45px * 2013 / 2205);
     background: color-mix(in srgb, var(--curve-orange) 20%, transparent);
     transform: translate(-100%, -50%);
     pointer-events: none;
@@ -52,13 +67,13 @@
   }
 
   .entry {
-    --entry-gutter: calc((100vw - 1440px) / 2);
+    --entry-gutter: calc((100vw - 1296px) / 2);
   }
 }
 
 .mobilePath {
   display: none;
-  height: var(--mobile-height);
+
 }
 
 .guide {
@@ -330,58 +345,58 @@
   65% { transform: translate(-50%, -47%) rotate(5deg) scale(0.96); }
 }
 
-@container curve (width <= 680px) {
-  .desktopPath {
-    display: none;
-  }
+/* In the narrower desktop loop the body type has reached its legibility
+   floor. Use the extra space on the right before the next bend. */
+@container curve (680px < width <= 960px) {
+  .secondCopy { top: 41%; width: 48cqi; }
+  .secondCopy h2 { font-size: clamp(23px, 3.25cqi, 30px); }
+}
 
+/* Let the copy size the track. Only decorations are out of flow. */
+@container clarity (width <= 680px) {
+  .track {
+    display: flex;
+    flex-direction: column;
+    padding-block: 104px 62px;
+  }
+  .desktopPath { display: none; }
   .mobilePath {
     display: block;
+    position: absolute;
+    inset: 0;
+    height: 100%;
   }
-
   .entry {
     top: var(--mobile-pen-y);
     width: calc(var(--mobile-pen-x) * var(--entry-progress, 0));
-    height: calc(var(--mobile-height) * 14 / 1275);
+    height: min(14px, 2.4cqi);
   }
-
   .copy {
-    left: 7%;
-    width: 82%;
+    position: relative;
+    inset: auto;
+    width: 78%;
+    margin-inline: auto;
+    text-wrap: pretty;
   }
-
-  .copy h2 {
-    font-size: clamp(26px, 5.8cqi, 39px);
-  }
-
-  .copy p {
-    max-width: 48ch;
-    font-size: clamp(15px, 2.65cqi, 18px);
-  }
-
-  .firstCopy { top: 7.75%; }
-  .secondCopy { top: 38.36%; }
-  .thirdCopy { top: 67.51%; }
-
+  .copy h2 { font-size: clamp(25px, 5.6cqi, 36px); text-wrap: balance; }
+  .copy p { font-size: clamp(16px, 2.8cqi, 18px); }
   .card {
-    width: clamp(126px, 36cqi, 200px);
+    position: relative;
+    inset: auto;
+    width: clamp(136px, 40cqi, 208px);
+    margin: 40px 16% 68px auto;
     border-width: clamp(5px, 1.4cqi, 9px);
-    border-radius: clamp(11px, 3cqi, 20px);
+    border-radius: clamp(12px, 3cqi, 20px);
+    transform: none;
+    rotate: var(--card-tilt);
   }
-
-  .firstCard {
-    left: 69%;
-    top: 25.47%;
-  }
-
-  .secondCard {
-    left: 28.8%;
-    top: 55.99%;
-  }
-
-  .thirdCard {
-    left: var(--mobile-orion-x);
-    top: var(--mobile-orion-y);
+  .secondCard { margin-inline: 16% auto; }
+  .thirdCard { margin-bottom: 0; }
+  .track[data-card-1-reached] .firstCard,
+  .track[data-card-2-reached] .secondCard,
+  .track[data-card-3-reached] .thirdCard { animation-name: mobile-pop; }
+  @keyframes mobile-pop {
+    40% { scale: 1.045; }
   }
 
   .pen {
@@ -405,6 +420,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .track::after { opacity: 1; transition: none; }
   .entry {
     --entry-progress: 1;
   }

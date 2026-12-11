@@ -1,7 +1,6 @@
 "use client";
 
-const PROMPT_DISPLAY =
-  "Draw me a detailed visual workflow of how an LLM works, taking citation from “attention is all you need research paper”";
+const PROMPT_DISPLAY = "Surprise me with what you can create!";
 
 /** Prompt card UI. CanDoSection writes text, caret, and motion straight to the DOM. */
 export function CanDoPrompt() {

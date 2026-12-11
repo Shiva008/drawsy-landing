@@ -90,7 +90,7 @@ export function AuthNavbar() {
 
   // Login ↔ Sign Up swap on auth pages; elsewhere follow real auth state.
   let ctaHref: string = authConfig.routes.login;
-  let ctaLabel = "Login";
+  let ctaLabel = pathname === "/pricing" ? "Sign In" : "Login";
   if (onLoginFlow) {
     ctaHref = authConfig.routes.signup;
     ctaLabel = "Sign Up";

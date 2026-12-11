@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, type CSSProperties, type ReactNode, type Ref } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode, type Ref } from "react";
 import styles from "./ScrollCurve.module.css";
 
 type Point = readonly [x: number, y: number];
@@ -47,43 +47,56 @@ const desktopStory: Story = {
       end: [1053, 1790],
     },
     {
-      bend: "C954 1859 650 1990",
-      end: [-67.5, 2048],
+      bend: "C954 1859 550 2048",
+      end: [0, 2048],
     },
   ],
 };
 
-const mobileStory: Story = {
-  width: 420,
-  height: 1275,
-  stroke: 14,
-  start: [-24, 58],
-  pen: [75, 58],
-  legs: [
-    {
-      checkpoint: "eyes",
-      cardAt: 0.7,
-      bend: "C155 58 345 43 399 73 C425 86 419 125 417 169 C414 248 374 322 290 335 C221 346 180 366",
-      end: [135, 413],
-    },
-    {
-      checkpoint: "emoji",
-      cardAt: 0.56,
-      bend: "C102 446 33 432 7 462 C-9 481 2 515 2 549 C2 634 30 701 121 718 C189 735 254 754",
-      end: [333, 817],
-    },
-    {
-      checkpoint: "orion",
-      cardAt: 0.82,
-      bend: "C392 865 414 839 418 903 C422 999 389 1078",
-      end: [293, 1103],
-    },
-    {
-      bend: "C197 1128 104 1189",
-      end: [-24, 1198],
-    },
-  ],
-};
+// The mobile story follows the actual card centres. Text wrapping, font
+// changes and zoom can all move a card without changing the screen width.
+function measureStory(track: HTMLElement): Story {
+  const width = track.clientWidth;
+  const height = track.clientHeight;
+  const cards = Array.from(track.querySelectorAll<HTMLElement>(`.${styles.card}`));
+  const [y1, y2, y3] = cards.map(card => card.offsetTop + card.offsetHeight / 2);
+  const last = cards[2];
+  const x3 = last.offsetLeft + last.offsetWidth / 2;
+  const stroke = Math.min(14, width * .024);
+  const left = width * .045;
+  const right = width - left;
+  // Quarter circles join the straight runs tangentially. Keep the crossovers
+  // level with the artwork even when the text above wraps onto another line.
+  const radius = Math.min(width * .18, 104);
+  const arc = (sweep: 0 | 1) => `A${radius} ${radius} 0 0 ${sweep}`;
+  const pen: Point = [width * .18, 48];
+  return {
+    width, height, stroke,
+    start: [-stroke, pen[1]],
+    pen,
+    legs: [
+      {
+        checkpoint: "eyes", cardAt: .71,
+        bend: `H${right - radius} ${arc(1)} ${right} ${pen[1] + radius}
+          V${y1 - radius} ${arc(1)} ${right - radius} ${y1} L`,
+        end: [width * .28, y1],
+      },
+      {
+        checkpoint: "emoji", cardAt: .63,
+        bend: `H${left + radius} ${arc(0)} ${left} ${y1 + radius}
+          V${y2 - radius} ${arc(0)} ${left + radius} ${y2} L`,
+        end: [width * .72, y2],
+      },
+      {
+        checkpoint: "orion", cardAt: .84,
+        bend: `H${right - radius} ${arc(1)} ${right} ${y2 + radius}
+          V${y3 - radius} ${arc(1)} ${right - radius} ${y3} L`,
+        end: [x3, y3],
+      },
+      { bend: "L", end: [-stroke, y3] },
+    ],
+  };
+}
 
 function clamp(value: number) {
   return Math.min(1, Math.max(0, value));
@@ -100,15 +113,30 @@ function positions(story: Story, prefix: string): Record<string, string> {
   ));
 }
 
-const landmarks = {
-  ...positions(desktopStory, ""),
-  ...positions(mobileStory, "mobile-"),
-} as CSSProperties;
+const landmarks = positions(desktopStory, "");
 
 export function ScrollCurve({ children }: { children: ReactNode }) {
+  const [mobileStory, setMobileStory] = useState<Story | null>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const desktopRef = useRef<SVGSVGElement>(null);
   const mobileRef = useRef<SVGSVGElement>(null);
+
+  useLayoutEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    const measure = () => {
+      if (mobileRef.current?.clientWidth) {
+        setMobileStory(measureStory(track));
+      } else {
+        setMobileStory(null);
+      }
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(track);
+    track.querySelectorAll(`.${styles.copy}`).forEach(el => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const track = trackRef.current;
@@ -125,13 +153,18 @@ export function ScrollCurve({ children }: { children: ReactNode }) {
 
     const paint = () => {
       frame = null;
-      if (motion.matches) return;
+      if (motion.matches) {
+        track.style.removeProperty("--entry-progress");
+        lastPlayhead = -1;
+        return;
+      }
 
       const { top, width, height } = track.getBoundingClientRect();
       if (!width || !height) return;
 
-      const compact = width <= 680;
+      const compact = mobile.clientWidth > 0;
       const story = compact ? mobileStory : desktopStory;
+      if (!story) return;
       const paths = compact ? mobilePaths : desktopPaths;
       const position = (window.innerHeight * 0.74 - top) * story.height / height;
       const finish = story.legs[story.legs.length - 1].end[1];
@@ -189,12 +222,16 @@ export function ScrollCurve({ children }: { children: ReactNode }) {
       motion.removeEventListener("change", queuePaint);
       if (frame !== null) window.cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [mobileStory]);
+
+  const layout = mobileStory
+    ? { ...landmarks, ...positions(mobileStory, "mobile-") }
+    : landmarks;
 
   return (
-    <div ref={trackRef} id="scroll-curve" className={styles.track} style={landmarks}>
+    <div ref={trackRef} id="scroll-curve" className={styles.track} style={layout as CSSProperties}>
       <CurvePath svgRef={desktopRef} className={styles.desktopPath} story={desktopStory} />
-      <CurvePath svgRef={mobileRef} className={styles.mobilePath} story={mobileStory} />
+      <CurvePath svgRef={mobileRef} className={styles.mobilePath} story={mobileStory ?? desktopStory} />
       <span className={styles.entry} aria-hidden="true" />
       {children}
       <Image
@@ -255,7 +292,7 @@ function CurvePath({
       ref={svgRef}
       className={className}
       viewBox={`0 0 ${story.width} ${story.height}`}
-      preserveAspectRatio="none"
+      preserveAspectRatio={story === desktopStory ? "none" : "xMidYMid meet"}
       fill="none"
       strokeWidth={story.stroke}
       strokeLinecap="round"

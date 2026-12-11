@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import { getSmoothScroller } from "@/components/motion/SmoothScroll";
 
 const SPLASH_SRC = "/assets/logo-intro-liquid-v2.svg";
@@ -9,6 +10,15 @@ const LOAD_TIMEOUT_MS = 2000;
 const PLAYBACK_MS = 3500;
 
 export function SiteIntro() {
+  const pathname = usePathname();
+  // The root layout survives client navigation. Only a new document can
+  // initialize the intro again, and leaving home ends it immediately.
+  const [eligible, setEligible] = useState(pathname === "/");
+  if (eligible && pathname !== "/") setEligible(false);
+  return eligible && pathname === "/" ? <IntroOverlay /> : null;
+}
+
+function IntroOverlay() {
   const overlayRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -18,6 +28,7 @@ export function SiteIntro() {
     const root = document.documentElement;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (motion.matches) {
+      overlay.removeAttribute("data-pending");
       if (root.classList.contains("is-site-intro")) {
         root.classList.remove("is-site-intro");
         window.dispatchEvent(new Event("site-intro-done"));
@@ -39,6 +50,7 @@ export function SiteIntro() {
       logo.onerror = null;
       logo.remove();
       overlay.removeAttribute("data-playing");
+      overlay.removeAttribute("data-pending");
       root.classList.remove("is-site-intro");
       scroller?.start();
       motion.removeEventListener("change", onMotionChange);
@@ -76,7 +88,8 @@ export function SiteIntro() {
   return (
     <>
       <link rel="preload" as="image" href={SPLASH_SRC} media="(prefers-reduced-motion: no-preference)" />
-      <div ref={overlayRef} className="site-intro" aria-hidden="true" />
+      <noscript><style>{`.site-intro { display: none !important; } html, body { overflow: auto !important; }`}</style></noscript>
+      <div ref={overlayRef} className="site-intro" data-pending="" aria-hidden="true" />
     </>
   );
 }

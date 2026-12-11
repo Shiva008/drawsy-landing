@@ -8,7 +8,10 @@
 
 .art {
   display: block;
-  inline-size: 100%;
+  /* Keep the band full bleed, with a legible minimum scale for phone lettering. */
+  inline-size: max(510px, 100%);
+  max-inline-size: none;
+  margin-inline-start: calc((100% - max(510px, 100%)) / 2);
   block-size: auto;
 }
 
@@ -38,6 +41,7 @@
   inset-block-end: 10px;
   z-index: 1;
   padding: 6px 12px;
+  min-height: 44px;
   border: 1px solid currentColor;
   border-radius: 999px;
   background: var(--background);
@@ -62,13 +66,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .band {
-    stroke-dasharray: none;
-  }
+  .art { display: none; }
 
-  .lettering {
-    clip-path: none !important;
-  }
 
   .pause {
     display: none;
@@ -82,7 +81,10 @@
     gap: 0.5rem 1.5rem;
     inline-size: auto;
     block-size: auto;
-    padding: 0 1rem 1rem;
+    padding: 20px 1rem;
+    background: var(--ribbon-orange);
+    color: white;
+    font-weight: 600;
     clip-path: none;
     white-space: normal;
     text-align: center;

@@ -100,6 +100,7 @@ export function HeroRibbon() {
         return;
       }
 
+      if (!cycleLength) cycleLength = cycle.getComputedTextLength();
       if (startedAt === null) startedAt = performance.now();
       if (frame === null) frame = window.requestAnimationFrame(paint);
     };

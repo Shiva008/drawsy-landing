@@ -138,7 +138,7 @@ function LoginViewInner() {
     <>
       <TrackView event={analyticsEvents.login_viewed} />
 
-      <h1 className="auth-title">See it come together.</h1>
+      <h1 className="auth-title">See it come <span>together.</span></h1>
       <p className="auth-subtitle auth-subtitle-login">
         Sign in to continue turning information into visual understanding.
       </p>

@@ -19,6 +19,10 @@ function easeOutCubic(t: number) {
   return 1 - (1 - t) ** 3;
 }
 
+function smoothStep(t: number) {
+  return t * t * (3 - 2 * t);
+}
+
 function easeInCubic(t: number) {
   return t ** 3;
 }
@@ -32,6 +36,7 @@ export function CanDoSection() {
     if (!section) return;
 
     const reduceQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const phone = window.matchMedia("(max-width: 767px)");
     const pin = section.querySelector<HTMLElement>(".landing-cando-pin");
     const sticky = section.querySelector<HTMLElement>(".landing-cando-sticky");
     const title = section.querySelector<HTMLElement>(".landing-cando-title");
@@ -90,7 +95,9 @@ export function CanDoSection() {
     };
 
     const syncMode = () => {
-      const scrub = !reduceQuery.matches;
+      // A pinned typing sequence needs room for the complete prompt and
+      // heading below the navigation, including in landscape orientation.
+      const scrub = !reduceQuery.matches && window.innerHeight >= 540;
       section.classList.toggle("is-scrub", scrub);
       if (scrub) {
         slot.style.removeProperty("--cando-slot-collapse");
@@ -118,8 +125,10 @@ export function CanDoSection() {
       lastProgress = progress;
 
       const detached = progress >= 0.06;
-      const relocation = easeOutCubic(segment(progress, 0.06, 0.27));
-      const expand = easeOutCubic(segment(progress, 0.17, 0.4));
+      // Ease into the motion so a short swipe doesn't fling the tile down.
+      const move = phone.matches ? smoothStep : easeOutCubic;
+      const relocation = move(segment(progress, 0.06, 0.27));
+      const expand = move(segment(progress, 0.17, 0.4));
       const typeT = segment(progress, 0.38, 0.72);
       const exit = segment(progress, 0.83, exitAt);
 

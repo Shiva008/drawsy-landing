@@ -1,52 +1,31 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useState } from "react";
-import { authConfig } from "@/config/auth";
-import { siteConfig } from "@/config/site";
-
-type BillingPeriod = "monthly" | "annual";
-
-const PRO_MONTHLY = 499;
-
-const freeFeatures = [
-  "Unlimited local canvas boards",
-  "Local presentations and Kanban",
-  "Sign in without moving local work",
-  "Public sharing and export",
-];
-
-const proFeatures = [
-  "10 GB cloud media storage",
-  "Cloud sync for every canvas",
-  "Presentation sync",
-  "Kanban sync",
-  "Invite people to Kanban boards",
-  "Cloud comments",
-];
-
-const enterpriseFeatures = [
-  "SAML SSO / SCIM",
-  "Advanced security and compliance",
-  "Audit logs",
-  "Data residency options",
-  "Custom connectors",
-  "Dedicated support",
-  "Custom contracts",
-];
-
-function formatInr(amount: number) {
-  return `₹${amount.toLocaleString("en-IN")}`;
-}
+import { pricingIntro, pricingPlans, type BillingPeriod } from "@/lib/pricing";
 
 /** Frame 229 — plans band under the desktop download section. */
 export function PlansSection() {
   const [period, setPeriod] = useState<BillingPeriod>("monthly");
-  const proAmount =
-    period === "annual" ? Math.round(PRO_MONTHLY * 0.8) : PRO_MONTHLY;
-  const cadence = period === "annual" ? "annual" : "monthly";
+  return <PlanPicker period={period} setPeriod={setPeriod} />;
+}
 
+type PlanPickerProps = {
+  period: BillingPeriod;
+  setPeriod: (period: BillingPeriod) => void;
+  proAction?: {
+    label: string;
+    href: string;
+    variant: "primary" | "outline";
+    busy: boolean;
+    current: boolean;
+    subtitle?: string;
+  };
+};
+
+export function PlanPicker({ period, setPeriod, proAction }: PlanPickerProps) {
+  const Heading = proAction ? "h1" : "h2";
+  const PlanHeading = proAction ? "h2" : "h3";
   return (
     <section className="landing-plans" id="plans" aria-labelledby="landing-plans-title">
       <div className="landing-plans-frame">
@@ -69,15 +48,15 @@ export function PlansSection() {
         <div className="landing-plans-stack">
           <div className="landing-plans-head">
             <div className="landing-plans-intro">
-              <h2 id="landing-plans-title" className="landing-plans-title">
+              <Heading id="landing-plans-title" className="landing-plans-title">
                 <span>
                   <span className="landing-plans-title-accent">Plans</span> for
                   every way
                 </span>{" "}
                 <span>you work.</span>
-              </h2>
+              </Heading>
               <p className="landing-plans-lead">
-                Start free and upgrade when you need more. Cancel anytime.
+                {proAction ? "Start free and upgrade when you need more. Cancel anytime." : pricingIntro}
               </p>
             </div>
 
@@ -102,88 +81,61 @@ export function PlansSection() {
                 <button
                   type="button"
                   className={
-                    period === "annual"
+                    period === "yearly"
                       ? "landing-plans-toggle-annual is-active"
                       : "landing-plans-toggle-annual"
                   }
-                  aria-pressed={period === "annual"}
-                  onClick={() => setPeriod("annual")}
+                  aria-pressed={period === "yearly"}
+                  onClick={() => setPeriod("yearly")}
                 >
                   <span>Annual Billing</span>
-                  <span className="landing-plans-off">20% Off</span>
+                  <span className="landing-plans-off">2 months free</span>
                 </button>
               </div>
             </div>
           </div>
 
           <div className="landing-plans-grid">
-            <article className="landing-plans-card">
-              <div className="landing-plans-panel">
-                <h3 className="landing-plans-name">Free</h3>
-                <p className="landing-plans-sub">Explore Drawsy</p>
-                <p className="landing-plans-price">
-                  ₹0<span className="landing-plans-price-unit">/month</span>
-                </p>
-                <Link
-                  href={authConfig.routes.signup}
-                  className="landing-plans-cta"
-                >
-                  <span>Start building free</span>
-                </Link>
-              </div>
-              <ul className="landing-plans-features">
-                {freeFeatures.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </article>
-
-            <article className="landing-plans-card">
-              <div className="landing-plans-panel">
-                <h3 className="landing-plans-name landing-plans-name-accent">
-                  Pro
-                </h3>
-                <p className="landing-plans-sub">
-                  For individuals, building more
-                </p>
-                <p className="landing-plans-price">
-                  {formatInr(proAmount)}
-                  <span className="landing-plans-price-unit">/month</span>
-                </p>
-                <Link
-                  href={`/billing/start?cadence=${cadence}`}
-                  className="landing-plans-cta is-primary"
-                >
-                  Start Pro
-                </Link>
-              </div>
-              <p className="landing-plans-plus">Everything in Free, plus:</p>
-              <ul className="landing-plans-features is-bulleted">
-                {proFeatures.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </article>
-
-            <article className="landing-plans-card">
-              <div className="landing-plans-panel">
-                <h3 className="landing-plans-name">Enterprise</h3>
-                <p className="landing-plans-sub">Explore Drawsy</p>
-                <p className="landing-plans-price">Custom</p>
-                <a
-                  href={`mailto:${siteConfig.email}`}
-                  className="landing-plans-cta"
-                >
-                  <span>Contact Sales</span>
-                </a>
-              </div>
-              <p className="landing-plans-plus">Everything in Pro, plus:</p>
-              <ul className="landing-plans-features is-bulleted">
-                {enterpriseFeatures.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </article>
+            {pricingPlans.map((plan) => {
+              const action = plan.id === "pro" ? proAction : undefined;
+              const primary = (action?.variant ?? plan.ctaVariant) === "primary";
+              const paid = plan.id === "pro" || plan.id === "pro2";
+              const unit = paid ? (period === "yearly" ? "/year" : "/month") : plan.price.suffix;
+              const [first, ...rest] = plan.features;
+              return (
+                <article className="landing-plans-card" key={plan.id}>
+                  <div className="landing-plans-panel">
+                    <PlanHeading className={`landing-plans-name${paid ? " landing-plans-name-accent" : ""}`}>
+                      {plan.name}
+                      {action?.current && <span className="plan-workspace-label">Current</span>}
+                      {plan.badge && <span className="plan-workspace-label">{plan.badge}</span>}
+                    </PlanHeading>
+                    <p className="landing-plans-sub">{action?.subtitle ?? plan.subtitle}</p>
+                    <p className="landing-plans-price">
+                      {plan.price[period]}
+                      {unit && <span className="landing-plans-price-unit"> {unit}</span>}
+                    </p>
+                    <a
+                      href={action?.busy ? undefined : action?.href ?? plan.ctaHref(period)}
+                      aria-disabled={action?.busy || undefined}
+                      className={`landing-plans-cta${primary ? " is-primary" : ""}`}
+                    >
+                      {action?.label ?? plan.cta}
+                    </a>
+                  </div>
+                  {plan.id !== "free" && typeof first === "string" && (
+                    <p className="landing-plans-plus">{first}</p>
+                  )}
+                  <ul className={`landing-plans-features${plan.id === "free" ? "" : " is-bulleted"}`}>
+                    {(plan.id === "free" ? plan.features : rest).map((item) => {
+                      const text = typeof item === "string" ? item : item.label;
+                      return <li key={text}>{text}</li>;
+                    })}
+                  </ul>
+                  {plan.footer && <p className="landing-plans-plus">{plan.footer}</p>}
+                </article>
+              );
+            })}
           </div>
         </div>
       </div>

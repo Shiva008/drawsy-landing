@@ -10,27 +10,29 @@ export function AuthShell({ children, footer }: AuthShellProps) {
   return (
     <div className="auth-page">
       <div className="auth-bg" aria-hidden>
-        <Image
-          src="/bg_landing_auth.png"
-          alt=""
-          fill
-          priority
-          className="object-cover object-center"
-          sizes="100vw"
-        />
-        <div className="auth-bg-fade" />
+        {["left", "right"].map((side) => (
+          <Image
+            key={side}
+            src="/assets/plans-cloud.png"
+            alt=""
+            width={1088}
+            height={1336}
+            sizes="(max-width: 680px) 54vw, 36vw"
+            className={`auth-cloud auth-cloud-${side}`}
+          />
+        ))}
       </div>
 
       <AuthNavbar />
 
-      <div className="auth-stage">
+      <main className="auth-stage">
         <div className="auth-stack">
           <div className="auth-card">
             <div className="auth-card-surface">{children}</div>
           </div>
           {footer ? <div className="auth-footer">{footer}</div> : null}
         </div>
-      </div>
+      </main>
     </div>
   );
 }

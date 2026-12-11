@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import { Fustat, Geist } from "next/font/google";
 import localFont from "next/font/local";
 import { HashScrollRoot } from "@/components/motion/HashScrollRoot";
+import { SiteIntro } from "@/components/marketing/SiteIntro";
 import { RevealRoot } from "@/components/motion/RevealRoot";
 import { seoConfig } from "@/config/seo";
 import { siteConfig } from "@/config/site";
@@ -50,12 +50,10 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="flex h-full min-h-full flex-col font-sans">
-        <Script id="site-intro-gate" strategy="beforeInteractive">
-          {`try{if(location.pathname==="/"&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("is-site-intro")}catch(e){}`}
-        </Script>
         <RevealRoot />
         <HashScrollRoot />
         {children}
+        <SiteIntro />
       </body>
     </html>
   );

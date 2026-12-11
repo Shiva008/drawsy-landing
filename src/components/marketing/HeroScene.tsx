@@ -23,12 +23,19 @@ export function HeroScene({ children }: HeroSceneProps) {
       return;
     }
 
-    const id = requestAnimationFrame(() => {
-      requestAnimationFrame(play);
-    });
+    let id = 0;
+    const queuePlay = () => {
+      id = requestAnimationFrame(() => {
+        id = requestAnimationFrame(play);
+      });
+    };
+    window.addEventListener("site-intro-done", queuePlay);
+    if (!document.querySelector(".site-intro[data-pending]") &&
+        !document.documentElement.classList.contains("is-site-intro")) queuePlay();
 
     return () => {
       cancelAnimationFrame(id);
+      window.removeEventListener("site-intro-done", queuePlay);
       hero.classList.remove("is-intro-played");
     };
   }, []);

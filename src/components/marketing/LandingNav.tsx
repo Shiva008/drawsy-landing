@@ -108,7 +108,7 @@ export function LandingNav() {
     ? authConfig.routes.profile
     : authConfig.routes.login;
   const accountLabel = !authReady ? "…" : signedIn ? "Account" : "Sign In";
-  const heroNav = pathname === "/" && !scrolled && !open;
+  const heroNav = (pathname === "/" || pathname === "/companion") && !scrolled && !open;
 
   return (
     <header

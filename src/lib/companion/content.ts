@@ -81,22 +81,22 @@ export const companionDownload = {
 /** Bottom of /companion — answers not covered by install + next steps (replaces duplicate “how it works” board). */
 export const companionHelp = {
   eyebrow: "Help",
-  title: "Before you install",
-  subtitle: "The short version, if you are new here.",
+  titleAccent: "New Here?",
+  title: "Check this before you install",
+  subtitle: "The short version, if you’re new here.",
+  summaryTitle: "Summary",
+  faqTitle: "Frequently Asked",
+  faqTitleAccent: "Questions",
+  benefitsTitle: "Benefits",
   valueTitle: "Drawsy is free for this. Your AI stays where it already is.",
   valueLead:
     "Companion is a free app on your computer. It connects Drawsy to Codex or OpenCode you already use, and to the files and code on your machine. You do not buy that AI from Drawsy.",
   valuePoints: [
     "One of Codex or OpenCode is enough. Install it if you do not have it yet.",
     "You pick a folder. Companion does not upload your whole computer.",
-    "Cloud sync, shared boards, and invites are optional Drawsy Pro — not required to start.",
+    "Cloud sync, shared boards, and invites are optional Drawsy Pro, not required to start.",
   ],
   items: [
-    {
-      question: "Do I pay Drawsy for this AI?",
-      answer:
-        "No. You use Drawsy free with Companion. The AI is Codex or OpenCode you already have, working on the files and code on your computer.",
-    },
     {
       question: "What do I pay Drawsy for?",
       answer:
@@ -104,9 +104,14 @@ export const companionHelp = {
       links: [{ label: "See pricing", href: "/pricing" }],
     },
     {
+      question: "Do I pay Drawsy for this AI?",
+      answer:
+        "No. You use Drawsy free with Companion. The AI is Codex or OpenCode you already have, working on the files and code on your computer.",
+    },
+    {
       question: "Do I need both Codex and OpenCode?",
       answer:
-        "No — install one CLI you already use. Companion talks to whichever you have running on this machine.",
+        "No. Install one CLI you already use. Companion talks to whichever you have running on this machine.",
     },
     {
       question: "Can I install on a remote server or in CI?",
@@ -114,14 +119,9 @@ export const companionHelp = {
         "No. Companion must run on the same computer where you use the browser and keep your project files. SSH-only or cloud VMs are not supported for the normal flow.",
     },
     {
-      question: "Store, direct download, or terminal — which should I pick?",
+      question: "Store, direct download, or terminal, which should I pick?",
       answer:
         "Most people: Microsoft Store on Windows, or the direct DMG/AppImage on Mac/Linux. Terminal and the AI agent prompt are for developers; the optional Node CLI is for headless setups only.",
-    },
-    {
-      question: "How do I know Companion is working?",
-      answer:
-        "The desktop app should open after install. Advanced check: open http://127.0.0.1:3031/health in a browser on this machine — you should see ok=true when Companion is running.",
     },
     {
       question: "What can Companion see on my computer?",

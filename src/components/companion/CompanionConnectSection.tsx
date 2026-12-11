@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { CompanionAfterInstallSteps } from "@/components/companion/CompanionAfterInstallSteps";
+import { companionAfterInstallSteps } from "@/lib/companion/content";
 
 /** Post-install walkthrough — hero links here via `#after-install`. */
 export function CompanionConnectSection() {
@@ -31,11 +32,12 @@ export function CompanionConnectSection() {
   return (
     <section
       ref={sectionRef}
-      className="landing-companion-connect"
+      className="cs-section"
       id="after-install"
       aria-labelledby="companion-connect-title"
+      style={{ ["--cs-steps" as string]: companionAfterInstallSteps.length }}
     >
-      <div className="landing-companion-inner">
+      <div className="cs-pin">
         <CompanionAfterInstallSteps />
       </div>
     </section>

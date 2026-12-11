@@ -1,6 +1,7 @@
 "use client";
 
 import { type CSSProperties, useLayoutEffect, useRef } from "react";
+import { introSpeed } from "@/components/motion/introScrollGate";
 
 const LEAD =
   "It's designed for everyone, but primarily for people who want to build or visualize something while maintaining complete control over the final output.";
@@ -46,6 +47,7 @@ export function AudienceLead() {
     };
 
     const measure = () => {
+      section.style.setProperty("--intro-speed", String(introSpeed(window.innerWidth)));
       const viewport = window.innerHeight;
       const navBottom = Math.max(0, nav?.getBoundingClientRect().bottom ?? 0);
       const sceneHeight = scene.offsetHeight;
@@ -73,6 +75,7 @@ export function AudienceLead() {
       if (frame) cancelAnimationFrame(frame);
       section.removeAttribute("data-intro-pinned");
       section.style.removeProperty("--intro-pin-top");
+      section.style.removeProperty("--intro-speed");
       root.style.removeProperty("--lead-position");
     };
   }, []);

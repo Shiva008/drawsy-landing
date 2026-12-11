@@ -17,13 +17,11 @@ import { PlansSection } from "@/components/marketing/PlansSection";
 import { CtaSection } from "@/components/marketing/CtaSection";
 import { FooterSection } from "@/components/marketing/FooterSection";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
-import { SiteIntro } from "@/components/marketing/SiteIntro";
 
 export default function MarketingHomePage() {
   return (
     <>
       <SmoothScroll />
-      <SiteIntro />
       <main className="landing-page">
       <LandingNav />
 

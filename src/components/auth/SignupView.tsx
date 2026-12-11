@@ -52,7 +52,7 @@ function SignupViewInner() {
     <>
       <TrackView event={analyticsEvents.signup_viewed} />
 
-      <h1 className="auth-title">Start seeing it differently.</h1>
+      <h1 className="auth-title">Start seeing it <span>differently.</span></h1>
       <p className="auth-subtitle">
         Create your Drawsy account and turn information into visual
         understanding.

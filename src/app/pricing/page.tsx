@@ -6,9 +6,9 @@ import { PricingView } from "@/components/pricing/PricingView";
 import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: `Pricing — Free and ${siteConfig.shortName} Pro`,
+  title: `Pricing — ${siteConfig.shortName} Free, Pro, Pro 2 and Enterprise`,
   description:
-    "Drawsy pricing: Free local work, or Pro cloud sync from $6.90/month and $69/year. Pay securely with Razorpay.",
+    "Compare Drawsy Free, Pro at $6.90/month, Pro 2 at $11.99/month, and custom Enterprise plans.",
   robots: { index: true, follow: true },
 };
 
