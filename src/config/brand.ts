@@ -4,7 +4,9 @@ export const brand = {
   wordmark: "DrawsyAI",
   shortName: "Drawsy",
 
-  tagline: "Turn information into something you can see.",
+  tagline: "A canvas that thinks with you.",
+  definition: "Drawsy AI is an AI-native visual workspace for developers and teams.",
+  supportingCopy: "Connect your tools. Bring your context. Let AI turn ideas into real work.",
 
   category: "AI-native visual workspace",
 

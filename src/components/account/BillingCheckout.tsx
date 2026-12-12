@@ -1,6 +1,5 @@
 "use client";
 
-import { siteConfig } from "@/config/site";
 import { checkoutHref, pricingPlans } from "@/lib/pricing";
 import { completeAuthRedirect } from "@/lib/auth/redirect";
 import { clearRevokedSession } from "@/lib/auth/logout";
@@ -161,6 +160,7 @@ function CheckoutFlow({ mode, plan, period }: {
   const [pending, setPending] = useState<CheckoutReference | null>(null);
   const opening = useRef(false);
   const verification = useRef<AbortController | null>(null);
+  const submittedSubscription = useRef<string | null>(null);
 
   useEffect(() => {
     if (mode !== "ready") return;
@@ -238,6 +238,14 @@ function CheckoutFlow({ mode, plan, period }: {
     const storageKey = "subscriptionId" in reference
       ? pendingSubscriptionKey(plan, period)
       : pendingOrderKey;
+    const submitted = "subscriptionId" in reference &&
+      submittedSubscription.current === reference.subscriptionId;
+    const clearPending = () => {
+      rememberCheckout(storageKey, null);
+      rememberCheckout(storageKey + "_submitted", null);
+      submittedSubscription.current = null;
+      setPending(null);
+    };
 
     setBusy(true);
     setPending(reference);
@@ -253,16 +261,14 @@ function CheckoutFlow({ mode, plan, period }: {
             return;
           }
           if (result.status === 403 || result.status === 404) {
-            rememberCheckout(storageKey, null);
-            setPending(null);
+            clearPending();
           }
           throw new Error(result.message);
         }
         const { entitlement, checkout } = result.data;
         if (checkout.paymentStatus === "scheduled" ||
             (checkout.paymentStatus === "paid" && entitlement.plan === plan)) {
-          rememberCheckout(storageKey, null);
-          setPending(null);
+          clearPending();
           notifyAccountChanged("entitlement-changed");
           setConfirmed({
             plan,
@@ -271,9 +277,10 @@ function CheckoutFlow({ mode, plan, period }: {
           setMessage("");
           return;
         }
-        if (checkout.paymentStatus === "failed" || checkout.paymentStatus === "open") {
-          rememberCheckout(storageKey, null);
-          setPending(null);
+        // The gateway can report success before the backend sees the payment.
+        // Only a dismissed window can safely return to an open checkout.
+        if (checkout.paymentStatus === "failed" || (checkout.paymentStatus === "open" && !submitted)) {
+          clearPending();
           setMessage(checkout.message || "You can return to checkout to continue.");
           return;
         }
@@ -306,7 +313,9 @@ function CheckoutFlow({ mode, plan, period }: {
     if (mode !== "ready") return;
     let timer: number | undefined;
     try {
-      const subscriptionId = sessionStorage.getItem(pendingSubscriptionKey(plan, period));
+      const key = pendingSubscriptionKey(plan, period);
+      const subscriptionId = sessionStorage.getItem(key);
+      submittedSubscription.current = sessionStorage.getItem(key + "_submitted");
       const orderId = period === "monthly" ? sessionStorage.getItem(pendingOrderKey) : null;
       const reference = subscriptionId ? { subscriptionId } : orderId ? { orderId } : null;
       if (reference) {
@@ -377,6 +386,8 @@ function CheckoutFlow({ mode, plan, period }: {
         handler: (payment: RazorpaySuccess) => {
           if (submitted) return;
           submitted = true;
+          submittedSubscription.current = reference.subscriptionId;
+          rememberCheckout(pendingSubscriptionKey(plan, period) + "_submitted", reference.subscriptionId);
           if (payment.razorpay_subscription_id !== reference.subscriptionId) {
             void confirmPayment(reference);
             return;
@@ -460,7 +471,7 @@ function CheckoutFlow({ mode, plan, period }: {
       <div className="payment">
         <h2>Review your subscription</h2>
         <div className="price">
-          <span>{period === "yearly" ? "Yearly" : "Monthly"} total</span>
+          <span>{period === "yearly" ? "Yearly" : "Monthly"} total{price && " (" + price.currency + ")"}</span>
           <strong>{price?.displayPrice ?? (priceFailed ? "Unavailable" : "…")}</strong>
         </div>
         {price && <p>Renews every {unit} at {price.displayPrice}. You can cancel auto-renewal in Drawsy.</p>}
@@ -481,7 +492,7 @@ function CheckoutFlow({ mode, plan, period }: {
           </button>
         )}
         <p className="secure">Secure checkout with <b>Razorpay</b></p>
-        <p className="policies">By subscribing, you agree to the <a href={siteConfig.url + "/terms"} target="_blank" rel="noopener">Terms</a>, <a href={siteConfig.url + "/refund-policy"} target="_blank" rel="noopener">Refund Policy</a> and <a href={siteConfig.url + "/acceptable-use"} target="_blank" rel="noopener">Acceptable Use Policy</a>.</p>
+        <p className="policies">By subscribing, you agree to the <a href="/terms" target="_blank" rel="noopener">Terms</a>, <a href="/refund-policy" target="_blank" rel="noopener">Refund Policy</a> and <a href="/acceptable-use" target="_blank" rel="noopener">Acceptable Use Policy</a>.</p>
       </div>
     </section>
   </div>;

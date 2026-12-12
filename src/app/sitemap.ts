@@ -1,3 +1,5 @@
+import { blogPosts } from "@/content/blog";
+import pages from "@/content/pages/index.json";
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
 import { assetUrl } from "@/config/seo";
@@ -19,5 +21,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       images: [assetUrl("/preview_drawsy.png")],
     },
     { url: new URL("/pricing", siteConfig.url).href },
+    { url: new URL("/blog", siteConfig.url).href },
+    ...blogPosts.map(post => ({
+      url: new URL("/blog/" + post.slug, siteConfig.url).href,
+      lastModified: post.updatedAt,
+      images: [...new Set([post.hero, ...post.sections.flatMap(section =>
+        section.image ? [section.image.src] : [])])].map(assetUrl),
+    })),
+    ...pages.map(page => ({
+      url: new URL(page.path, siteConfig.url).href,
+      lastModified: "lastModified" in page ? page.lastModified : undefined,
+    })),
   ];
 }

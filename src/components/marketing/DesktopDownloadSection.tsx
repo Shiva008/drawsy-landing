@@ -32,7 +32,7 @@ export function DesktopDownloadSection() {
               Explore Drawsy&apos;s resource, extensions, and supported tools in
               one place.
             </p>
-            <Link href="/#resources" className="landing-desktop-explore">
+            <Link href="/resources" className="landing-desktop-explore">
               <span>Explore all resources</span>
               <Image
                 src="/link-square-01.svg"

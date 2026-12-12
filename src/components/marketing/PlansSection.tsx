@@ -1,5 +1,8 @@
 "use client";
 
+import { useBillingEntitlement } from "@/lib/billing/useBillingEntitlement";
+import { CanvasLink } from "@/components/auth/CanvasLink";
+import { EnterpriseContact } from "./EnterpriseContact";
 import Image from "next/image";
 import { useState } from "react";
 import { pricingIntro, pricingPlans, type BillingPeriod } from "@/lib/pricing";
@@ -14,18 +17,10 @@ type PlanPickerProps = {
   period: BillingPeriod;
   setPeriod: (period: BillingPeriod) => void;
   pricingPage?: boolean;
-  activePlan?: "pro" | "pro2";
-  proAction?: {
-    label: string;
-    href: string;
-    variant: "primary" | "outline";
-    busy: boolean;
-    current: boolean;
-    subtitle?: string;
-  };
 };
 
-export function PlanPicker({ period, setPeriod, proAction, activePlan, pricingPage }: PlanPickerProps) {
+export function PlanPicker({ period, setPeriod, pricingPage }: PlanPickerProps) {
+  const { plan: access, refresh } = useBillingEntitlement();
   const Heading = pricingPage ? "h1" : "h2";
   const PlanHeading = pricingPage ? "h2" : "h3";
   return (
@@ -97,11 +92,19 @@ export function PlanPicker({ period, setPeriod, proAction, activePlan, pricingPa
             </div>
           </div>
 
+          {access === "error" && (
+            <p role="status" className="text-center">
+              We couldn’t verify your current plan.{" "}
+              <button type="button" className="underline cursor-pointer" onClick={refresh}>Check again</button>
+            </p>
+          )}
           <div className="landing-plans-grid">
             {pricingPlans.map((plan) => {
-              const action = plan.id === (activePlan ?? "pro") ? proAction : undefined;
-              const primary = (action?.variant ?? plan.ctaVariant) === "primary";
               const paid = plan.id === "pro" || plan.id === "pro2";
+              const current = paid && access === plan.id;
+              const checking = paid && access === "checking";
+              const failed = paid && access === "error";
+              const primary = !current && plan.ctaVariant === "primary";
               const unit = paid ? (period === "yearly" ? "/year" : "/month") : plan.price.suffix;
               const [first, ...rest] = plan.features;
               return (
@@ -109,22 +112,28 @@ export function PlanPicker({ period, setPeriod, proAction, activePlan, pricingPa
                   <div className="landing-plans-panel">
                     <PlanHeading className={`landing-plans-name${paid ? " landing-plans-name-accent" : ""}`}>
                       {plan.name}{" "}
-                      {action?.current && <span className="plan-workspace-label">Current</span>}
-                      {plan.badge && <span className="plan-workspace-label">{plan.badge}</span>}
+                      {current && <span className="plan-workspace-label">Current</span>}
+                      {!current && plan.badge && <span className="plan-workspace-label">{plan.badge}</span>}
                     </PlanHeading>
-                    <p className="landing-plans-sub">{action?.subtitle ?? plan.subtitle}</p>
+                    <p className="landing-plans-sub">{plan.subtitle}</p>
                     <p className="landing-plans-price">
                       {plan.price[period]}
                       {unit && <span className="landing-plans-price-unit"> {unit}</span>}
                     </p>
                     {paid && <noscript>{plan.price.yearly} per year</noscript>}
-                    <a
-                      href={action?.busy ? undefined : action?.href ?? plan.ctaHref(period)}
-                      aria-disabled={action?.busy || undefined}
+                    {plan.id === "enterprise" ? (
+                      <EnterpriseContact href={plan.ctaHref(period)} label={plan.cta} />
+                    ) : current || plan.id === "free" ? (
+                      <CanvasLink className="landing-plans-cta" href={current ? "/login" : plan.ctaHref(period)}>
+                        {current ? "Open Drawsy" : plan.cta}
+                      </CanvasLink>
+                    ) : <a
+                      href={checking || failed ? undefined : plan.ctaHref(period)}
+                      aria-disabled={checking || failed || undefined}
                       className={`landing-plans-cta${primary ? " is-primary" : ""}`}
                     >
-                      {action?.label ?? plan.cta}
-                    </a>
+                      {failed ? "Plan unavailable" : checking ? "Checking plan…" : plan.cta}
+                    </a>}
                   </div>
                   {plan.id !== "free" && typeof first === "string" && (
                     <p className="landing-plans-plus">{first}</p>
@@ -140,6 +149,7 @@ export function PlanPicker({ period, setPeriod, proAction, activePlan, pricingPa
               );
             })}
           </div>
+          <p className="plans-currency">Prices shown in USD. Customers in India are billed in INR. Review your total before subscribing.</p>
         </div>
       </div>
     </section>

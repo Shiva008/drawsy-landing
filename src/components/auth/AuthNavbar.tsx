@@ -8,19 +8,8 @@ import { authConfig } from "@/config/auth";
 import { useAuthReturn } from "./useAuthReturn";
 import { AuthLogo } from "./AuthLogo";
 
-const NAV_LINKS = [
-  { label: "Use Cases", href: "/#use-cases" },
-  { label: "Companion", href: "/companion" },
-  { label: "Connectors", href: "/#connectors" },
-  { label: "Resources", href: "/#resources" },
-  { label: "Pricing", href: "/pricing" },
-] as const;
-
-function isActiveNavLink(pathname: string, href: string) {
-  if (href === "/companion") return pathname.startsWith("/companion");
-  if (href === "/pricing") return pathname.startsWith("/pricing");
-  return false;
-}
+import { NAV_LINKS, isActiveNavLink } from "@/config/navigation";
+import { CanvasLink } from "@/components/auth/CanvasLink";
 
 const SCROLL_GLASS_AT = 24;
 
@@ -109,12 +98,12 @@ export function AuthNavbar() {
         </nav>
 
         <div className="auth-nav-end">
-          <Link
+          <CanvasLink
             href={ctaHref}
             className={`auth-nav-login${onLoginFlow && !signedIn ? " is-signup" : ""}`}
           >
             {ctaLabel}
-          </Link>
+          </CanvasLink>
 
           <button
             type="button"
@@ -154,13 +143,13 @@ export function AuthNavbar() {
             );
           })}
         </nav>
-        <Link
+        <CanvasLink
           href={ctaHref}
           className="auth-nav-drawer-login"
           onClick={() => setOpen(false)}
         >
           {ctaLabel}
-        </Link>
+        </CanvasLink>
       </div>
 
       {open ? (

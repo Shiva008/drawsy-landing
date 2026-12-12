@@ -53,6 +53,7 @@ export const siteConfig = {
   billingUrl: domains.product,
   appPricingUrl: "/pricing",
   email: "support@drawsyai.com",
+  salesEmail: "shivam@drawsyai.com",
   description:
     "Drawsy AI is an AI-native visual workspace that turns information, prompts, and connected context into clear, editable visuals.",
   category: "AI-native visual workspace",

@@ -96,7 +96,7 @@ export const pricingPlans: PricingPlan[] = [
     name: "Enterprise",
     subtitle: "For organizations that need more control.",
     cta: "Contact sales",
-    ctaHref: () => "mailto:shivam@drawsyai.com",
+    ctaHref: () => "mailto:" + siteConfig.salesEmail + "?subject=Drawsy%20Enterprise%20inquiry",
     ctaVariant: "outline",
     features: [
       "Everything in Pro 2",

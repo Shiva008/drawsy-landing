@@ -64,7 +64,7 @@ export function TwitterButton({
       className="btn-drawsy-x"
     >
       <XIcon />
-      {loading ? "Connecting to X…" : "Continue with X"}
+      <span>{loading ? "Connecting…" : <><span className="provider-prefix">Continue with </span>X</>}</span>
     </button>
   );
 }

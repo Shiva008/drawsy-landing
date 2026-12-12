@@ -64,7 +64,7 @@ export function GoogleButton({
       className="btn-drawsy-google"
     >
       <GoogleIcon />
-      {loading ? "Connecting to Google…" : "Continue with Google"}
+      <span>{loading ? "Connecting…" : <><span className="provider-prefix">Continue with </span>Google</>}</span>
     </button>
   );
 }

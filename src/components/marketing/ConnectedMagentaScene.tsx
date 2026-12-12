@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import { CanvasLink } from "@/components/auth/CanvasLink";
 import { useEffect, useRef, useState } from "react";
 import { authConfig } from "@/config/auth";
 import {
@@ -313,7 +313,7 @@ export function ConnectedMagentaScene() {
                 Explore ready-to-use assets, templates and resources to make
                 your creative process faster and easier.
               </p>
-              <Link
+              <CanvasLink
                 href={authConfig.routes.signup}
                 className="landing-connected-magenta-library-cta"
                 style={library.cta}
@@ -322,7 +322,7 @@ export function ConnectedMagentaScene() {
                 <span className="landing-connected-magenta-library-cta-label">
                   Explore Drawsy Now
                 </span>
-              </Link>
+              </CanvasLink>
             </div>
           </div>
 

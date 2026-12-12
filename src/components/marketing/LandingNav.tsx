@@ -9,21 +9,10 @@ import { brand } from "@/config/brand";
 import { authConfig } from "@/config/auth";
 import { useAccountSessionSync } from "@/lib/auth/useAccountSessionSync";
 
-const NAV_LINKS = [
-  { label: "Use Cases", href: "/#use-cases" },
-  { label: "Companion", href: "/companion" },
-  { label: "Connectors", href: "/#connectors" },
-  { label: "Resources", href: "/#resources" },
-  { label: "Pricing", href: "/pricing" },
-] as const;
+import { NAV_LINKS, isActiveNavLink } from "@/config/navigation";
+import { CanvasLink } from "@/components/auth/CanvasLink";
 
 const SCROLL_GLASS_AT = 24;
-
-function isActiveNavLink(pathname: string, href: string) {
-  if (href === "/companion") return pathname.startsWith("/companion");
-  if (href === "/pricing") return pathname.startsWith("/pricing");
-  return false;
-}
 
 function hashFromHref(href: string) {
   const i = href.indexOf("#");
@@ -149,12 +138,12 @@ export function LandingNav() {
         </nav>
 
         <div className="landing-nav-end">
-          <Link
+          <CanvasLink
             href={accountHref}
             className="landing-nav-signin"
           >
             {accountLabel}
-          </Link>
+          </CanvasLink>
 
           <button
             type="button"
@@ -201,13 +190,13 @@ export function LandingNav() {
             </Link>
           );
         })}
-        <Link
+        <CanvasLink
           href={accountHref}
           className="landing-nav-drawer-signin"
           onClick={() => setOpen(false)}
         >
           {accountLabel}
-        </Link>
+        </CanvasLink>
       </div>
 
       {open ? (

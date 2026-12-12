@@ -1,178 +1,87 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
-import { getIdToken, onAuthStateChanged } from "firebase/auth";
-
+import { useEffect, useReducer, useState } from "react";
+import { onIdTokenChanged } from "firebase/auth";
+import { clearRevokedSession } from "@/lib/auth/logout";
 import { getDrawsyAuth } from "@/lib/auth/firebase";
-import { ensureDrawsySession } from "@/lib/auth/google";
 import { useAccountSessionSync } from "@/lib/auth/useAccountSessionSync";
-type BillingCadence = "monthly" | "annual";
+import type { currentAccess } from "./entitlement";
 
-export type BillingEntitlementState =
-  | { status: "loading" }
-  | { status: "anonymous" }
-  | { status: "free" }
-  | {
-      status: "pro";
-      plan: "pro" | "pro2";
-      /** True only when entitlement.plan is pro (paid/access live). */
-      active: boolean;
-      /** Pending checkout / provider sync (e.g. status created). */
-      pending: boolean;
-      subscriptionStatus: string | null;
-      cancelAtCycleEnd: boolean;
-      /** monthly | annual from variantId when known. */
-      cadence: BillingCadence | null;
-      variantId: string | null;
-    }
-  | { status: "error" };
+type Access = ReturnType<typeof currentAccess>;
 
-type SubscriptionPayload = {
-  recurring?: { plan: "pro" | "pro2"; period: "monthly" | "yearly"; providerStatus: string; cancelAtCycleEnd: boolean } | null;
-  subscription: {
-    status: string;
-    cancelAtCycleEnd: boolean;
-    variantId?: string;
-  } | null;
-  entitlement: {
-    plan: "free" | "pro" | "pro2";
-    graceUntil: number | null;
-    billingState?: string;
-  };
-};
-
-const cadenceFromVariantId = (variantId?: string | null): BillingCadence | null => {
-  if (!variantId) return null;
-  if (variantId.endsWith(".monthly")) return "monthly";
-  if (variantId.endsWith(".annual") || variantId.endsWith(".yearly")) return "annual";
-  return null;
-};
-
-async function ensureBillingCookie(user: NonNullable<
-  ReturnType<typeof getDrawsyAuth>["currentUser"]
->) {
-  const idToken = await getIdToken(await ensureDrawsySession(user));
-  const response = await fetch("/api/billing/handoff", {
-    method: "POST",
-    cache: "no-store",
-    credentials: "same-origin",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify({
-      idToken,
-    }),
-  });
-  return response.ok;
-}
-
-async function fetchSubscription() {
-  return fetch("/api/billing/subscription", {
-    cache: "no-store",
-    credentials: "same-origin",
-  });
-}
-
-/**
- * After login, resolve Free vs Pro via GET /api/billing/subscription
- * (billing session cookie + handoff). Uses variantId for monthly/annual.
- */
 export function useBillingEntitlement() {
-  const [state, setState] = useState<BillingEntitlementState>({
-    status: "loading",
-  });
-  const [refresh, setRefresh] = useState(0);
-
+  const [plan, setPlan] = useState<Access["plan"] | "error" | "checking">("free");
+  const [revision, refresh] = useReducer((n: number) => n + 1, 0);
   useAccountSessionSync({
-    onRevoked: () => setState({ status: "anonymous" }),
-    onEntitlementChanged: () => setRefresh((n) => n + 1),
+    onRevoked: () => setPlan("free"),
+    onEntitlementChanged: refresh,
     redirectToLogin: false,
   });
 
-  const resolve = useCallback(async () => {
-    const auth = getDrawsyAuth();
-    await auth.authStateReady();
-    const user = auth.currentUser;
-    if (!user) {
-      setState({ status: "anonymous" });
-      return;
-    }
-
-    if (new URLSearchParams(window.location.search).has("billing")) return;
-    let response = await fetchSubscription();
-    if (response.status === 401) {
-      const ok = await ensureBillingCookie(user);
-      if (!ok) {
-        setState({ status: "error" });
-        return;
-      }
-      response = await fetchSubscription();
-    }
-
-    if (!response.ok) {
-      setState({ status: "error" });
-      return;
-    }
-
-    const payload = (await response.json()) as SubscriptionPayload;
-    const variantId = payload.subscription?.variantId ?? null;
-    const cadence = payload.recurring ? (payload.recurring.period === "monthly" ? "monthly" : "annual") : cadenceFromVariantId(variantId);
-    const subStatus = payload.recurring?.providerStatus ?? payload.subscription?.status ?? null;
-    const active = payload.entitlement?.plan === "pro" || payload.entitlement?.plan === "pro2";
-    const pending = Boolean(
-      (payload.recurring || payload.subscription) &&
-        !active &&
-        subStatus &&
-        !["cancelled", "canceled", "expired", "completed"].includes(subStatus),
-    );
-
-    if (active || pending) {
-      setState({
-        status: "pro",
-        plan: payload.entitlement.plan !== "free" ? payload.entitlement.plan : payload.recurring?.plan ?? (variantId?.startsWith("pro2.") ? "pro2" : "pro"),
-        active,
-        pending: pending || (!active && Boolean(payload.subscription)),
-        subscriptionStatus: subStatus,
-        cancelAtCycleEnd: Boolean(payload.subscription?.cancelAtCycleEnd),
-        cadence,
-        variantId,
-      });
-      return;
-    }
-    setState({ status: "free" });
-  }, []);
-
   useEffect(() => {
-    let active = true;
-    let unsubscribe = () => {};
+    let auth: ReturnType<typeof getDrawsyAuth>;
     try {
-      const auth = getDrawsyAuth();
-      unsubscribe = onAuthStateChanged(auth, () => {
-        if (!active) return;
-        void resolve().catch(() => {
-          if (active) setState({ status: "error" });
-        });
-      });
+      auth = getDrawsyAuth();
     } catch {
-      queueMicrotask(() => {
-        if (active) setState({ status: "anonymous" });
-      });
+      return;
     }
-    return () => {
-      active = false;
-      unsubscribe();
+
+    let controller: AbortController | undefined;
+    let timer: number | undefined;
+    const cancel = () => {
+      controller?.abort();
+      window.clearTimeout(timer);
     };
-  }, [resolve, refresh]);
+    const unsubscribe = onIdTokenChanged(auth, async (user) => {
+      cancel();
+      if (!user) return setPlan("free");
+      setPlan("checking");
+      controller = new AbortController();
+      const { signal } = controller;
+      try {
+        const { token, claims } = await user.getIdTokenResult();
+        if (signal.aborted || user !== auth.currentUser) return;
+        if (!claims.drawsySessionId) return setPlan("free");
+        const response = await fetch("/api/billing/entitlement", {
+          method: "POST",
+          cache: "no-store",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ idToken: token }),
+          signal,
+        });
+        if (signal.aborted || user !== auth.currentUser) return;
+        if (response.status === 401) {
+          await clearRevokedSession();
+          return;
+        }
+        if (!response.ok) throw new Error("Plan check failed");
+        const access: Access = await response.json();
+        if (signal.aborted || user !== auth.currentUser) return;
+        setPlan(access.plan);
+        if (access.expiresAt != null) {
+          // Recheck at expiry or after a day, within the browser timer limit.
+          timer = window.setTimeout(refresh, Math.min(86400000, Math.max(1000, access.expiresAt - Date.now())));
+        }
+      } catch {
+        if (!signal.aborted && user === auth.currentUser) setPlan("error");
+      }
+    });
 
-  return state;
+    const onShow = (event: PageTransitionEvent) => {
+      if (event.persisted) refresh();
+    };
+    const onVisibility = () => {
+      if (document.visibilityState === "visible") refresh();
+    };
+    window.addEventListener("pageshow", onShow);
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      unsubscribe();
+      cancel();
+      window.removeEventListener("pageshow", onShow);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, [revision]);
+
+  return { plan, refresh };
 }
-
-export const isProEntitlement = (state: BillingEntitlementState) =>
-  state.status === "pro";
-
-export const viewingMatchesCadence = (
-  state: BillingEntitlementState,
-  billing: "monthly" | "yearly",
-) => {
-  if (state.status !== "pro" || !state.cadence) return false;
-  const viewing: BillingCadence = billing === "yearly" ? "annual" : "monthly";
-  return state.cadence === viewing;
-};

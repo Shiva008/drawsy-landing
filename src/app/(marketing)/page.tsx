@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { CanvasLink } from "@/components/auth/CanvasLink";
 import type { Metadata } from "next";
 import { seoConfig, socialImage } from "@/config/seo";
 import { siteConfig } from "@/config/site";
@@ -67,24 +67,24 @@ export default function MarketingHomePage() {
 
             <div className="landing-hero-copy">
               <h1 className="landing-hero-title">
-                Drawsy <span className="landing-hero-title-ai">AI</span>
+                {brand.shortName} <span className="landing-hero-title-ai">AI</span>
               </h1>
 
               <p className="landing-hero-subtitle">
-                {brand.name} turns prompts and connected information into editable
-                diagrams, flowcharts and mind maps you can share with your team.
+                <strong>{brand.tagline}</strong>
+                {brand.definition}
               </p>
             </div>
 
             <div className="landing-hero-actions">
-              <Link
+              <CanvasLink
                 href={authConfig.routes.signup}
                 className="landing-btn-primary"
               >
                 <span className="landing-btn-label">
                   Visualise with {brand.shortName}
                 </span>
-              </Link>
+              </CanvasLink>
               <a href="#how-it-works" className="landing-btn-secondary">
                 See How it Works
               </a>

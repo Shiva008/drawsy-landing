@@ -1,16 +1,11 @@
 "use client";
 
+import { CanvasLink } from "@/components/auth/CanvasLink";
 import { PlanPicker } from "@/components/marketing/PlansSection";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 import { siteConfig } from "@/config/site";
 import {
-  isProEntitlement,
-  useBillingEntitlement,
-  viewingMatchesCadence,
-} from "@/lib/billing/useBillingEntitlement";
-import {
-
   compareRows,
   pricingPlans,
   pricingTrust,
@@ -39,28 +34,13 @@ function BillingQuery({ onChange }: { onChange: (period: BillingPeriod) => void 
 
 export function PricingView() {
   const [billing, setBilling] = useState<BillingPeriod>("monthly");
-  const entitlement = useBillingEntitlement();
-  const paid = isProEntitlement(entitlement);
-  const current = paid && entitlement.active && (!entitlement.cadence || viewingMatchesCadence(entitlement, billing));
 
   return (
     <>
       <Suspense fallback={null}>
         <BillingQuery onChange={setBilling} />
       </Suspense>
-      <PlanPicker
-        period={billing}
-        setPeriod={setBilling}
-        activePlan={paid ? entitlement.plan : undefined}
-        proAction={paid ? {
-          label: current ? "Open Drawsy" : "View subscription in Drawsy",
-          href: "/login",
-          variant: "outline",
-          busy: false,
-          current,
-        } : undefined}
-        pricingPage
-      />
+      <PlanPicker period={billing} setPeriod={setBilling} pricingPage />
 
       <section
         className="pricing-trust"
@@ -120,9 +100,9 @@ export function PricingView() {
           </table>
         </div>
 
-        <a href={siteConfig.appUrl} className="pricing-compare-cta landing-plans-cta is-primary">
+        <CanvasLink href={siteConfig.appUrl} className="pricing-compare-cta landing-plans-cta is-primary">
           Start building free
-        </a>
+        </CanvasLink>
       </section>
     </>
   );

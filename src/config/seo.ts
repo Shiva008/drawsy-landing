@@ -1,12 +1,12 @@
+import { brand } from "./brand";
 import { siteConfig } from "./site";
 
 export const seoConfig = {
   titleTemplate: `%s | ${siteConfig.name}`,
 
-  defaultTitle: `${siteConfig.name} | AI Diagram Maker and Collaborative Canvas`,
+  defaultTitle: `${siteConfig.name} | ${brand.tagline}`,
 
-  description:
-    "Turn prompts and connected information into editable diagrams, flowcharts and mind maps with Drawsy AI. Refine your work with teammates on a shared canvas.",
+  description: `${brand.definition} ${brand.supportingCopy}`,
 
   keywords: [
     "Drawsy AI",
