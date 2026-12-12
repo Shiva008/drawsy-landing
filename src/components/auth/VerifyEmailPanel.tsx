@@ -14,6 +14,7 @@ import { getAuthErrorMessage } from "@/lib/auth/errors";
 
 type VerifyEmailPanelProps = {
   email: string;
+  deliveryFailed?: boolean;
   createCanvasHandoff: boolean;
   onVerified: (result: DrawsyAuthResult) => void;
   onUseDifferentEmail: () => void;
@@ -21,10 +22,12 @@ type VerifyEmailPanelProps = {
 
 export function VerifyEmailPanel({
   email,
+  deliveryFailed,
   createCanvasHandoff,
   onVerified,
   onUseDifferentEmail,
 }: VerifyEmailPanelProps) {
+  const [failed, setFailed] = useState(deliveryFailed);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
@@ -35,9 +38,9 @@ export function VerifyEmailPanel({
     setError(null);
     setMessage(null);
     try {
-      onVerified(
-        await refreshDrawsyEmailVerification({ createCanvasHandoff }),
-      );
+      const result = await refreshDrawsyEmailVerification({ createCanvasHandoff });
+      if (result.verificationRequired) setError(authMessages.verifyEmailPending);
+      else onVerified(result);
     } catch (authError) {
       if (getFirebaseAuthErrorCode(authError) === "AUTH_EMAIL_NOT_VERIFIED") {
         setError(authMessages.verifyEmailPending);
@@ -56,6 +59,7 @@ export function VerifyEmailPanel({
     setMessage(null);
     try {
       await resendDrawsyEmailVerification();
+      setFailed(false);
       setMessage(authMessages.verifyEmailResent);
     } catch (authError) {
       setError(getAuthErrorMessage(authError, "email"));
@@ -65,8 +69,14 @@ export function VerifyEmailPanel({
   }
 
   async function handleDifferentEmail() {
-    await signOut(getDrawsyAuth());
-    onUseDifferentEmail();
+    setBusy(true);
+    try {
+      await signOut(getDrawsyAuth());
+      onUseDifferentEmail();
+    } catch {
+      setError("Could not switch accounts. Please try again.");
+      setBusy(false);
+    }
   }
 
   return (
@@ -75,7 +85,7 @@ export function VerifyEmailPanel({
         {authMessages.verifyEmailTitle}
       </h2>
       <p className="auth-subtitle" style={{ marginTop: 8 }}>
-        {authMessages.verifyEmailBody}
+        {failed ? "Your account was created, but the email could not be sent. Select Resend verification email." : authMessages.verifyEmailBody}
         {email ? (
           <>
             {" "}

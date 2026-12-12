@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { seoConfig } from "@/config/seo";
+import { seoConfig, socialImage } from "@/config/seo";
 import { siteConfig } from "@/config/site";
 import { brand } from "@/config/brand";
 import { authConfig } from "@/config/auth";
@@ -21,25 +21,10 @@ import { CtaSection } from "@/components/marketing/CtaSection";
 import { FooterSection } from "@/components/marketing/FooterSection";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 
-// The marketing domain and the deployment serving the static assets may differ.
-const assetOrigin = process.env.VERCEL_PROJECT_PRODUCTION_URL
-  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  : siteConfig.url;
-const screenshot = new URL("/preview_drawsy.png", assetOrigin).href;
 const preview = {
   title: seoConfig.defaultTitle,
   description: seoConfig.description,
-  images: [process.env.VERCEL_PROJECT_PRODUCTION_URL ? {
-    url: screenshot,
-    width: 2828,
-    height: 1684,
-    alt: "Drawsy AI canvas with tools for sketching, diagrams and collaboration",
-  } : {
-    url: "/og.jpg",
-    width: 1200,
-    height: 630,
-    alt: "Drawsy AI — A canvas that thinks with you",
-  }],
+  images: [socialImage],
 };
 
 export const metadata: Metadata = {
@@ -59,7 +44,7 @@ const structuredData = {
       description: seoConfig.description,
       applicationCategory: "DesignApplication",
       operatingSystem: "Web browser",
-      image: new URL(preview.images[0].url, siteConfig.url).href,
+      image: socialImage.url,
     },
   ],
 };

@@ -10,7 +10,7 @@ import {
   type DrawsyAccountEventType,
 } from "@/lib/auth/accountEvents";
 import {
-  logoutDrawsySession,
+  clearRevokedSession,
   shouldIgnoreAccountSync,
 } from "@/lib/auth/logout";
 
@@ -65,10 +65,11 @@ export function useAccountSessionSync(
       if (handlingRevoke) return;
       handlingRevoke = true;
       try {
-        await logoutDrawsySession();
+        await clearRevokedSession();
       } catch {
         /* best-effort */
       }
+      handlingRevoke = false;
       onRevokedRef.current?.();
       if (redirectToLogin) {
         const dest =

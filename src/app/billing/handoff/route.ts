@@ -1,36 +1,45 @@
 import { NextResponse } from "next/server";
 
 import { billingBackend, billingSessionCookie } from "@/lib/billing/backend";
+import { billingCountryHeaders } from "@/lib/billing/country";
+import { siteConfig } from "@/config/site";
+import { billingSelection, checkoutPath } from "@/lib/billing/plans";
 
 export async function GET(request: Request) {
   const url = new URL(request.url);
   const code = url.searchParams.get("code");
-  const cadence =
-    url.searchParams.get("cadence") === "monthly" ? "monthly" : "annual";
-  const returnTo =
-    url.searchParams.get("returnTo") === "/billing"
-      ? "/billing"
-      : `/pricing?billing=ready&cadence=${cadence}`;
-  if (!code) {
-    return NextResponse.redirect(new URL("/pricing?billing=invalid", url));
+  if (url.searchParams.get("returnTo") === "/billing") {
+    return NextResponse.redirect(siteConfig.appUrl);
   }
+  const selection = billingSelection(url.searchParams);
+  if (!selection) return NextResponse.redirect(new URL("/pricing", url));
+  const { plan, period } = selection;
+  const returnTo = checkoutPath("ready", plan, period) + "&from=canvas";
+  const failureUrl = (reason: "invalid" | "expired") =>
+    new URL(checkoutPath(reason, plan, period), url);
+  if (!code)
+    return NextResponse.redirect(failureUrl("invalid"));
   const exchange = await billingBackend("/v1/billing/handoffs/exchange", {
     method: "POST",
-    headers: { "content-type": "application/json" },
+    // The country picks rupees for India and dollars elsewhere.
+    headers: {
+      "content-type": "application/json",
+      ...billingCountryHeaders(request),
+    },
     body: JSON.stringify({ code }),
   });
-  if (!exchange.ok) {
-    return NextResponse.redirect(new URL("/pricing?billing=expired", url));
-  }
+  if (!exchange.ok)
+    return NextResponse.redirect(failureUrl("expired"));
   const session = (await exchange.json()) as {
     token: string;
     expiresAt: number;
   };
+  if (!session?.token || !Number.isFinite(session.expiresAt)) return NextResponse.redirect(failureUrl("expired"));
   const response = NextResponse.redirect(new URL(returnTo, url));
   response.cookies.set(billingSessionCookie, session.token, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
-    sameSite: "strict",
+    sameSite: "lax",
     path: "/",
     expires: new Date(session.expiresAt),
   });

@@ -49,8 +49,8 @@ export const siteConfig = {
   /** Free canvas on the product host. */
   appUrl: domains.product,
   authUrl: "/login",
-  profileUrl: "/profile",
-  billingUrl: "/billing",
+  profileUrl: domains.product,
+  billingUrl: domains.product,
   appPricingUrl: "/pricing",
   email: "support@drawsyai.com",
   description:

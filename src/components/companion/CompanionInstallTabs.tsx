@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import {
   allInstallOs,
@@ -197,7 +198,18 @@ export function CompanionInstallTabs() {
               <p className="ci-method">{active.method}</p>
 
               {!selectedOs ? (
-                <h3 className="ci-title">Pick Windows, macOS or Linux above to see your install options.</h3>
+                <>
+                  <h3 className="ci-title">Pick Windows, macOS or Linux above to see your install options.</h3>
+                  <noscript>
+                    {allInstallOs.map((os) => (
+                      <p key={os} className="ci-note">
+                        <a className="ci-link" href={companionDesktopSurface[os].primaryHref}>
+                          {companionOsLabels[os]} — {companionDesktopSurface[os].primaryCta}
+                        </a>
+                      </p>
+                    ))}
+                  </noscript>
+                </>
               ) : tab === "direct" ? (
                 <DirectDownload os={selectedOs} autoDetected={isAutoDetected} />
               ) : tab === "terminal" ? (
@@ -239,9 +251,16 @@ export function CompanionInstallTabs() {
             </div>
           </div>
 
-          <div className="ci-panel" aria-hidden>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/preview_drawsy.png" alt="" className="ci-shot" data-reveal />
+          <div className="ci-panel">
+            <Image
+              src="/preview_drawsy.png"
+              alt="Drawsy canvas with drawing and diagram tools"
+              width={2828}
+              height={1684}
+              sizes="(max-width: 960px) 86vw, min(70vw, 960px)"
+              className="ci-shot"
+              data-reveal
+            />
           </div>
         </div>
 

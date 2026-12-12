@@ -112,7 +112,7 @@ export function HeroFloatingFrames() {
             <span className="landing-hero-shot-photo" aria-hidden="true">
               <Image
                 src={shot.src}
-                alt=""
+                alt={shot.label}
                 fill
                 loading={shot.id === "g9" ? "eager" : "lazy"}
                 fetchPriority={shot.id === "g9" ? "high" : "auto"}

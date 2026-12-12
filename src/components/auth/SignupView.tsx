@@ -1,14 +1,9 @@
 "use client";
 
-import { Suspense, useCallback, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { Suspense } from "react";
 import { authMessages } from "@/config/auth-messages";
 import { analyticsEvents } from "@/lib/analytics/events";
-import type { DrawsyAuthResult } from "@/lib/auth/google";
-import {
-  completeAuthRedirect,
-  destinationIsCanvas,
-} from "@/lib/auth/redirect";
+import { useAuthFlow } from "./useAuthFlow";
 import { AuthDivider } from "./AuthDivider";
 import { EmailSignupForm } from "./EmailSignupForm";
 import { GoogleButton } from "./GoogleButton";
@@ -17,33 +12,19 @@ import { TwitterButton } from "./TwitterButton";
 import { VerifyEmailPanel } from "./VerifyEmailPanel";
 
 function SignupViewInner() {
-  const searchParams = useSearchParams();
-  const returnTo = searchParams.get("returnTo");
-  const createHandoff = destinationIsCanvas(returnTo);
-  const [error, setError] = useState<string | null>(null);
-  const [redirecting, setRedirecting] = useState(false);
-  const [verifyEmail, setVerifyEmail] = useState<string | null>(null);
+  const {
+    returnTo, initialEmail, createHandoff, busy, redirecting,
+    error, setError, verification, setVerification, handleSuccess,
+  } = useAuthFlow();
 
-  const handleSuccess = useCallback(
-    (result: DrawsyAuthResult) => {
-      if (result.verificationRequired) {
-        setVerifyEmail(result.email ?? "");
-        setError(null);
-        return;
-      }
-      setRedirecting(true);
-      completeAuthRedirect(result, returnTo);
-    },
-    [returnTo],
-  );
-
-  if (verifyEmail !== null) {
+  if (verification) {
     return (
       <VerifyEmailPanel
-        email={verifyEmail}
+        email={verification.email ?? ""}
+        deliveryFailed={verification.deliveryFailed}
         createCanvasHandoff={createHandoff}
         onVerified={handleSuccess}
-        onUseDifferentEmail={() => setVerifyEmail(null)}
+        onUseDifferentEmail={() => setVerification(null)}
       />
     );
   }
@@ -74,14 +55,14 @@ function SignupViewInner() {
         <GoogleButton
           intent="signup"
           createCanvasHandoff={createHandoff}
-          disabled={redirecting}
+          disabled={busy}
           onSuccess={handleSuccess}
           onError={setError}
         />
         <TwitterButton
           intent="signup"
           createCanvasHandoff={createHandoff}
-          disabled={redirecting}
+          disabled={busy}
           onSuccess={handleSuccess}
           onError={setError}
         />
@@ -89,7 +70,9 @@ function SignupViewInner() {
 
       <AuthDivider />
       <EmailSignupForm
-        disabled={redirecting}
+        initialEmail={initialEmail}
+        returnTo={returnTo}
+        disabled={busy}
         onSuccess={handleSuccess}
         onError={setError}
       />

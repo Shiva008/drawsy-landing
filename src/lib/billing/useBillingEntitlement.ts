@@ -6,7 +6,7 @@ import { getIdToken, onAuthStateChanged } from "firebase/auth";
 import { getDrawsyAuth } from "@/lib/auth/firebase";
 import { ensureDrawsySession } from "@/lib/auth/google";
 import { useAccountSessionSync } from "@/lib/auth/useAccountSessionSync";
-import type { BillingCadence } from "@/lib/billing/catalog";
+type BillingCadence = "monthly" | "annual";
 
 export type BillingEntitlementState =
   | { status: "loading" }
@@ -14,6 +14,7 @@ export type BillingEntitlementState =
   | { status: "free" }
   | {
       status: "pro";
+      plan: "pro" | "pro2";
       /** True only when entitlement.plan is pro (paid/access live). */
       active: boolean;
       /** Pending checkout / provider sync (e.g. status created). */
@@ -27,13 +28,14 @@ export type BillingEntitlementState =
   | { status: "error" };
 
 type SubscriptionPayload = {
+  recurring?: { plan: "pro" | "pro2"; period: "monthly" | "yearly"; providerStatus: string; cancelAtCycleEnd: boolean } | null;
   subscription: {
     status: string;
     cancelAtCycleEnd: boolean;
     variantId?: string;
   } | null;
   entitlement: {
-    plan: "free" | "pro";
+    plan: "free" | "pro" | "pro2";
     graceUntil: number | null;
     billingState?: string;
   };
@@ -42,7 +44,7 @@ type SubscriptionPayload = {
 const cadenceFromVariantId = (variantId?: string | null): BillingCadence | null => {
   if (!variantId) return null;
   if (variantId.endsWith(".monthly")) return "monthly";
-  if (variantId.endsWith(".annual")) return "annual";
+  if (variantId.endsWith(".annual") || variantId.endsWith(".yearly")) return "annual";
   return null;
 };
 
@@ -57,8 +59,6 @@ async function ensureBillingCookie(user: NonNullable<
     headers: { "content-type": "application/json" },
     body: JSON.stringify({
       idToken,
-      returnTo: "pricing",
-      cadence: "annual",
     }),
   });
   return response.ok;
@@ -96,6 +96,7 @@ export function useBillingEntitlement() {
       return;
     }
 
+    if (new URLSearchParams(window.location.search).has("billing")) return;
     let response = await fetchSubscription();
     if (response.status === 401) {
       const ok = await ensureBillingCookie(user);
@@ -113,19 +114,20 @@ export function useBillingEntitlement() {
 
     const payload = (await response.json()) as SubscriptionPayload;
     const variantId = payload.subscription?.variantId ?? null;
-    const cadence = cadenceFromVariantId(variantId);
-    const subStatus = payload.subscription?.status ?? null;
-    const active = payload.entitlement?.plan === "pro";
+    const cadence = payload.recurring ? (payload.recurring.period === "monthly" ? "monthly" : "annual") : cadenceFromVariantId(variantId);
+    const subStatus = payload.recurring?.providerStatus ?? payload.subscription?.status ?? null;
+    const active = payload.entitlement?.plan === "pro" || payload.entitlement?.plan === "pro2";
     const pending = Boolean(
-      payload.subscription &&
+      (payload.recurring || payload.subscription) &&
         !active &&
         subStatus &&
         !["cancelled", "canceled", "expired", "completed"].includes(subStatus),
     );
 
-    if (active || pending || payload.subscription) {
+    if (active || pending) {
       setState({
         status: "pro",
+        plan: payload.entitlement.plan !== "free" ? payload.entitlement.plan : payload.recurring?.plan ?? (variantId?.startsWith("pro2.") ? "pro2" : "pro"),
         active,
         pending: pending || (!active && Boolean(payload.subscription)),
         subscriptionStatus: subStatus,

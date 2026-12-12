@@ -3,7 +3,7 @@ import { canonicalizeCanvasUrl, siteConfig } from "@/config/site";
 const BRIDGE_TIMEOUT_MS = 4_000;
 
 export const getDrawsyCanvasOrigin = () => {
-  if (process.env.NODE_ENV === "development") {
+  if (process.env.NODE_ENV === "development" && process.env.NEXT_PUBLIC_USE_LOCAL_CANVAS === "true") {
     if (typeof window !== "undefined") {
       if (window.location.hostname === "localhost") {
         return "http://localhost:3001";
@@ -23,6 +23,15 @@ export const getDrawsyCanvasOrigin = () => {
 export const requestCanvasAuthHandoff = () =>
   new Promise<string | null>((resolve) => {
     const canvasOrigin = getDrawsyCanvasOrigin();
+
+    // The canvas bridge accepts only the paired site, never a preview host.
+    const expectedSite = canvasOrigin === siteConfig.appUrl
+      ? siteConfig.url
+      : "http://" + window.location.hostname + ":3000";
+    if (window.location.origin !== expectedSite) {
+      resolve(null);
+      return;
+    }
     const requestId =
       typeof crypto !== "undefined" && "randomUUID" in crypto
         ? crypto.randomUUID()

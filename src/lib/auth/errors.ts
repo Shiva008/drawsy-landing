@@ -31,8 +31,16 @@ export function getAuthErrorMessage(
       return "Verify your email before continuing.";
     case "AUTH_EMAIL_VERIFICATION_UNAVAILABLE":
       return "Start email sign-in again to resend verification.";
+    case "auth/invalid-action-code":
+    case "auth/expired-action-code":
+      return "This link is invalid or has expired. Request a new link.";
+    case "AUTH_FORBIDDEN":
+      return "Verify your email before continuing.";
+    case "AUTH_EXPIRED":
+      return "Your session expired. Sign in again.";
+    case "AUTH_UNAVAILABLE":
     case "AUTH_FAILED":
-      return "Signed in with Firebase, but Drawsy session setup failed. Check DRAWSY_BACKEND_URL.";
+      return "Drawsy could not start your session. Please try again shortly.";
     default:
       return mode === "reset"
         ? "We could not send the reset email. Please try again."

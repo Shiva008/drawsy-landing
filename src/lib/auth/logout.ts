@@ -8,6 +8,26 @@ let ignoreSyncUntil = 0;
 
 export const shouldIgnoreAccountSync = () => Date.now() < ignoreSyncUntil;
 
+// A remote revoke already cleared the backend session. Never rebroadcast it.
+let clearing: Promise<void> | undefined;
+
+export function clearRevokedSession() {
+  clearing ??= clearLocalSession().finally(() => { clearing = undefined; });
+  return clearing;
+}
+
+async function clearLocalSession() {
+  const auth = getDrawsyAuth();
+  await auth.authStateReady();
+  await Promise.all([
+    signOut(auth),
+    fetch("/api/auth/logout", {
+      method: "POST", cache: "no-store", signal: AbortSignal.timeout(5000),
+      headers: { "content-type": "application/json" }, body: "{}",
+    }).catch(() => undefined),
+  ]);
+}
+
 /**
  * Revoke Drawsy session (best-effort), clear billing cookie via BFF,
  * notify other surfaces, and Firebase sign-out.
@@ -40,6 +60,7 @@ export async function logoutDrawsySession() {
     }
   } catch {
     revokeFailed = true;
+    await clearRevokedSession().catch(() => undefined);
   }
 
   notifyAccountChanged("session-revoked");

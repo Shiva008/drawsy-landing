@@ -13,12 +13,13 @@ import {
   type User,
 } from "firebase/auth";
 
+import { clearRevokedSession } from "./logout";
 import { getDrawsyAuth } from "./firebase";
 
 const authFailure = (message: string, code: string) =>
   Object.assign(new Error(message), { code });
 
-const postToken = async <T>(path: string, idToken: string): Promise<T> => {
+const postToken = async <T>(path: string, idToken: string, user: User): Promise<T> => {
   const response = await fetch(path, {
     method: "POST",
     cache: "no-store",
@@ -27,6 +28,7 @@ const postToken = async <T>(path: string, idToken: string): Promise<T> => {
   });
   if (!response.ok) {
     if (response.status === 401) {
+      if (getDrawsyAuth().currentUser === user) await clearRevokedSession();
       throw authFailure(
         "Your session expired. Sign in again.",
         "AUTH_EXPIRED",
@@ -52,6 +54,7 @@ const postToken = async <T>(path: string, idToken: string): Promise<T> => {
 export type DrawsyAuthResult = {
   handoffCode?: string;
   verificationRequired?: boolean;
+  deliveryFailed?: boolean;
   email?: string;
 };
 
@@ -101,12 +104,13 @@ export async function ensureDrawsySession(
   const auth = getDrawsyAuth();
   const current = await getIdTokenResult(user, forceRefresh);
   assertEmailPasswordIsVerified(user, current.claims);
-  if (typeof current.claims.drawsySessionId === "string") {
+  if (typeof current.claims.drawsySessionId === "string" && current.claims.drawsySessionId) {
     return user;
   }
   const bootstrap = await postToken<{ customToken: string }>(
     "/api/auth/bootstrap",
     current.token,
+    user,
   );
   return (await signInWithCustomToken(auth, bootstrap.customToken)).user;
 }
@@ -152,7 +156,7 @@ export async function signInWithX({
   return completeProviderSignIn(x.user, createCanvasHandoff);
 }
 
-const completeProviderSignIn = async (
+export const completeProviderSignIn = async (
   user: User,
   createCanvasHandoff: boolean,
   forceRefresh = false,
@@ -165,14 +169,17 @@ const completeProviderSignIn = async (
     };
   }
 
-  const sessionUser = await ensureDrawsySession(user, forceRefresh);
+  const sessionUser = await ensureDrawsySession(user);
   if (!createCanvasHandoff) {
     return {};
   }
-  return postToken<{ handoffCode: string }>(
+  const handoff = await postToken<{ handoffCode: string }>(
     "/api/auth/handoff",
     await getIdToken(sessionUser),
+    sessionUser,
   );
+  if (!handoff.handoffCode) throw authFailure("Missing canvas handoff.", "AUTH_FAILED");
+  return handoff;
 };
 
 export async function signInWithEmail({
@@ -204,10 +211,12 @@ export async function signUpWithEmail({
     email.trim(),
     password,
   );
-  await sendEmailVerification(credential.user);
+  // The account exists even if the mail request failed. Keep resend available.
+  const deliveryFailed = await sendEmailVerification(credential.user).then(() => false, () => true);
   return {
     verificationRequired: true,
     email: credential.user.email ?? email.trim(),
+    deliveryFailed,
   };
 }
 

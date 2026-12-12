@@ -1,17 +1,16 @@
 "use client";
 
 import { PlanPicker } from "@/components/marketing/PlansSection";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 import { siteConfig } from "@/config/site";
 import {
   isProEntitlement,
   useBillingEntitlement,
   viewingMatchesCadence,
-  type BillingEntitlementState,
 } from "@/lib/billing/useBillingEntitlement";
 import {
-  checkoutHref,
+
   compareRows,
   pricingPlans,
   pricingTrust,
@@ -25,153 +24,24 @@ const trustIcons = [
   "M15 21v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M12 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0ZM16 4a3.5 3.5 0 0 1 0 7M18 14a5 5 0 0 1 4 5v2",
 ];
 
-function proCta(entitlement: BillingEntitlementState, billing: BillingPeriod) {
-  if (entitlement.status === "loading") {
-    return {
-      label: "Checking plan…",
-      href: checkoutHref("pro", billing),
-      variant: "primary" as const,
-      busy: true,
-      current: false,
-    };
-  }
-  if (isProEntitlement(entitlement)) {
-    const sameCadence = viewingMatchesCadence(entitlement, billing);
-    const cadenceLabel =
-      entitlement.cadence === "annual"
-        ? "yearly"
-        : entitlement.cadence === "monthly"
-          ? "monthly"
-          : null;
-    const viewingYearly = billing === "yearly";
-    const onMonthly = entitlement.cadence === "monthly";
-    const onYearly = entitlement.cadence === "annual";
-
-    // Same cadence you're on — Current / finish setup (never a second checkout).
-    if (sameCadence) {
-      if (entitlement.pending && !entitlement.active) {
-        return {
-          label: "Finish setup · Billing",
-          href: "/billing",
-          variant: "outline" as const,
-          busy: false,
-          current: true,
-        };
-      }
-      return {
-        label: entitlement.cancelAtCycleEnd
-          ? "Manage billing"
-          : "Current plan · Manage",
-        href: "/billing",
-        variant: "outline" as const,
-        busy: false,
-        current: true,
-      };
-    }
-
-    // Monthly → viewing yearly: offer switch (like Notion/Linear), not "Current".
-    // Landing has no change-plan API yet — route to billing with intent.
-    if (onMonthly && viewingYearly) {
-      return {
-        label: "Switch to yearly",
-        href: "/billing?intent=switch-yearly",
-        variant: "primary" as const,
-        busy: false,
-        current: false,
-      };
-    }
-
-    // Yearly → viewing monthly: no self-serve downgrade on pricing.
-    if (onYearly && !viewingYearly) {
-      return {
-        label: "On yearly · Manage",
-        href: "/billing",
-        variant: "outline" as const,
-        busy: false,
-        current: false,
-      };
-    }
-
-    return {
-      label: cadenceLabel ? `On ${cadenceLabel} · Manage` : "Manage billing",
-      href: "/billing",
-      variant: "outline" as const,
-      busy: false,
-      current: false,
-    };
-  }
-  return {
-    label: "Start Pro",
-    href: checkoutHref("pro", billing),
-    variant: "primary" as const,
-    busy: false,
-    current: false,
-  };
-}
-
-function proSubtitle(entitlement: BillingEntitlementState, billing: BillingPeriod) {
-  if (!isProEntitlement(entitlement)) return undefined;
-  const cadenceLabel =
-    entitlement.cadence === "annual"
-      ? "yearly"
-      : entitlement.cadence === "monthly"
-        ? "monthly"
-        : null;
-  const sameCadence = viewingMatchesCadence(entitlement, billing);
-  if (entitlement.pending && !entitlement.active) {
-    if (sameCadence) {
-      return cadenceLabel
-        ? `Pro ${cadenceLabel} checkout is pending.`
-        : "Pro checkout is pending.";
-    }
-    if (entitlement.cadence === "monthly" && billing === "yearly") {
-      return "Save more on yearly — switch from billing.";
-    }
-    return cadenceLabel
-      ? `You already started Pro ${cadenceLabel}.`
-      : "You already started a Pro checkout.";
-  }
-  if (entitlement.cancelAtCycleEnd) {
-    return "Your Pro plan — cancellation scheduled.";
-  }
-  if (sameCadence) {
-    return cadenceLabel ? `Your active ${cadenceLabel} plan.` : "Your active plan.";
-  }
-  if (entitlement.cadence === "monthly" && billing === "yearly") {
-    return "Get 2 months free with yearly billing.";
-  }
-  if (entitlement.cadence === "annual" && billing === "monthly") {
-    return "You’re on yearly Pro — manage from billing.";
-  }
-  return cadenceLabel
-    ? `You’re on Pro ${cadenceLabel}.`
-    : "You already have Pro.";
-}
-
-// Only the optional checkout cadence needs the query string. The public
-// plan grid and comparison must be present in the prerendered HTML.
+// Preserve bookmarks from earlier pricing checkouts.
 function BillingQuery({ onChange }: { onChange: (period: BillingPeriod) => void }) {
-  const cadence = useSearchParams().get("cadence");
+  const params = useSearchParams();
   useEffect(() => {
-    onChange(cadence === "annual" ? "yearly" : "monthly");
-  }, [cadence, onChange]);
+    if (params.has("billing")) {
+      window.location.replace("/checkout?" + params.toString());
+      return;
+    }
+    onChange(params.get("period") === "yearly" || params.get("cadence") === "annual" ? "yearly" : "monthly");
+  }, [params, onChange]);
   return null;
 }
 
 export function PricingView() {
-  const router = useRouter();
-  const pathname = usePathname();
   const [billing, setBilling] = useState<BillingPeriod>("monthly");
   const entitlement = useBillingEntitlement();
-  const proAction = proCta(entitlement, billing);
-
-  const setBillingPeriod = (next: BillingPeriod) => {
-    setBilling(next);
-    const params = new URLSearchParams(window.location.search);
-    if (params.get("billing") !== "ready") return;
-    params.set("cadence", next === "monthly" ? "monthly" : "annual");
-    router.replace(`${pathname}?${params.toString()}`, { scroll: false });
-  };
+  const paid = isProEntitlement(entitlement);
+  const current = paid && entitlement.active && (!entitlement.cadence || viewingMatchesCadence(entitlement, billing));
 
   return (
     <>
@@ -180,8 +50,16 @@ export function PricingView() {
       </Suspense>
       <PlanPicker
         period={billing}
-        setPeriod={setBillingPeriod}
-        proAction={{ ...proAction, subtitle: proSubtitle(entitlement, billing) }}
+        setPeriod={setBilling}
+        activePlan={paid ? entitlement.plan : undefined}
+        proAction={paid ? {
+          label: current ? "Open Drawsy" : "View subscription in Drawsy",
+          href: "/login",
+          variant: "outline",
+          busy: false,
+          current,
+        } : undefined}
+        pricingPage
       />
 
       <section

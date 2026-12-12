@@ -115,7 +115,7 @@ function CompanionFaq() {
                   </svg>
                 </button>
               </h3>
-              <div className="faq-a" id={id} role="region" aria-hidden={!isOpen}>
+              <div className="faq-a" id={id} role="region">
                 <div className="faq-a-clip">
                   <p className="faq-bubble">
                     {item.answer}

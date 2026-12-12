@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 
-import { BillingCheckout } from "@/components/account/BillingCheckout";
 import { PricingShell } from "@/components/pricing/PricingShell";
 import { PricingView } from "@/components/pricing/PricingView";
+import { pricingPlans } from "@/lib/pricing";
+import { socialImage } from "@/config/seo";
 import { siteConfig } from "@/config/site";
 
 const title = "Pricing and Plans";
@@ -11,12 +12,7 @@ const description =
 const preview = {
   title: `${siteConfig.name} ${title}`,
   description,
-  images: [{
-    url: process.env.VERCEL_PROJECT_PRODUCTION_URL
-      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}/preview_drawsy.png`
-      : "/og.jpg",
-    alt: "Drawsy AI collaborative canvas",
-  }],
+  images: [socialImage],
 };
 
 export const metadata: Metadata = {
@@ -28,10 +24,34 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
+const catalog = {
+  "@context": "https://schema.org",
+  "@type": "OfferCatalog",
+  name: preview.title,
+  url: new URL("/pricing", siteConfig.url).href,
+  itemListElement: pricingPlans.map((plan) => ({
+    "@type": "Offer",
+    name: plan.name,
+    description: plan.subtitle,
+    ...(plan.id === "enterprise" ? {} : {
+      priceSpecification: (plan.id === "free" ? ["monthly"] as const : ["monthly", "yearly"] as const)
+        .map((period) => ({
+          "@type": "UnitPriceSpecification",
+          priceCurrency: "USD",
+          price: plan.price[period].replace(/^\$/, ""),
+          ...(plan.id === "free" ? {} : { billingDuration: period === "monthly" ? "P1M" : "P1Y" }),
+        })),
+    }),
+  })),
+};
+
 export default function PricingPage() {
   return (
     <PricingShell>
-      <BillingCheckout />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(catalog).replace(/</g, "\\u003c") }}
+      />
       <PricingView />
     </PricingShell>
   );

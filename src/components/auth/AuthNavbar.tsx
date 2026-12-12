@@ -3,10 +3,9 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { onAuthStateChanged, type User } from "firebase/auth";
+import { useNavSession } from "@/lib/auth/useNavSession";
 import { authConfig } from "@/config/auth";
-import { useAccountSessionSync } from "@/lib/auth/useAccountSessionSync";
-import { getDrawsyAuth } from "@/lib/auth/firebase";
+import { useAuthReturn } from "./useAuthReturn";
 import { AuthLogo } from "./AuthLogo";
 
 const NAV_LINKS = [
@@ -16,16 +15,6 @@ const NAV_LINKS = [
   { label: "Resources", href: "/#resources" },
   { label: "Pricing", href: "/pricing" },
 ] as const;
-
-/** Password users must verify email before they count as signed-in in nav. */
-function isNavSignedIn(user: User | null) {
-  if (!user) return false;
-  const passwordOnly = user.providerData.some(
-    (provider) => provider.providerId === "password",
-  );
-  if (passwordOnly && !user.emailVerified) return false;
-  return true;
-}
 
 function isActiveNavLink(pathname: string, href: string) {
   if (href === "/companion") return pathname.startsWith("/companion");
@@ -39,8 +28,7 @@ export function AuthNavbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [user, setUser] = useState<User | null>(null);
-  const [authReady, setAuthReady] = useState(false);
+  const signedIn = useNavSession();
 
   useEffect(() => {
     const onScroll = () => {
@@ -51,58 +39,25 @@ export function AuthNavbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => {
-    let active = true;
-    let unsubscribe = () => {};
-    try {
-      const auth = getDrawsyAuth();
-      unsubscribe = onAuthStateChanged(auth, (next) => {
-        if (!active) return;
-        setUser(next);
-        setAuthReady(true);
-      });
-    } catch {
-      queueMicrotask(() => {
-        if (active) setAuthReady(true);
-      });
-    }
-    return () => {
-      active = false;
-      unsubscribe();
-    };
-  }, []);
-
-  useAccountSessionSync({
-    onRevoked: () => setUser(null),
-    redirectToLogin:
-      pathname.startsWith(authConfig.routes.profile) ||
-      pathname.startsWith(authConfig.routes.billing),
-    returnTo: pathname,
-  });
-
   const onLoginFlow =
     pathname === authConfig.routes.login ||
     pathname === authConfig.routes.forgotPassword ||
     pathname.startsWith(authConfig.routes.resetPassword);
 
   const onSignupFlow = pathname === authConfig.routes.signup;
-  const signedIn = isNavSignedIn(user);
+  const returnQuery = useAuthReturn();
 
   // Login ↔ Sign Up swap on auth pages; elsewhere follow real auth state.
   let ctaHref: string = authConfig.routes.login;
-  let ctaLabel = pathname === "/pricing" ? "Sign In" : "Login";
-  if (onLoginFlow) {
-    ctaHref = authConfig.routes.signup;
+  let ctaLabel = "Login";
+  if (signedIn) {
+    ctaHref = authConfig.routes.login;
+    ctaLabel = "Open Drawsy";
+  } else if (onLoginFlow) {
+    ctaHref = authConfig.routes.signup + returnQuery;
     ctaLabel = "Sign Up";
   } else if (onSignupFlow) {
-    ctaHref = authConfig.routes.login;
-    ctaLabel = "Login";
-  } else if (!authReady) {
-    ctaHref = authConfig.routes.login;
-    ctaLabel = "…";
-  } else if (signedIn) {
-    ctaHref = authConfig.routes.profile;
-    ctaLabel = "Account";
+    ctaHref = authConfig.routes.login + returnQuery;
   }
 
   useEffect(() => {
@@ -156,8 +111,7 @@ export function AuthNavbar() {
         <div className="auth-nav-end">
           <Link
             href={ctaHref}
-            className={`auth-nav-login${onLoginFlow ? " is-signup" : ""}`}
-            aria-busy={!authReady && !onLoginFlow && !onSignupFlow}
+            className={`auth-nav-login${onLoginFlow && !signedIn ? " is-signup" : ""}`}
           >
             {ctaLabel}
           </Link>

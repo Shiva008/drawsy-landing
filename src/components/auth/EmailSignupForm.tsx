@@ -17,16 +17,20 @@ function isValidEmail(email: string) {
 
 type EmailSignupFormProps = {
   disabled?: boolean;
+  initialEmail?: string;
+  returnTo?: string | null;
   onSuccess: (result: DrawsyAuthResult) => void;
   onError?: (message: string | null) => void;
 };
 
 export function EmailSignupForm({
   disabled,
+  initialEmail = "",
+  returnTo,
   onSuccess,
   onError,
 }: EmailSignupFormProps) {
-  const [email, setEmail] = useState("");
+  const [email, setEmail] = useState(initialEmail);
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [passwordsVisible, setPasswordsVisible] = useState(false);
@@ -69,7 +73,6 @@ export function EmailSignupForm({
       const message = getAuthErrorMessage(authError, "email");
       setState("error");
       setError(message);
-      onError?.(message);
     }
   }
 
@@ -135,7 +138,7 @@ export function EmailSignupForm({
             <>
               {" "}
               <Link
-                href={loginWithEmailHref(email, authConfig.routes.login)}
+                href={loginWithEmailHref(email, authConfig.routes.login, { returnTo })}
                 className="underline"
               >
                 Login instead

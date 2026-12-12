@@ -1,10 +1,9 @@
 "use client";
 
-import { getIdToken } from "firebase/auth";
 import { useEffect } from "react";
 
 import { getDrawsyAuth } from "@/lib/auth/firebase";
-import { ensureDrawsySession } from "@/lib/auth/google";
+import { completeProviderSignIn } from "@/lib/auth/google";
 
 const allowedCanvasOrigins = new Set([
   ...(process.env.NODE_ENV === "development"
@@ -43,21 +42,10 @@ export function SessionBridge() {
           reply({ type: "drawsy-auth-session-none" });
           return;
         }
-        const user = await ensureDrawsySession(auth.currentUser);
-        const response = await fetch("/api/auth/handoff", {
-          method: "POST",
-          cache: "no-store",
-          headers: { "content-type": "application/json" },
-          body: JSON.stringify({ idToken: await getIdToken(user) }),
-        });
-        if (!response.ok) {
-          reply({ type: "drawsy-auth-session-none" });
-          return;
-        }
-        const { handoffCode } = (await response.json()) as {
-          handoffCode: string;
-        };
-        reply({ type: "drawsy-auth-session-handoff", handoffCode });
+        const { handoffCode } = await completeProviderSignIn(auth.currentUser, true);
+        reply(handoffCode
+          ? { type: "drawsy-auth-session-handoff", handoffCode }
+          : { type: "drawsy-auth-session-none" });
       } catch {
         reply({ type: "drawsy-auth-session-none" });
       }

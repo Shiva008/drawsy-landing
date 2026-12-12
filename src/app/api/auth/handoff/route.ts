@@ -8,7 +8,7 @@ export async function POST(request: Request) {
   if (!assertSameOrigin(request)) {
     return Response.json({ error: "invalid_origin" }, { status: 403 });
   }
-  const parsed = input.safeParse(await request.json());
+  const parsed = input.safeParse(await request.json().catch(() => null));
   if (!parsed.success) {
     return Response.json({ error: "invalid_request" }, { status: 400 });
   }

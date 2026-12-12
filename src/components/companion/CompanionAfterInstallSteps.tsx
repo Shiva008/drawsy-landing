@@ -51,6 +51,7 @@ function StepDescription({ index }: { index: number }) {
 const IDLE_MS = 700;
 
 export function CompanionAfterInstallSteps() {
+  const [interactive, setInteractive] = useState(false);
   const [active, setActive] = useState(0);
   /** True while a dot click is scrolling the page, so that scroll does not fight the click. */
   const clickScroll = useRef(false);
@@ -75,6 +76,7 @@ export function CompanionAfterInstallSteps() {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const sync = () => {
       const canPin = mq.matches && tall.matches && !motion.matches;
+      setInteractive(true);
       setWide(mq.matches);
       setPinned(canPin);
       setReduced(motion.matches);
@@ -314,7 +316,7 @@ export function CompanionAfterInstallSteps() {
             <div
               key={s.step}
               className={`cs-text-in${i === active ? " is-active" : i < active ? " is-before" : ""}`}
-              aria-hidden={i !== active} inert={i !== active}
+              aria-hidden={interactive && i !== active} inert={interactive && i !== active}
             >
               <p className="cs-step-num">
                 Step {s.step} of {steps.length}

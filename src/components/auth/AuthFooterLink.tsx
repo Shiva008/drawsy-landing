@@ -1,3 +1,6 @@
+"use client";
+
+import { useAuthReturn } from "./useAuthReturn";
 import Link from "next/link";
 
 type AuthFooterLinkProps = {
@@ -11,11 +14,12 @@ export function AuthFooterLink({
   href,
   linkLabel,
 }: AuthFooterLinkProps) {
+  const query = useAuthReturn();
   return (
     <p>
       {prompt}{" "}
       <Link
-        href={href}
+        href={href.includes("?") ? href : href + query}
         className="underline decoration-solid underline-offset-2"
       >
         {linkLabel}

@@ -74,7 +74,6 @@ export function LoginForm({
       const invalid = message === authMessages.invalidPassword;
       setState(invalid ? "invalid_credentials" : "error");
       setError(message);
-      onError?.(message);
       track(analyticsEvents.login_failed);
     }
   }

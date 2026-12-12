@@ -1,20 +1,15 @@
-import type { Metadata } from "next";
+import { redirect } from "next/navigation";
+import { siteConfig } from "@/config/site";
 
-import { AccountProfile } from "@/components/account/AccountProfile";
-import { AccountShell } from "@/components/account/AccountShell";
-
-export const metadata: Metadata = {
-  title: "Account",
-  robots: { index: false, follow: false },
-};
-
-export default function ProfilePage() {
-  return (
-    <AccountShell
-      title="Account"
-      subtitle="Manage this browser’s Drawsy account session."
-    >
-      <AccountProfile />
-    </AccountShell>
-  );
+// Older canvas builds send an auth handoff to this bookmark.
+export default async function ProfilePage({ searchParams }: {
+  searchParams: Promise<{ handoff?: string }>;
+}) {
+  const { handoff } = await searchParams;
+  if (typeof handoff === "string" && handoff) {
+    const target = new URL(siteConfig.appUrl);
+    target.searchParams.set("drawsy_auth_handoff", handoff);
+    redirect(target.href);
+  }
+  redirect("/login");
 }

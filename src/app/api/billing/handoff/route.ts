@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { billingCountryHeaders } from "@/lib/billing/country";
 import { z } from "zod";
 
 import { assertSameOrigin, authBackend } from "@/lib/auth/backend";
@@ -9,9 +10,6 @@ import {
 
 const input = z.object({
   idToken: z.string().min(20).max(16_384),
-  /** Where to send the browser after the billing cookie is set. */
-  returnTo: z.enum(["billing", "pricing"]).optional(),
-  cadence: z.enum(["monthly", "annual"]).optional(),
 });
 
 /**
@@ -37,7 +35,7 @@ export async function POST(request: Request) {
 
   const create = await authBackend("/v1/billing/handoffs", {
     method: "POST",
-    headers: { authorization: `Bearer ${parsed.data.idToken}` },
+    headers: { ...billingCountryHeaders(request), authorization: `Bearer ${parsed.data.idToken}` },
   });
   if (!create.ok) {
     return Response.json(
@@ -55,7 +53,7 @@ export async function POST(request: Request) {
 
   const exchange = await billingBackend("/v1/billing/handoffs/exchange", {
     method: "POST",
-    headers: { "content-type": "application/json" },
+    headers: { ...billingCountryHeaders(request), "content-type": "application/json" },
     body: JSON.stringify({ code: created.code }),
   });
   if (!exchange.ok) {
@@ -70,14 +68,8 @@ export async function POST(request: Request) {
     return Response.json({ error: "handoff_failed" }, { status: 502 });
   }
 
-  const cadence = parsed.data.cadence === "monthly" ? "monthly" : "annual";
-  const redirectTo =
-    parsed.data.returnTo === "billing"
-      ? "/billing"
-      : `/pricing?billing=ready&cadence=${cadence}`;
-
   const response = NextResponse.json(
-    { ok: true, redirectTo },
+    { ok: true },
     { headers: { "cache-control": "no-store" } },
   );
   response.cookies.set(billingSessionCookie, session.token, {

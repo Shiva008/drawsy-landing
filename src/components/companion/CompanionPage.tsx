@@ -28,7 +28,8 @@ export function CompanionPage() {
               alt=""
               width={3564}
               height={1868}
-              priority
+              loading="eager"
+              fetchPriority="low"
               sizes="(max-width: 1440px) 65vw, 933px"
               className="landing-companion-cloud landing-companion-cloud-left"
             />
@@ -37,7 +38,8 @@ export function CompanionPage() {
               alt=""
               width={1384}
               height={1708}
-              priority
+              loading="eager"
+              fetchPriority="low"
               sizes="(max-width: 1440px) 65vw, 933px"
               className="landing-companion-cloud landing-companion-cloud-right"
             />

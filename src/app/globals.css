@@ -10047,339 +10047,6 @@ h2.landing-connectors-eyebrow {
   }
 }
 
-/* ---- Account / Billing (new design shell) ---- */
-
-.account-page {
-  position: relative;
-  min-height: 100dvh;
-  background: var(--background);
-  color: var(--foreground);
-  overflow-x: clip;
-}
-
-.account-page-bg {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background: var(--gradient-page-glow);
-}
-
-.account-main {
-  position: relative;
-  z-index: 1;
-  /* Nav is in-flow (liquid glass); keep modest breathing room below it */
-  padding: clamp(1.5rem, 4vw, 2.5rem) 20px 64px;
-}
-
-.account-stack {
-  width: min(720px, 100%);
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.account-header {
-  margin-bottom: 8px;
-}
-
-.account-kicker {
-  font-family: var(--font-body);
-  font-weight: 700;
-  font-size: 13px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--purple);
-}
-
-.account-kicker a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.account-title {
-  margin-top: 10px;
-  font-family: var(--font-body);
-  font-weight: 600;
-  font-size: clamp(32px, 4vw, 40px);
-  line-height: 1.15;
-  letter-spacing: -0.03em;
-  color: var(--foreground);
-}
-
-.account-subtitle {
-  margin-top: 10px;
-  max-width: 42ch;
-  font-family: var(--font-body);
-  font-weight: 500;
-  font-size: 16px;
-  line-height: 1.5;
-  color: var(--muted);
-}
-
-.account-panels {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.account-card {
-  box-sizing: border-box;
-  border: 1px solid color-mix(in srgb, var(--foreground) 12%, transparent);
-  border-radius: 24px;
-  background: #ffffff;
-  padding: 28px 24px;
-  box-shadow: 0 8px 28px rgba(17, 25, 54, 0.06);
-}
-
-.account-card-soft {
-  font-family: var(--font-body);
-  font-size: 15px;
-  line-height: 1.55;
-  color: color-mix(in srgb, var(--foreground) 65%, transparent);
-}
-
-.account-card-center {
-  text-align: center;
-}
-
-.account-card-kicker {
-  font-family: var(--font-body);
-  font-weight: 700;
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--purple);
-}
-
-.account-card-title {
-  margin-top: 8px;
-  font-family: var(--font-body);
-  font-weight: 600;
-  font-size: 26px;
-  letter-spacing: -0.02em;
-  color: var(--foreground);
-}
-
-.account-muted {
-  margin-top: 6px;
-  font-family: var(--font-body);
-  font-size: 14px;
-  line-height: 1.5;
-  color: var(--muted);
-}
-
-.account-copy {
-  margin-top: 12px;
-}
-
-.account-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 22px;
-}
-
-.account-actions-center {
-  justify-content: center;
-}
-
-.account-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  padding: 0 18px;
-  border-radius: 24px;
-  font-family: var(--font-body);
-  font-weight: 700;
-  font-size: 15px;
-  text-decoration: none;
-  cursor: pointer;
-  border: 1px solid transparent;
-  transition: opacity 0.15s ease, background 0.15s ease;
-}
-
-.account-btn:disabled {
-  opacity: 0.65;
-  cursor: not-allowed;
-}
-
-.account-btn-primary {
-  background: var(--theme-primary);
-  color: var(--on-primary);
-}
-
-.account-btn-primary:hover:not(:disabled) {
-  background: var(--brand-deep);
-}
-
-.account-btn-secondary {
-  background: var(--surface);
-  color: var(--foreground);
-  border-color: var(--border);
-}
-
-.account-btn-secondary:hover:not(:disabled) {
-  background: var(--surface-tint);
-  border-color: var(--border-accent-strong);
-}
-
-.account-error {
-  margin-top: 12px;
-  font-family: var(--font-body);
-  font-size: 14px;
-  font-weight: 600;
-  color: #c0392b;
-}
-
-.account-error-inline {
-  font-family: var(--font-body);
-  font-size: 14px;
-  font-weight: 600;
-  color: #c0392b;
-}
-
-.account-media-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.account-progress {
-  margin-top: 16px;
-  height: 8px;
-  overflow: hidden;
-  border-radius: 999px;
-  background: #eceef4;
-}
-
-.account-progress-bar {
-  height: 100%;
-  border-radius: 999px;
-  background: var(--theme-primary);
-}
-
-.account-progress-bar.is-full {
-  background: #c0392b;
-}
-
-.account-alert {
-  margin-top: 16px;
-  border: 1px solid rgba(192, 57, 43, 0.2);
-  background: rgba(192, 57, 43, 0.05);
-  border-radius: 16px;
-  padding: 14px 16px;
-  font-family: var(--font-body);
-  font-size: 14px;
-  line-height: 1.5;
-  color: var(--foreground);
-}
-
-.account-section {
-  margin-top: 24px;
-  padding-top: 20px;
-  border-top: 1px solid var(--border-subtle);
-}
-
-.account-section-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.account-section-head h4 {
-  font-family: var(--font-body);
-  font-weight: 600;
-  font-size: 15px;
-  color: var(--foreground);
-}
-
-.account-section-head span {
-  font-family: var(--font-body);
-  font-size: 12px;
-  color: color-mix(in srgb, var(--foreground) 45%, transparent);
-}
-
-.account-stat-grid {
-  margin-top: 12px;
-  display: grid;
-  gap: 10px;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-@media (max-width: 640px) {
-  .account-stat-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-.account-stat {
-  border: 1px solid var(--border-subtle);
-  border-radius: 16px;
-  padding: 14px 16px;
-}
-
-.account-stat-value {
-  font-family: var(--font-body);
-  font-weight: 600;
-  font-size: 18px;
-  letter-spacing: -0.02em;
-  color: var(--foreground);
-}
-
-.account-stat-inf {
-  color: var(--purple);
-}
-
-.account-doc-list {
-  margin-top: 12px;
-  list-style: none;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.account-doc {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  border: 1px solid var(--border-subtle);
-  border-radius: 16px;
-  padding: 12px 16px;
-}
-
-.account-doc.is-full {
-  border-color: rgba(192, 57, 43, 0.3);
-  background: rgba(192, 57, 43, 0.05);
-}
-
-.account-doc-meta {
-  min-width: 0;
-}
-
-.account-doc-title {
-  font-family: var(--font-body);
-  font-weight: 600;
-  font-size: 14px;
-  color: var(--foreground);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.capitalize {
-  text-transform: capitalize;
-}
-
-
-
 /* Pricing — shared plans, comparison and full-width closing artwork. */
 .pricing-page {
   --pricing-gutter: clamp(18px, 2.78vw, 80px);
@@ -10581,86 +10248,6 @@ h2.landing-connectors-eyebrow {
 .pricing-card-cta.is-outline:hover:not(:disabled) {
   border-color: var(--border-accent-strong);
   background: var(--surface-tint);
-}
-
-/* Centered checkout dialog -- only when upgrading, never stacked above plans */
-.pricing-checkout-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 80;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
-    max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
-}
-
-.pricing-checkout-backdrop {
-  position: absolute;
-  inset: 0;
-  border: 0;
-  padding: 0;
-  margin: 0;
-  cursor: pointer;
-  background: rgba(17, 25, 54, 0.42);
-  backdrop-filter: blur(2px);
-}
-
-.pricing-checkout-card {
-  position: relative;
-  z-index: 1;
-  width: min(520px, 100%);
-  max-height: min(86dvh, 720px);
-  overflow: auto;
-  text-align: center;
-  border: 1px solid color-mix(in srgb, var(--foreground) 12%, transparent);
-  border-radius: 24px;
-  background: #ffffff;
-  padding: clamp(22px, 4vw, 32px) clamp(18px, 4vw, 28px);
-  box-shadow: 0 16px 48px rgba(17, 25, 54, 0.18);
-}
-
-.pricing-checkout-title {
-  margin-top: 8px;
-  font-family: var(--font-body);
-  font-weight: 600;
-  font-size: 22px;
-  letter-spacing: -0.02em;
-  color: var(--foreground);
-}
-
-.pricing-checkout-card .pricing-lead {
-  margin-top: 8px;
-}
-
-.pricing-checkout-actions {
-  margin-top: 18px;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-}
-
-.pricing-checkout-actions .pricing-card-cta {
-  width: auto;
-  min-width: 200px;
-  margin-top: 0;
-}
-
-.pricing-checkout-message {
-  margin-top: 14px;
-  font-family: var(--font-body);
-  font-size: 14px;
-  color: color-mix(in srgb, var(--foreground) 65%, transparent);
-}
-
-.pricing-checkout-card .pricing-eyebrow {
-  font-family: var(--font-body);
-  font-weight: 700;
-  font-size: 12px;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--purple);
 }
 
 /* ---------- Companion: "3 ways to Install" (Figma Desktop-43, 1440 frame) ---------- */
@@ -11770,6 +11357,7 @@ h2.landing-connectors-eyebrow {
   grid-template-rows: 0fr;
   transition: grid-template-rows 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
+.faq-item:not(.is-open) .faq-a { visibility: hidden; transition: grid-template-rows .3s ease, visibility 0s .3s; }
 .faq-item.is-open .faq-a { grid-template-rows: 1fr; }
 .faq-a-clip {
   min-height: 0;
@@ -12018,4 +11606,31 @@ h2.landing-connectors-eyebrow {
     transform: scale(1.45);
   }
   .ci-copy .landing-companion-terminal-code { font-size: 14px; }
+}
+
+/* Keep the public walkthrough readable when interaction is unavailable. */
+@media (scripting: none) {
+  .ci-tabs, .ci-os, .ci-dots, .cs-rail, .cs-playback, .cs-media,
+  .landing-plans-toggle, .faq-icon { display: none; }
+  .cs-section, .cs-pin, .cs .cs-body, .cs:not(.is-pinned) .cs-body {
+    position: static;
+    height: auto;
+    padding-block: 0;
+  }
+  .cs .cs-text, .cs:not(.is-pinned) .cs-text {
+    position: static;
+    width: min(100% - 40px, 680px);
+    margin: 32px auto;
+    gap: 32px;
+    transform: none;
+  }
+  .cs-text-in { grid-area: auto; }
+  .faq-item:not(.is-open) .faq-a { visibility: visible; grid-template-rows: 1fr; }
+  .faq-bubble, .cs-text-in, .nh-art, .nh-card, .nh-card > *, .nh-card-list > li {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    filter: none;
+    scale: 1;
+  }
 }

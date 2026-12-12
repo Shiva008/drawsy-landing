@@ -1,4 +1,4 @@
-import { domains, siteConfig } from "@/config/site";
+import { siteConfig } from "@/config/site";
 
 export type BillingPeriod = "monthly" | "yearly";
 
@@ -22,7 +22,7 @@ export type PricingPlan = {
 };
 
 export function checkoutHref(plan: "pro" | "pro2", period: BillingPeriod) {
-  return `${domains.marketing}/billing/start?plan=${plan}&period=${period}`;
+  return `/billing/start?plan=${plan}&period=${period}`;
 }
 
 export const pricingIntro =

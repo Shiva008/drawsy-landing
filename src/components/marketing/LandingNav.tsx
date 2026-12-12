@@ -4,10 +4,9 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { onAuthStateChanged, type User } from "firebase/auth";
+import { useNavSession } from "@/lib/auth/useNavSession";
 import { brand } from "@/config/brand";
 import { authConfig } from "@/config/auth";
-import { getDrawsyAuth } from "@/lib/auth/firebase";
 import { useAccountSessionSync } from "@/lib/auth/useAccountSessionSync";
 
 const NAV_LINKS = [
@@ -35,8 +34,7 @@ export function LandingNav() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [user, setUser] = useState<User | null>(null);
-  const [authReady, setAuthReady] = useState(false);
+  const signedIn = useNavSession();
 
   useEffect(() => {
     const onScroll = () => {
@@ -47,34 +45,7 @@ export function LandingNav() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => {
-    let active = true;
-    let unsubscribe = () => {};
-    try {
-      const auth = getDrawsyAuth();
-      unsubscribe = onAuthStateChanged(auth, (next) => {
-        if (!active) return;
-        setUser(next);
-        setAuthReady(true);
-      });
-    } catch {
-      queueMicrotask(() => {
-        if (active) setAuthReady(true);
-      });
-    }
-    return () => {
-      active = false;
-      unsubscribe();
-    };
-  }, []);
-
-  useAccountSessionSync({
-    onRevoked: () => setUser(null),
-    redirectToLogin:
-      pathname.startsWith(authConfig.routes.profile) ||
-      pathname.startsWith(authConfig.routes.billing),
-    returnTo: pathname,
-  });
+  useAccountSessionSync({ redirectToLogin: false });
 
   useEffect(() => {
     if (!open) return;
@@ -98,16 +69,8 @@ export function LandingNav() {
     return () => mq.removeEventListener("change", onChange);
   }, []);
 
-  const passwordOnly = Boolean(
-    user?.providerData.some((provider) => provider.providerId === "password"),
-  );
-  const signedIn = Boolean(
-    user && !(passwordOnly && !user.emailVerified),
-  );
-  const accountHref = signedIn
-    ? authConfig.routes.profile
-    : authConfig.routes.login;
-  const accountLabel = !authReady ? "…" : signedIn ? "Account" : "Sign In";
+  const accountHref = authConfig.routes.login;
+  const accountLabel = signedIn ? "Open Drawsy" : "Sign In";
   const heroNav = (pathname === "/" || pathname === "/companion") && !scrolled && !open;
 
   return (
@@ -189,7 +152,6 @@ export function LandingNav() {
           <Link
             href={accountHref}
             className="landing-nav-signin"
-            aria-busy={!authReady}
           >
             {accountLabel}
           </Link>

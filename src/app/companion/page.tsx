@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { socialImage } from "@/config/seo";
 import { CompanionPage } from "@/components/companion/CompanionPage";
 import {
   companionPageMeta,
@@ -12,12 +13,14 @@ export const metadata: Metadata = {
   alternates: { canonical: "/companion" },
   robots: { index: true, follow: true },
   openGraph: {
+    images: [socialImage],
     title: companionPageMeta.title,
     description: companionPageMeta.description,
     url: "/companion",
     type: "website",
   },
   twitter: {
+    images: [socialImage],
     card: "summary_large_image",
     title: companionPageMeta.title,
     description: companionPageMeta.description,
@@ -32,7 +35,7 @@ export default function CompanionRoutePage() {
         <script
           key={node["@type"]}
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(node) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(node).replace(/</g, "\\u003c") }}
         />
       ))}
       <CompanionPage />

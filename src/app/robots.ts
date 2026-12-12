@@ -8,6 +8,11 @@ export default function robots(): MetadataRoute.Robots {
         userAgent: "*",
         allow: "/",
         disallow: [
+          "/api/",
+          "/auth/",
+          "/profile",
+          "/billing",
+          "/checkout",
           "/login",
           "/signup",
           "/forgot-password",

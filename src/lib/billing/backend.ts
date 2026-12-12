@@ -1,3 +1,10 @@
+import { createHash } from "node:crypto";
+
+// Bind the reviewed price to the same billing session at subscription creation.
+// A different tab can replace the shared HttpOnly cookie between those steps.
+export const checkoutSessionTag = (token: string) =>
+  createHash("sha256").update(token).digest("base64url");
+
 const getBackendUrl = () => {
   const value = process.env.DRAWSY_BACKEND_URL?.trim();
   if (!value) return null;

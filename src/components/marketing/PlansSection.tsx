@@ -13,6 +13,8 @@ export function PlansSection() {
 type PlanPickerProps = {
   period: BillingPeriod;
   setPeriod: (period: BillingPeriod) => void;
+  pricingPage?: boolean;
+  activePlan?: "pro" | "pro2";
   proAction?: {
     label: string;
     href: string;
@@ -23,9 +25,9 @@ type PlanPickerProps = {
   };
 };
 
-export function PlanPicker({ period, setPeriod, proAction }: PlanPickerProps) {
-  const Heading = proAction ? "h1" : "h2";
-  const PlanHeading = proAction ? "h2" : "h3";
+export function PlanPicker({ period, setPeriod, proAction, activePlan, pricingPage }: PlanPickerProps) {
+  const Heading = pricingPage ? "h1" : "h2";
+  const PlanHeading = pricingPage ? "h2" : "h3";
   return (
     <section className="landing-plans" id="plans" aria-labelledby="landing-plans-title">
       <div className="landing-plans-frame">
@@ -56,7 +58,7 @@ export function PlanPicker({ period, setPeriod, proAction }: PlanPickerProps) {
                 <span>you work.</span>
               </Heading>
               <p className="landing-plans-lead">
-                {proAction ? "Start free and upgrade when you need more. Cancel anytime." : pricingIntro}
+                {pricingPage ? "Start free and upgrade when you need more. Cancel anytime." : pricingIntro}
               </p>
             </div>
 
@@ -97,7 +99,7 @@ export function PlanPicker({ period, setPeriod, proAction }: PlanPickerProps) {
 
           <div className="landing-plans-grid">
             {pricingPlans.map((plan) => {
-              const action = plan.id === "pro" ? proAction : undefined;
+              const action = plan.id === (activePlan ?? "pro") ? proAction : undefined;
               const primary = (action?.variant ?? plan.ctaVariant) === "primary";
               const paid = plan.id === "pro" || plan.id === "pro2";
               const unit = paid ? (period === "yearly" ? "/year" : "/month") : plan.price.suffix;
@@ -115,6 +117,7 @@ export function PlanPicker({ period, setPeriod, proAction }: PlanPickerProps) {
                       {plan.price[period]}
                       {unit && <span className="landing-plans-price-unit"> {unit}</span>}
                     </p>
+                    {paid && <noscript>{plan.price.yearly} per year</noscript>}
                     <a
                       href={action?.busy ? undefined : action?.href ?? plan.ctaHref(period)}
                       aria-disabled={action?.busy || undefined}
