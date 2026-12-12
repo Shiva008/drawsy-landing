@@ -4,6 +4,12 @@ import { billingPeriod, paidPlan } from "@/lib/billing/plans";
 
 const currency = z.enum(["INR", "USD"]);
 const paidPeriodEnd = z.number().int().positive().nullable();
+const recoveryUrl = z.string().url().pipe(z.string().refine((value) => {
+  const { hostname, username, password, port, protocol } = new URL(value);
+  return protocol === "https:" && !username && !password && !port && (hostname === "rzp.io" ||
+    hostname === "razorpay.com" || hostname.endsWith(".razorpay.com"));
+}));
+
 export const checkoutCatalog = z.object({
   available: z.boolean(),
   variants: z.array(z.object({
@@ -32,6 +38,31 @@ export const checkoutVerification = z.object({
   checkout: z.object({
     paymentStatus: z.enum(["paid", "scheduled", "pending", "failed", "open"]),
     message: z.string().nullable().optional(),
+  }),
+});
+
+export const billingAccount = z.object({
+  subscription: z.object({
+    plan: paidPlan.optional(),
+    status: z.string(),
+    currentEnd: paidPeriodEnd,
+  }).nullable(),
+  recurring: z.object({
+    subscriptionId: z.string().startsWith("sub_"),
+    plan: paidPlan,
+    period: billingPeriod,
+    providerStatus: z.enum([
+      "created", "authenticated", "active", "pending", "halted", "paused",
+      "cancelled", "completed", "expired",
+    ]),
+    currentEnd: paidPeriodEnd,
+    chargeAt: paidPeriodEnd,
+    recoveryUrl: recoveryUrl.nullish(),
+    cancelAtCycleEnd: z.boolean(),
+  }).nullish(),
+  entitlement: z.object({
+    plan: z.enum(["free", "pro", "pro2"]),
+    paidThrough: paidPeriodEnd,
   }),
 });
 

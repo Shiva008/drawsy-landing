@@ -1,4 +1,5 @@
 import {
+  browserPopupRedirectResolver,
   createUserWithEmailAndPassword,
   GoogleAuthProvider,
   getIdToken,
@@ -141,7 +142,7 @@ export async function signInWithGoogle({
   const auth = getDrawsyAuth();
   const provider = new GoogleAuthProvider();
   provider.setCustomParameters({ prompt: "select_account" });
-  const google = await signInWithPopup(auth, provider);
+  const google = await signInWithPopup(auth, provider, browserPopupRedirectResolver);
   return completeProviderSignIn(google.user, createCanvasHandoff);
 }
 
@@ -152,7 +153,7 @@ export async function signInWithX({
 }): Promise<DrawsyAuthResult> {
   const auth = getDrawsyAuth();
   const provider = new TwitterAuthProvider();
-  const x = await signInWithPopup(auth, provider);
+  const x = await signInWithPopup(auth, provider, browserPopupRedirectResolver);
   return completeProviderSignIn(x.user, createCanvasHandoff);
 }
 

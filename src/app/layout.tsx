@@ -31,6 +31,15 @@ const excalifont = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
+  manifest: "/site.webmanifest",
+  icons: {
+    apple: "/apple-touch-icon.png",
+    icon: [
+      { url: "/drawsy-mark.svg", type: "image/svg+xml" },
+      { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+    ],
+  },
   title: {
     default: seoConfig.defaultTitle,
     template: seoConfig.titleTemplate,

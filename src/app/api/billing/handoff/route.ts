@@ -6,6 +6,7 @@ import { assertSameOrigin, authBackend } from "@/lib/auth/backend";
 import {
   billingBackend,
   billingSessionCookie,
+  checkoutSessionTag,
 } from "@/lib/billing/backend";
 
 const input = z.object({
@@ -64,13 +65,14 @@ export async function POST(request: Request) {
     token?: string;
     expiresAt?: number;
   } | null;
-  if (!session?.token || typeof session.expiresAt !== "number") {
+  if (typeof session?.token !== "string" || !session.token || typeof session.expiresAt !== "number" ||
+      !Number.isFinite(session.expiresAt) || session.expiresAt <= Date.now()) {
     return Response.json({ error: "handoff_failed" }, { status: 502 });
   }
 
   const response = NextResponse.json(
-    { ok: true },
-    { headers: { "cache-control": "no-store" } },
+    { ok: true, refreshed: true },
+    { headers: { "cache-control": "no-store", "x-checkout-session": checkoutSessionTag(session.token) } },
   );
   response.cookies.set(billingSessionCookie, session.token, {
     httpOnly: true,

@@ -19,13 +19,11 @@ export function resolveAuthDestination(returnTo: string | null) {
       if (
         candidate.origin === new URL(canvasOrigin).origin ||
         (candidate.origin === window.location.origin &&
-          !/^\/(login|signup|forgot-password|reset-password|profile|auth|api)(\/|$)/i.test(candidate.pathname)) ||
+          !/^\/(login|signin|sign-in|signup|forgot-password|reset-password|profile|auth|api)(\/|$)/i.test(candidate.pathname)) ||
         isDrawsyCanvasOrigin(candidate.origin)
       ) {
         if (["http:", "https:"].includes(candidate.protocol) && !candidate.username && !candidate.password) {
-          if (candidate.origin !== window.location.origin || !/^\/billing\/?$/.test(candidate.pathname)) {
-            destination = candidate;
-          }
+          destination = candidate;
         }
       }
     } catch {

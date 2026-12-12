@@ -474,7 +474,7 @@ function CheckoutFlow({ mode, plan, period }: {
           <span>{period === "yearly" ? "Yearly" : "Monthly"} total{price && " (" + price.currency + ")"}</span>
           <strong>{price?.displayPrice ?? (priceFailed ? "Unavailable" : "…")}</strong>
         </div>
-        {price && <p>Renews every {unit} at {price.displayPrice}. You can cancel auto-renewal in Drawsy.</p>}
+        {price && <p>Renews every {unit} at {price.displayPrice}. You can cancel auto-renewal in <a className="underline" href={fromCanvas ? "/billing?from=canvas" : "/billing"}>Billing</a>.</p>}
         {firstChargeAt && <p>First scheduled charge on {new Date(firstChargeAt).toLocaleDateString()}.</p>}
         {message && <p role="status" className="notice">{message}</p>}
         {pending ? (

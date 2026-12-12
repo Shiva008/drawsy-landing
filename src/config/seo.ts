@@ -1,12 +1,11 @@
-import { brand } from "./brand";
 import { siteConfig } from "./site";
 
 export const seoConfig = {
   titleTemplate: `%s | ${siteConfig.name}`,
 
-  defaultTitle: `${siteConfig.name} | ${brand.tagline}`,
+  defaultTitle: "Drawsy AI — AI Canvas, Visual Workspace & Diagrams",
 
-  description: `${brand.definition} ${brand.supportingCopy}`,
+  description: "Turn ideas, documents and connected context into editable diagrams and visual workflows. Collaborate on an AI canvas with Drawsy AI.",
 
   keywords: [
     "Drawsy AI",
@@ -16,11 +15,7 @@ export const seoConfig = {
     "AI visualization",
   ],
 } as const;
-const assetOrigin = process.env.VERCEL_PROJECT_PRODUCTION_URL
-  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  : siteConfig.url;
-
-export const assetUrl = (path: string) => new URL(path, assetOrigin).href;
+export const assetUrl = (path: string) => new URL(path, siteConfig.url).href;
 
 export const socialImage = {
   url: assetUrl("/preview_drawsy.png"),

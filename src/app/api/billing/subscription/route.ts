@@ -8,6 +8,7 @@ import {
   checkoutSessionTag,
 } from "@/lib/billing/backend";
 import { billingPeriod, paidPlan } from "@/lib/billing/plans";
+import { billingAccount } from "@/lib/billing/client";
 
 const session = async () => (await cookies()).get(billingSessionCookie)?.value;
 
@@ -25,11 +26,31 @@ export async function GET() {
       { status: 401 },
     );
   }
-  return proxyResponse(
-    await billingBackend("/v1/billing/subscription", {
-      headers: { authorization: `Billing ${token}` },
-    }),
-  );
+  const response = proxyResponse(await billingBackend("/v1/billing/subscription", {
+    headers: { authorization: `Billing ${token}` },
+  }));
+  if (response.ok) response.headers.set("x-checkout-session", checkoutSessionTag(token));
+  return response;
+}
+
+export async function DELETE(request: Request) {
+  if (!assertSameOrigin(request)) return Response.json({ error: "invalid_origin" }, { status: 403 });
+  const token = await session();
+  if (!token) return Response.json({ error: "billing_session_required" }, { status: 401 });
+  const changed = () => Response.json({ error: "subscription_changed" }, { status: 412 });
+  if (request.headers.get("x-checkout-session") !== checkoutSessionTag(token)) return changed();
+
+  // The cancellation endpoint acts on the current subscription. Recheck the
+  // reviewed subscription before forwarding a confirmed cancellation.
+  const headers = { authorization: `Billing ${token}` };
+  const current = await billingBackend("/v1/billing/subscription", { headers });
+  if (!current.ok) return proxyResponse(current);
+  const data = billingAccount.safeParse(await current.json().catch(() => null));
+  const recurring = data.data?.recurring;
+  if (!recurring || recurring.cancelAtCycleEnd ||
+      ["cancelled", "completed", "expired"].includes(recurring.providerStatus) ||
+      recurring.subscriptionId !== request.headers.get("x-subscription-id")) return changed();
+  return proxyResponse(await billingBackend("/v1/billing/subscription/cancel", { method: "POST", headers }));
 }
 
 export async function POST(request: Request) {

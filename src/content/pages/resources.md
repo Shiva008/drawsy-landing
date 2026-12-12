@@ -36,6 +36,9 @@
 ## Help
 
 - [Help Center](/help) — Practical answers for canvas, accounts, connectors, and billing.
+- [Changelog](/changelog) — Product updates and release notes.
+- [Pricing](/pricing) — Compare Free, Pro, Pro 2 and Enterprise.
+- [Legal and business information](/legal) — Company details, contact information and policies.
 
 ## More
 

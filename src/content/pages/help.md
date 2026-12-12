@@ -35,13 +35,13 @@ Sign in when you want persistence across devices, sharing, version history (Pro+
 
 Drawsy uses Firebase Authentication. Choose Google, X, or email/password at /login; email accounts must verify their address before entering the workspace.
 
-New users get an account automatically and enter the canvas directly — there is no workspace picker. Forgot-password and verification emails are handled by Firebase. Profile settings live at /profile.
+New users get an account automatically and enter the canvas directly — there is no workspace picker. Forgot-password and verification emails are handled by Firebase. Manage your profile in [Drawsy](https://drawsyai.com).
 
 ### Saving & sharing
 
 Free work stays on this device even when you sign in. Pro adds cloud sync for canvases, presentations, Kanban, comments, and live Kanban invitations.
 
-Authenticated billing and plan upgrades happen on the product app at /pricing. Public plan details are at https://app.drawsyai.com/pricing.
+Choose a plan on [Pricing](/pricing). After checkout, you’ll return to your canvas. Manage auto-renewal in [Billing](/billing).
 
 ### Connectors
 
@@ -53,23 +53,22 @@ Basic connectors are on Free; all connectors unlock on Pro and above. See the Co
 
 Agents are task-oriented AI runs scoped to canvas regions and connected sources. They help expand diagrams, synthesize research, draft decision records, and generate structure on the board.
 
-Agent runs are metered by plan: 3 per month on Free, 15 on Pro, unlimited on Team. Normal chat is for quick Q&A; agents are for heavier tasks that change canvas structure. See /agents for examples and limits.
+See [Agents](/agents) for examples of tasks you can run on your canvas.
 
 ### Pricing & plans
 
 Free ($0): local canvases, presentations, and Kanban remain on this device.
 
-Pro adds cloud sync, comments and Kanban invitations. Pro 2 adds a Cloud Workspace. See monthly and yearly prices for your country at /pricing. Cancel auto-renewal in Billing.
+Pro adds cloud sync, comments and Kanban invitations. Pro 2 adds a Cloud Workspace. Compare monthly and yearly prices on [Pricing](/pricing). Checkout shows the total in your billing currency.
 
-Team and Enterprise self-serve plans are planned for later.
+Choose Contact sales on the Enterprise card to discuss custom pricing.
 
-Enterprise: custom pricing with SSO, audit logs, and dedicated support. Full matrix at https://app.drawsyai.com/pricing. No credit card required to start.
+Enterprise options include SSO, audit logs and dedicated support.
 
 ### Collaboration
 
-Real-time collaboration, team workspaces, permissions, and roles are Team-plan features. Free and Pro users can share exports and work solo or async.
+Share exports on Free. Pro and Pro 2 include cloud comments and Kanban invitations.
 
 For collaboration questions or enterprise needs, contact shivam@drawsyai.com.
 
 For onboarding philosophy, see [How to start](/how-to).
-HTML: https://app.drawsyai.com/help

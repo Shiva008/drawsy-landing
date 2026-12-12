@@ -2,21 +2,18 @@ import { NextResponse } from "next/server";
 
 import { billingBackend, billingSessionCookie } from "@/lib/billing/backend";
 import { billingCountryHeaders } from "@/lib/billing/country";
-import { siteConfig } from "@/config/site";
 import { billingSelection, checkoutPath } from "@/lib/billing/plans";
 
 export async function GET(request: Request) {
   const url = new URL(request.url);
   const code = url.searchParams.get("code");
-  if (url.searchParams.get("returnTo") === "/billing") {
-    return NextResponse.redirect(siteConfig.appUrl);
-  }
+  const manage = url.searchParams.get("returnTo") === "/billing";
   const selection = billingSelection(url.searchParams);
   if (!selection) return NextResponse.redirect(new URL("/pricing", url));
   const { plan, period } = selection;
-  const returnTo = checkoutPath("ready", plan, period) + "&from=canvas";
+  const returnTo = manage ? "/billing?from=canvas" : checkoutPath("ready", plan, period) + "&from=canvas";
   const failureUrl = (reason: "invalid" | "expired") =>
-    new URL(checkoutPath(reason, plan, period), url);
+    new URL(manage ? "/billing?handoff=" + reason : checkoutPath(reason, plan, period), url);
   if (!code)
     return NextResponse.redirect(failureUrl("invalid"));
   const exchange = await billingBackend("/v1/billing/handoffs/exchange", {
@@ -30,11 +27,12 @@ export async function GET(request: Request) {
   });
   if (!exchange.ok)
     return NextResponse.redirect(failureUrl("expired"));
-  const session = (await exchange.json()) as {
+  const session = (await exchange.json().catch(() => null)) as {
     token: string;
     expiresAt: number;
   };
-  if (!session?.token || !Number.isFinite(session.expiresAt)) return NextResponse.redirect(failureUrl("expired"));
+  if (typeof session?.token !== "string" || !session.token || !Number.isFinite(session.expiresAt) ||
+      session.expiresAt <= Date.now()) return NextResponse.redirect(failureUrl("expired"));
   const response = NextResponse.redirect(new URL(returnTo, url));
   response.cookies.set(billingSessionCookie, session.token, {
     httpOnly: true,

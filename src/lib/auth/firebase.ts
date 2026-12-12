@@ -1,5 +1,5 @@
 import { getApp, getApps, initializeApp } from "firebase/app";
-import { getAuth } from "firebase/auth";
+import { browserLocalPersistence, browserSessionPersistence, indexedDBLocalPersistence, initializeAuth } from "firebase/auth";
 
 const firebaseConfig = () => {
   const raw = process.env.NEXT_PUBLIC_DRAWSY_FIREBASE_CONFIG;
@@ -15,5 +15,9 @@ const firebaseConfig = () => {
 
 export const getDrawsyAuth = () => {
   const app = getApps().length ? getApp() : initializeApp(firebaseConfig());
-  return getAuth(app);
+  // Preserve the browser persistence order while deferring the provider iframe
+  // until someone actually opens Google or X sign-in.
+  return initializeAuth(app, {
+    persistence: [indexedDBLocalPersistence, browserLocalPersistence, browserSessionPersistence],
+  });
 };

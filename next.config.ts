@@ -1,6 +1,41 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+        ],
+      },
+      {
+        source: "/.well-known/apple-developer-merchantid-domain-association",
+        headers: [{ key: "Content-Type", value: "text/plain" }],
+      },
+      {
+        source: "/:area(api/auth|api/billing|billing|checkout|profile|auth|login|signup|forgot-password|reset-password)/:path*",
+        headers: [
+          { key: "Cache-Control", value: "private, no-store" },
+          { key: "Referrer-Policy", value: "no-referrer" },
+          { key: "X-Robots-Tag", value: "noindex" },
+        ],
+      },
+    ];
+  },
+  async redirects() {
+    return [
+      { source: "/for-developers", destination: "/use-cases/developers", permanent: true },
+      { source: "/connectors", destination: "/#connectors", permanent: true },
+      { source: "/connectors.md", destination: "/index.md", permanent: true },
+      { source: "/use-cases.md", destination: "/index.md", permanent: true },
+      ...["/auth", "/signin", "/sign-in"].map(source => ({
+        source, destination: "/login", permanent: false,
+      })),
+    ];
+  },
   async rewrites() {
     return [{ source: "/:path+.md", destination: "/md/:path+" }];
   },

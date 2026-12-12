@@ -10,7 +10,7 @@ Drawsy AI ("Drawsy") is a product of Doable Works. Drawsy is owned and operated 
 
 Drawsy is a software-as-a-service product. Paid plans unlock account features such as cloud sync, cloud media storage, presentation and Kanban sync, Kanban invitations, and cloud comments, as described on our [Pricing page](/pricing). The Free plan costs nothing and does not require a card.
 
-Drawsy Pro and Drawsy Pro 2 offer monthly and yearly subscriptions. The [Pricing page](/pricing) shows current prices in your billing currency. The price shown at checkout applies. Applicable taxes may apply under Indian tax law.
+Drawsy Pro and Drawsy Pro 2 offer monthly and yearly subscriptions. The [Pricing page](/pricing) lists prices in USD. Checkout shows the total in your billing currency. The price shown at checkout applies. Applicable taxes may apply under Indian tax law.
 
 Enterprise plans are not sold self-serve. Any Enterprise agreement follows the refund terms in that signed agreement.
 
