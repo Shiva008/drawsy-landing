@@ -4,6 +4,7 @@
   /* Core Theme Palette — swap these 5 swatches to introduce a new theme */
   --theme-primary: #ff6b35;
   --theme-accent: #ff8a50;
+  --accent-heading: #ec5900;
   --theme-dark: #171717;
   --theme-canvas: #fff8f2;
   --theme-surface: #ffffff;
@@ -52,9 +53,9 @@
   --gradient-page-glow: radial-gradient(ellipse 80% 50% at 50% -10%, color-mix(in srgb, var(--theme-primary) 14%, transparent), transparent 60%), radial-gradient(ellipse 50% 40% at 100% 0%, color-mix(in srgb, var(--theme-accent) 10%, transparent), transparent 50%), linear-gradient(180deg, var(--surface-tint) 0%, var(--theme-canvas) 45%);
 
   /* Card Tones */
-  --tone-pm: #00a835;
-  --tone-dev: #2d6cea;
-  --tone-everyone: #ff7c25;
+  --tone-pm: #007b36;
+  --tone-dev: #265fd2;
+  --tone-everyone: #bb4806;
 
   /* Typography & Radii */
   --font-body: var(--font-fustat), system-ui, sans-serif;
@@ -94,9 +95,8 @@ body {
 }
 
 html {
-  scrollbar-gutter: stable;
   scroll-behavior: smooth;
-  /* Fixed glass nav (48px) + small buffer for in-page anchors */
+  /* Keep anchor targets clear of the fixed header. */
   scroll-padding-top: 72px;
 }
 
@@ -240,39 +240,12 @@ html.is-site-intro .site-intro {
   object-fit: cover;
 }
 
-/* Thin, quiet scrollbar */
+/* Hide the chrome without disabling wheel, touch or keyboard scrolling. */
 * {
-  scrollbar-width: thin;
-  scrollbar-color: color-mix(in srgb, var(--foreground) 25%, transparent) transparent;
-}
-
-*::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-*::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-*::-webkit-scrollbar-thumb {
-  background: color-mix(in srgb, var(--foreground) 22%, transparent);
-  border-radius: 999px;
-  border: 2px solid transparent;
-  background-clip: padding-box;
-}
-
-*::-webkit-scrollbar-thumb:hover {
-  background: color-mix(in srgb, var(--foreground) 40%, transparent);
-  background-clip: padding-box;
-}
-
-html:has(.landing-page) {
-  scrollbar-gutter: auto;
   scrollbar-width: none;
 }
 
-html:has(.landing-page)::-webkit-scrollbar {
+*::-webkit-scrollbar {
   display: none;
 }
 
@@ -292,16 +265,11 @@ html:has(.landing-page)::-webkit-scrollbar {
   overflow-x: clip;
 }
 
-:is(.auth-page, .pricing-page) .auth-nav {
+.auth-page .auth-nav {
   position: sticky;
   top: 0;
   background: linear-gradient(#26130409, transparent);
   backdrop-filter: blur(24px);
-}
-
-:is(.auth-page, .pricing-page) .auth-nav-login {
-  background: #171717;
-  box-shadow: none;
 }
 
 .auth-bg {
@@ -508,6 +476,7 @@ html:has(.landing-page)::-webkit-scrollbar {
   text-align: center;
   color: var(--on-primary);
   box-shadow: var(--nav-cta-shadow);
+  transition: box-shadow 0.2s ease;
 }
 
 .auth-nav-login.is-signup {
@@ -1078,6 +1047,12 @@ html:has(.landing-page)::-webkit-scrollbar {
 }
 /* ---- Landing page (themed via :root canvas/primary/accent/dark tokens) ---- */
 
+.landing-page,
+.pricing-page {
+  --landing-nav-height: 64px;
+  --landing-gutter: clamp(24px, 4.445vw, 80px);
+}
+
 .landing-page {
   --landing-scroll-depth: 1.1;
   position: relative;
@@ -1088,7 +1063,6 @@ html:has(.landing-page)::-webkit-scrollbar {
   overflow-x: clip;
   /* Shared outer gutters; keep the gaps between cards independent. */
   --landing-max: 1440px;
-  --landing-gutter: clamp(24px, 4.445vw, 80px);
   /* Outer inset (title / rail start / end); between cards stays Figma 17px */
   --landing-card-pad: var(--landing-gutter);
   --landing-card-gap: 17px;
@@ -1098,7 +1072,7 @@ html:has(.landing-page)::-webkit-scrollbar {
 }
 
 @media (max-width: 480px) {
-  .landing-page {
+  .landing-page, .pricing-page {
     --landing-gutter: 20px;
     --landing-card-pad: 20px;
     --landing-section-gap: clamp(48px, 12vw, 72px);
@@ -1147,14 +1121,7 @@ html:has(.landing-page)::-webkit-scrollbar {
 }
 
 .landing-nav.is-hero-top .landing-nav-inner {
-  height: 48px;
-  background: linear-gradient(
-    180deg,
-    rgba(0, 0, 0, 0.05) 0%,
-    rgba(0, 0, 0, 0) 100%
-  );
-  backdrop-filter: blur(25px);
-  -webkit-backdrop-filter: blur(25px);
+  background: transparent;
   border-bottom-color: transparent;
   box-shadow: none;
 }
@@ -1166,43 +1133,6 @@ html:has(.landing-page)::-webkit-scrollbar {
   opacity: 0;
 }
 
-.landing-nav.is-hero-top .landing-nav-links {
-  gap: clamp(1rem, 3.33vw, 48px);
-}
-
-.landing-nav.is-hero-top .landing-nav-link {
-  font-family: var(--font-body);
-  font-weight: 600;
-  font-size: 14px;
-  line-height: 20px;
-  color: var(--foreground);
-  background: transparent;
-}
-
-.landing-nav.is-hero-top .landing-nav-link:hover,
-.landing-nav.is-hero-top .landing-nav-link.is-active {
-  background: rgba(0, 0, 0, 0.04);
-}
-
-.landing-nav.is-hero-top .landing-nav-signin {
-  background: var(--foreground);
-  box-shadow: none;
-  font-family: var(--font-body);
-  font-weight: 700;
-  min-width: 77px;
-}
-
-.landing-nav.is-hero-top .landing-nav-signin:hover {
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
-}
-
-.landing-nav.is-hero-top .landing-nav-logo-text {
-  font-family: var(--font-body);
-  font-weight: 600;
-  font-size: 20px;
-  line-height: 28px;
-}
-
 .landing-nav-inner {
   position: relative;
   isolation: isolate;
@@ -1212,7 +1142,7 @@ html:has(.landing-page)::-webkit-scrollbar {
   justify-content: space-between;
   gap: 0.75rem;
   box-sizing: border-box;
-  height: 52px;
+  height: var(--landing-nav-height);
   width: 100%;
   max-width: none;
   margin: 0;
@@ -1268,9 +1198,7 @@ html:has(.landing-page)::-webkit-scrollbar {
 .landing-nav.is-open .landing-nav-inner {
   background: color-mix(in srgb, var(--background) 58%, transparent);
   border-bottom-color: var(--border-subtle);
-  box-shadow:
-    0 8px 28px rgba(12, 18, 40, 0.1),
-    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  box-shadow: none;
   /* The CSS build keeps only the last of these two lines, so the standard one goes last
    * (Chrome ignores the -webkit- one). */
   --landing-nav-glass: blur(48px) saturate(190%) brightness(1.05);
@@ -1340,7 +1268,7 @@ html:has(.landing-page)::-webkit-scrollbar {
   font-family: var(--font-body);
   font-style: normal;
   font-weight: 600;
-  font-size: 18px;
+  font-size: 20px;
   line-height: 28px;
   letter-spacing: -0.02em;
   color: var(--foreground);
@@ -1360,13 +1288,13 @@ html:has(.landing-page)::-webkit-scrollbar {
   align-items: center;
   justify-content: center;
   min-width: 77px;
-  height: 36px;
+  height: 44px;
   padding: 8px 16px;
   border-radius: 999px;
   background: var(--theme-primary);
   font-family: var(--font-body);
   font-weight: 700;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 20px;
   text-align: center;
   color: var(--on-primary);
@@ -1374,6 +1302,7 @@ html:has(.landing-page)::-webkit-scrollbar {
   transition: box-shadow 0.2s ease, transform 0.15s ease;
 }
 
+.auth-nav-login:hover,
 .landing-nav-signin:hover {
   box-shadow:
     0 6px 18px color-mix(in srgb, var(--theme-primary) 36%, transparent),
@@ -1390,11 +1319,11 @@ html:has(.landing-page)::-webkit-scrollbar {
 }
 
 .landing-nav-link {
-  padding: 0.4rem 0.7rem;
+  padding: 12px 0.75rem;
   border-radius: 999px;
   font-family: var(--font-body);
   font-weight: 600;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 20px;
   color: color-mix(in srgb, var(--foreground) 78%, transparent);
   white-space: nowrap;
@@ -1472,7 +1401,7 @@ html:has(.landing-page)::-webkit-scrollbar {
 
 .landing-nav-drawer {
   position: absolute;
-  top: calc(52px + 8px);
+  top: calc(100% + 8px);
   left: var(--landing-gutter, 40px);
   right: var(--landing-gutter, 40px);
   z-index: 41;
@@ -2521,7 +2450,7 @@ html.js .landing-hero:not(.is-intro-played) .landing-hero-actions {
   overflow: hidden;
 }
 
-/* Scroll handler sets scale + opacity. Origin stays top-left so cards grow down-right. */
+/* Scroll handler sets scale. Origin stays top-left so cards grow down-right. */
 .landing-audience-cascade.is-scrub .landing-audience-cascade-card {
   transform-origin: top left;
 }
@@ -2612,7 +2541,7 @@ html.js .landing-hero:not(.is-intro-played) .landing-hero-actions {
 .landing-audience-cascade-card.tone-product-managers .landing-audience-cascade-body,
 .landing-audience-cascade-card.tone-developers .landing-audience-cascade-body,
 .landing-audience-cascade-card.tone-everyone .landing-audience-cascade-body {
-  color: var(--on-primary-soft);
+  color: var(--on-primary);
 }
 
 @media (max-width: 1140px) {
@@ -3947,6 +3876,7 @@ h2.landing-connectors-eyebrow {
 }
 
 .landing-cando-title .landing-cando-accent {
+  --landing-cando-orange: var(--accent-heading);
   font-family: var(--font-hand);
   font-weight: 400;
   color: var(--landing-cando-orange);
@@ -5895,7 +5825,7 @@ h2.landing-connectors-eyebrow {
 /* ---- No fun doing this alone! (title + Frame 181/220) ---- */
 
 .landing-alone {
-  --alone-inset: clamp(56px, 8svh, 88px);
+  --alone-inset: clamp(calc(var(--landing-nav-height) + 8px), 8svh, 88px);
   position: relative;
   z-index: 5;
   width: 100%;
@@ -5917,7 +5847,7 @@ h2.landing-connectors-eyebrow {
   height: clamp(520px, 115svh, 1200px);
 }
 .landing-alone.is-scrub .landing-alone-sticky {
-  top: var(--alone-inset);
+  top: var(--alone-pin-top, var(--alone-inset));
   z-index: 2;
   padding-bottom: 20px;
 }
@@ -6015,6 +5945,13 @@ h2.landing-connectors-eyebrow {
 }
 
 .landing-alone-stage {
+  /* One silhouette clips both edges of the roller and the canvas. */
+  --roller: 24px;
+  --rail: 6px;
+  --alone-unroll: 1;
+  --fold: calc((100% - var(--roller) - var(--rail)) * (1 - var(--alone-unroll)));
+  clip-path: inset(0 0 var(--fold) 0 round 14px);
+  background: #202020;
   position: relative;
   z-index: 2;
   display: flex;
@@ -6061,20 +5998,24 @@ h2.landing-connectors-eyebrow {
   }
 }
 
-/* Frame 181 — top capsule */
+.landing-alone-stage::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: var(--fold);
+  height: var(--rail);
+  background: linear-gradient(#101010, #030303);
+}
+
+.landing-alone.is-scrub .landing-alone-stage {
+  --alone-unroll: 0;
+}
+
 .landing-alone-bar {
   position: relative;
   flex: none;
-  box-sizing: border-box;
-  width: 100%;
-  min-height: max(24px, calc(28 / 1440 * 100cqi));
-  height: calc(28 / 1440 * 100cqi);
-  border-radius: calc(24 / 1440 * 100cqi) calc(24 / 1440 * 100cqi) 0 0;
-  background: linear-gradient(180deg, #020202 0%, #686868 100%);
-}
-
-.landing-alone.is-scrub.is-bar-only .landing-alone-bar {
-  border-radius: calc(24 / 1440 * 100cqi);
+  height: var(--roller);
+  background: linear-gradient(180deg, #020202, #686868);
 }
 
 /* Frame 220 — horizontal line in bar (draws first on scroll) */
@@ -6101,7 +6042,7 @@ h2.landing-connectors-eyebrow {
 }
 
 .landing-alone.is-scrub .landing-alone-bar-track {
-  --alone-track: 0.12;
+  --alone-track: 0.95;
   --alone-line-bright: 0;
 }
 
@@ -6116,32 +6057,12 @@ h2.landing-connectors-eyebrow {
 
 /* Frame 182 — screen unrolls from bar (clip, no squash) */
 .landing-alone-shell {
-  --alone-unroll: 1;
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-  height: auto;
-  margin: 0;
-  padding: calc(20 / 1440 * 100cqi);
-  padding-top: calc(16 / 1440 * 100cqi);
-  border-radius: 0 0 calc(24 / 1440 * 100cqi) calc(24 / 1440 * 100cqi);
-  background: linear-gradient(180deg, #020202 0%, #686868 100%);
-  overflow: hidden;
-  clip-path: inset(
-    0 0 calc((1 - var(--alone-unroll)) * 100%) 0 round 0 0 calc(24 / 1440 * 100cqi)
-      calc(24 / 1440 * 100cqi)
-  );
-}
-
-.landing-alone.is-scrub .landing-alone-shell {
-  --alone-unroll: 0;
+  padding: max(var(--rail), 1.4cqi);
+  padding-top: 1.1cqi;
+  background: linear-gradient(#171717, #686868);
 }
 
 .landing-alone.is-scrub .landing-alone-cursor {
-  opacity: 0;
-}
-
-.landing-alone.is-scrub .landing-alone-shot {
   opacity: 0;
 }
 
@@ -6197,11 +6118,6 @@ h2.landing-connectors-eyebrow {
     min-height: var(--alone-head-lh);
     height: var(--alone-head-lh);
   }
-
-  /* Keep collaborator labels clear of the full-width caption. */
-  .landing-alone .landing-alone-cursors {
-    bottom: 10%;
-  }
 }
 
 /* Frame 226 — 902×595, 24px radius */
@@ -6227,7 +6143,8 @@ h2.landing-connectors-eyebrow {
 
 .landing-alone-cursors {
   position: absolute;
-  inset: 0;
+  inset: 0 26% 0 0;
+  overflow: clip;
   z-index: 4;
   margin: 0;
   padding: 0;
@@ -6237,12 +6154,10 @@ h2.landing-connectors-eyebrow {
 
 .landing-alone-cursor {
   position: absolute;
-  left: var(--cursor-left);
-  top: var(--cursor-top);
   display: flex;
   flex-direction: column;
   gap: calc(12 / 1440 * 100cqi);
-  width: calc(133 / 1440 * 100cqi);
+  width: 14%;
   margin: 0;
 }
 
@@ -6338,12 +6253,6 @@ h2.landing-connectors-eyebrow {
     left: auto;
   }
 
-  .landing-alone-bar {
-    width: 100%;
-    height: 28px;
-    border-radius: 24px 24px 0 0;
-  }
-
   .landing-alone-bar-track {
     height: 4px;
     border-radius: 4px;
@@ -6354,7 +6263,6 @@ h2.landing-connectors-eyebrow {
     height: auto;
     padding: 12px;
     padding-top: 10px;
-    border-radius: 0 0 24px 24px;
   }
 
   .landing-alone-shot {
@@ -6383,28 +6291,16 @@ h2.landing-connectors-eyebrow {
     border-radius: 16px;
   }
 
-  /* Anchor the pointers to the image inside the roller and shell. */
-  .landing-alone-cursors {
-    inset: 38px 12px 12px;
-    border-radius: 16px;
-    overflow: clip;
-  }
-
+  /* The compact image crops the right edge of the chat panel. */
+  .landing-alone-cursors { right: 19%; }
   .landing-alone-cursor {
-    left: auto;
-    top: auto;
-    width: 20%;
+    width: clamp(54px, 24%, 98px);
     gap: 1px;
   }
-  .landing-alone-cursor[data-cursor="adarsh"] { right: 5%; top: 10%; }
-  .landing-alone-cursor[data-cursor="malika"] { left: 5%; top: 21%; }
-  .landing-alone-cursor[data-cursor="mishra"] { right: 3%; top: 41%; }
-  .landing-alone-cursor[data-cursor="shivam"] { left: 2%; bottom: 17%; }
-  .landing-alone-cursor[data-cursor="ansh"] { right: 18%; bottom: 6%; }
 
   .landing-alone-pointer {
-    width: 3.8cqi;
-    height: 5.7cqi;
+    width: min(3.8cqi, 24px);
+    height: min(5.7cqi, 36px);
   }
   .landing-alone-cursor-label {
     min-height: 0;
@@ -6830,7 +6726,6 @@ h2.landing-connectors-eyebrow {
 
 .landing-plans-frame {
   position: relative;
-  max-width: 1440px;
   margin-inline: auto;
   container: plans / inline-size;
 }
@@ -6844,14 +6739,14 @@ h2.landing-connectors-eyebrow {
 }
 
 .landing-plans-cloud-left {
-  inset: 0 auto auto 0;
-  width: min(19cqi, 272px);
+  inset: 0 auto auto -1px;
+  width: min(19cqi, 520px);
 }
 
 .landing-plans-cloud-right {
-  top: clamp(190px, 19.5cqi, 280px);
-  right: 0;
-  width: min(23.1cqi, 332px);
+  top: clamp(96px, 550px - 23cqi, 220px);
+  right: -1px;
+  width: min(23cqi, 560px);
   transform: scaleX(-1);
 }
 
@@ -6901,7 +6796,7 @@ h2.landing-connectors-eyebrow {
 .landing-plans-title-accent {
   font-family: var(--font-hand);
   font-weight: 400;
-  color: #ff6600;
+  color: var(--accent-heading);
 }
 
 .landing-plans-lead {
@@ -7004,7 +6899,7 @@ h2.landing-connectors-eyebrow {
 }
 
 .landing-plans-name-accent {
-  color: #ff6600;
+  color: #bb4806;
 }
 
 .landing-plans-sub {
@@ -7856,11 +7751,11 @@ h2.landing-connectors-eyebrow {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) min(54%, clamp(580px, 113svh, 1180px));
+  grid-template-columns: minmax(0, 1fr) min(54%, clamp(580px, 113svh, max(960px, 50%)));
   align-items: center;
   box-sizing: border-box;
   width: 100%;
-  padding-top: 52px;
+  padding-top: var(--landing-nav-height);
 }
 
 .landing-companion-hero-copy {
@@ -7935,8 +7830,13 @@ h2.landing-connectors-eyebrow {
 }
 
 @media (min-width: 961px) {
-  /* The top twig extends above the SVG by about a tenth of its width. */
+  .landing-companion-hero-copy {
+    /* Keep the copy beside the branch even when a short screen limits its size. */
+    max-width: max(clamp(760px, 36vw, 960px), 55vw - 90svh);
+    padding-right: clamp(28px, 2vw, 40px);
+  }
   .landing-companion-hero-media {
+    /* Leave room for the twig above the SVG. */
     padding-top: calc(12% + 14px);
   }
 }
@@ -9117,7 +9017,7 @@ h2.landing-connectors-eyebrow {
   .landing-companion-hero-inner {
     grid-template-columns: 1fr;
     text-align: center;
-    padding-top: calc(48px + clamp(40px, 8vw, 72px));
+    padding-top: calc(var(--landing-nav-height) + clamp(40px, 8vw, 72px));
   }
 
   .landing-companion-hero-sub,
@@ -9435,19 +9335,25 @@ h2.landing-connectors-eyebrow {
   }
 }
 
+/* The cloud export has a faint straight seam on its inward edge.
+   Both right-hand copies are mirrored after masking. */
+:is(.auth-cloud, .landing-plans-cloud, .landing-footer-cloud) {
+  mask-image: linear-gradient(to right, black 90%, transparent);
+}
+
 /* Footer mascot and cloud artwork. */
 .landing-footer {
   position: relative;
   z-index: 5;
   width: 100%;
   background: var(--background);
-  overflow: clip;
 }
 
 .landing-footer-frame {
   position: relative;
-  max-width: 1440px;
-  margin-inline: auto;
+  /* Keep the sky full bleed even inside a centered page layout. */
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
   container: footer-art / inline-size;
 }
 
@@ -9465,13 +9371,13 @@ h2.landing-connectors-eyebrow {
 }
 
 .landing-footer-cloud-left {
-  left: 0;
+  left: -1px;
   bottom: 2%;
   width: 35cqi;
 }
 
 .landing-footer-cloud-right {
-  right: 0;
+  right: -1px;
   bottom: 22%;
   width: 40cqi;
   transform: scaleX(-1);
@@ -9941,8 +9847,9 @@ h2.landing-connectors-eyebrow {
     white-space: normal;
   }
 
+  .landing-page, .pricing-page { --landing-nav-height: 56px; }
+
   .landing-nav-inner {
-    height: 48px;
     padding: 0 var(--landing-gutter, 20px);
   }
 
@@ -9961,7 +9868,6 @@ h2.landing-connectors-eyebrow {
 
 
   .landing-nav-drawer {
-    top: calc(48px + 8px);
     left: var(--landing-gutter, 20px);
     right: var(--landing-gutter, 20px);
   }
@@ -9970,11 +9876,9 @@ h2.landing-connectors-eyebrow {
 /* Keep viewport measurements on the scroll and sticky wrappers in CSS pixels.
    Scale the content inside them, leaving compact layouts and touch targets alone. */
 @media (min-width: 961px) {
-  .landing-nav-inner,
   .landing-companion-hero-inner,
   .ci-inner,
-  .landing-cta-inner,
-  .landing-footer-frame {
+  .landing-cta-inner {
     zoom: .9;
   }
 }
@@ -10005,6 +9909,8 @@ h2.landing-connectors-eyebrow {
     margin-inline: auto;
   }
   .landing-hero {
+    /* Scale the entire artboard together, keeping short displays within budget. */
+    --hero-fit: clamp(.9, min(100vw / 1600px, 100svh / 900px), 1.35);
     --hero-board-h: clamp(660px, 100svh / var(--hero-fit), 1116px);
   }
   .landing-hero-copy { top: calc(50% - 128px); }
@@ -10091,6 +9997,20 @@ h2.landing-connectors-eyebrow {
   .landing-hero.is-intro-played .landing-hero-frames .landing-hero-shot-photo {
     animation: none;
     filter: none;
+  }
+
+  /* Keep the entrance on small screens without blurring every line of text. */
+  @media (prefers-reduced-motion: no-preference) {
+    .landing-hero.is-intro-played :is(.landing-hero-title, .landing-hero-subtitle, .landing-hero-actions) {
+      animation-name: hero-mobile-rise;
+      animation-duration: .48s;
+      animation-delay: 0s;
+    }
+  }
+
+  @keyframes hero-mobile-rise {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: none; }
   }
 
   .landing-hero-copy {
@@ -10490,21 +10410,59 @@ h2.landing-connectors-eyebrow {
 
 
 /* Pricing — shared plans, comparison and full-width closing artwork. */
+.pricing-page {
+  --pricing-gutter: clamp(18px, 2.78vw, 80px);
+  --pricing-width: min(100% - 2 * var(--pricing-gutter), 568px + 55vw, 2240px);
+  padding-top: var(--landing-nav-height);
+}
 .pricing-main { width: 100%; }
-.pricing-page :is(.landing-plans-frame, .landing-cta-inner, .landing-footer-frame) {
+
+/* The sky spans the viewport. Only the reading columns have a width limit. */
+.pricing-page .landing-plans-frame {
   zoom: 1;
 }
-.pricing-page :is(.landing-plans-cloud-left, .landing-footer-cloud-left) {
-  left: min(0px, 50% - 50vw);
-}
-.pricing-page :is(.landing-plans-cloud-right, .landing-footer-cloud-right) {
-  right: min(0px, 50% - 50vw);
+.pricing-page .landing-cta-inner {
+  zoom: 1;
+  width: var(--pricing-width);
+  max-width: none;
+  padding-inline: 0;
 }
 .pricing-page .landing-plans-stack {
-  width: min(1360px, 100% - clamp(36px, 5.56vw, 80px));
+  width: var(--pricing-width);
   padding-block: clamp(64px, 10vw, 150px) clamp(40px, 5vw, 76px);
 }
-.pricing-page .landing-plans-cloud-right { top: clamp(192px, 14vw, 220px); }
+@container plans (width >= 640px) {
+  .pricing-page .landing-plans-grid { max-width: none; }
+}
+@container plans (1080px <= width < 1160px) {
+  .pricing-page .landing-plans-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@container plans (width < 380px) {
+  .pricing-page .landing-plans-toggle-annual { flex-direction: column; gap: 2px; }
+  .pricing-page .landing-plans-off { padding-block: 2px; }
+}
+@container footer-art (width > 640px) {
+  .landing-footer-mascot { width: min(57cqi, 26cqi + 446px); }
+  .landing-footer-cloud-left { width: min(35cqi, 19cqi + 231px); }
+  .landing-footer-cloud-right {
+    width: min(40cqi, 21cqi + 274px);
+    /* The top quarter of the cloud export is transparent. */
+    bottom: min(17%, 99% - min(37cqi, 19.5cqi + 254px));
+  }
+}
+@media (min-width: 1440px) {
+  .pricing-page .landing-plans-head { max-width: min(41vw, 760px); }
+  .pricing-page .landing-plans-title { font-size: clamp(64px, 4.45vw, 82px); }
+  .pricing-page .landing-plans-grid { gap: min(1.4vw, 36px); }
+  .pricing-page .landing-plans-card { --plan-inset: min(1.12vw, 28px); }
+  .pricing-page :is(.landing-plans-sub, .landing-plans-features, .landing-plans-plus, .pricing-table, .pricing-trust-title, .landing-plans-cta) {
+    font-size: clamp(16px, 1.12vw, 20px);
+  }
+  .pricing-page .landing-plans-name { font-size: min(1.67vw, 32px); }
+  .pricing-page .landing-plans-price { font-size: clamp(38px, 2.65vw, 50px); }
+  .pricing-page .landing-plans-panel { min-height: min(18.5vw, 350px); }
+  .pricing-page .pricing-trust-desc { font-size: clamp(14px, 1vw, 18px); }
+}
 @media (max-width: 640px) {
   .pricing-page .landing-plans-cloud-left { top: -18px; }
   .pricing-page .landing-plans-cloud-right { top: 216px; }
@@ -10520,7 +10478,7 @@ h2.landing-connectors-eyebrow {
 }
 
 .pricing-trust, .pricing-compare {
-  width: min(1360px, 100% - clamp(36px, 5.56vw, 80px));
+  width: var(--pricing-width);
   margin-inline: auto;
 }
 .pricing-trust {
@@ -10535,6 +10493,7 @@ h2.landing-connectors-eyebrow {
 .pricing-trust-title { font-size: 16px; font-weight: 700; }
 .pricing-trust-desc { margin-top: 5px; font-size: 14px; color: var(--muted); }
 .pricing-compare {
+  container: comparison / inline-size;
   margin-block: clamp(56px, 6vw, 92px) clamp(72px, 8vw, 120px);
   scroll-margin-top: 80px;
 }
@@ -10579,10 +10538,12 @@ h2.landing-connectors-eyebrow {
   .pricing-trust { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 810px) {
-  .pricing-swipe { display: block; margin-top: 28px; font-size: 14px; color: var(--muted); }
-  .pricing-table-wrap { margin-top: 8px; }
   .pricing-table { min-width: 640px; }
   .pricing-table th:first-child { width: 140px; box-shadow: 6px 0 8px -8px #441f003d; }
+}
+@container comparison (width < 640px) {
+  .pricing-swipe { display: block; margin-top: 28px; font-size: 14px; color: var(--muted); }
+  .pricing-table-wrap { margin-top: 8px; }
 }
 @media (max-width: 560px) {
   .pricing-trust { grid-template-columns: 1fr; gap: 24px; }
@@ -11160,7 +11121,7 @@ h2.landing-connectors-eyebrow {
     top: 0;
     height: 100svh;
     box-sizing: border-box;
-    padding-top: 52px; /* fixed nav */
+    padding-top: var(--landing-nav-height); /* fixed nav */
     display: flex;
     align-items: center;
     overflow: hidden;
@@ -11180,15 +11141,17 @@ h2.landing-connectors-eyebrow {
 @media (min-width: 961px) {
   .cs {
     /* Keep the 743:568 preview in proportion while reserving room for the nav and heading. */
-    --u: min(.9px, 90cqi / 1440, max(312px, 100svh - 168px) / 660);
+    --u: min(1.25px, 90cqi / 1440, max(312px, 100svh - 168px) / 660);
+    max-width: none;
     width: calc(1440 * var(--u));
     min-height: 0;
     padding-block: 32px;
   }
   .cs .cs-head { gap: min(1.4svh, 14px); }
-  .cs .cs-sub { max-width: 610px; }
+  .cs .cs-sub { max-width: max(610px, 677 * var(--u)); }
   .cs .cs-body { margin-top: min(4svh, 56px); }
   .cs .cs-step-desc { max-width: 100%; }
+  .cs .cs-step-num { font-size: max(14px, 15 * var(--u)); }
   .cs .cs-rail { left: min(80 * var(--u), 192 * var(--u) - 84px); }
   .cs:not(.is-pinned) .cs-body { height: auto; padding-top: calc(568 * var(--u)); }
   .cs:not(.is-pinned) :is(.cs-text, .cs-rail) { top: calc(284 * var(--u)); }

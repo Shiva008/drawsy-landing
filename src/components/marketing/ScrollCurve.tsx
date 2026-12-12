@@ -117,22 +117,30 @@ const landmarks = positions(desktopStory, "");
 
 export function ScrollCurve({ children }: { children: ReactNode }) {
   const [mobileStory, setMobileStory] = useState<Story | null>(null);
+  const [gutter, setGutter] = useState(0);
   const trackRef = useRef<HTMLDivElement>(null);
   const desktopRef = useRef<SVGSVGElement>(null);
   const mobileRef = useRef<SVGSVGElement>(null);
 
   useLayoutEffect(() => {
     const track = trackRef.current;
-    if (!track) return;
+    const section = track?.parentElement;
+    if (!track || !section) return;
     const measure = () => {
       if (mobileRef.current?.clientWidth) {
         setMobileStory(measureStory(track));
       } else {
+        // The artwork stays centered. Extend its horizontal ends in SVG units
+        // through the gutters, even when only the outer section resizes.
+        const width = track.getBoundingClientRect().width;
+        const margin = (section.getBoundingClientRect().width - width) / 2;
+        setGutter(width ? Math.max(0, margin * desktopStory.width / width) : 0);
         setMobileStory(null);
       }
     };
     measure();
     const observer = new ResizeObserver(measure);
+    observer.observe(section);
     observer.observe(track);
     track.querySelectorAll(`.${styles.copy}`).forEach(el => observer.observe(el));
     return () => observer.disconnect();
@@ -230,7 +238,7 @@ export function ScrollCurve({ children }: { children: ReactNode }) {
 
   return (
     <div ref={trackRef} id="scroll-curve" className={styles.track} style={layout as CSSProperties}>
-      <CurvePath svgRef={desktopRef} className={styles.desktopPath} story={desktopStory} />
+      <CurvePath svgRef={desktopRef} className={styles.desktopPath} story={desktopStory} gutter={gutter} />
       <CurvePath svgRef={mobileRef} className={styles.mobilePath} story={mobileStory ?? desktopStory} />
       <span className={styles.entry} aria-hidden="true" />
       {children}
@@ -239,17 +247,16 @@ export function ScrollCurve({ children }: { children: ReactNode }) {
         alt=""
         width={120}
         height={120}
-        loading="eager"
         className={styles.pen}
       />
       <CurveEyes />
       <span className={styles.emoji} aria-hidden="true">
         <Image
-          src="/assets/curve-emoji.png"
+          src="/assets/curve-emoji.webp"
           alt=""
-          width={612}
-          height={612}
-          unoptimized
+          width={270}
+          height={270}
+          sizes="(max-width: 767px) clamp(54px, 13vw, 86px), min(11vw, 141px)"
         />
       </span>
     </div>
@@ -279,13 +286,20 @@ function CurvePath({
   svgRef,
   className,
   story,
+  gutter = 0,
 }: {
   svgRef: Ref<SVGSVGElement>;
   className: string;
   story: Story;
+  gutter?: number;
 }) {
-  const bends = story.legs.map(({ bend, end }) => `${bend} ${end.join(" ")}`);
-  const lead = `M${story.start.join(" ")} L${story.pen.join(" ")}`;
+  const bends = story.legs.map(({ bend, end, checkpoint }) => {
+    // Continue the final Bézier along its horizontal tangent. The round cap
+    // stays outside the section throughout the completed state.
+    const tail = !checkpoint && story === desktopStory ? ` H${-gutter - story.stroke}` : "";
+    return `${bend} ${end.join(" ")}${tail}`;
+  });
+  const lead = `M${story.start[0] - gutter} ${story.start[1]} L${story.pen.join(" ")}`;
 
   return (
     <svg
@@ -307,7 +321,7 @@ function CurvePath({
           className={checkpoint ? styles.fill : `${styles.fill} ${styles.exit}`}
           d={`M${(story.legs[index - 1]?.end ?? story.pen).join(" ")} ${bends[index]}`}
           pathLength="1"
-          strokeDasharray="1 1"
+          strokeDasharray="1 2"
           strokeDashoffset="1"
         />
       ))}

@@ -11,7 +11,7 @@ export function AudienceIntroSection() {
       <div className="landing-audience-intro-scene">
         <div className="landing-audience-intro-copy">
           <h2 id="landing-audience-title" className="landing-audience-kicker">
-            Who is
+            Who is{" "}
             <br />
             <span className="landing-audience-kicker-brand">DrawsyAI</span>{" "}
             for?

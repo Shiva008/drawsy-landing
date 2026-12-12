@@ -84,11 +84,11 @@ export function CanDoSection() {
         box.style.removeProperty("pointer-events");
         box.style.removeProperty("--landing-cando-prompt-content-opacity");
         box.style.removeProperty("--landing-cando-origin-opacity");
-        box.setAttribute("aria-label", CANDO_PROMPT);
       }
       if (typedNode) typedNode.textContent = CANDO_PROMPT;
       promptText?.classList.remove("is-typing");
       send?.classList.remove("is-clicked");
+      send?.style.removeProperty("visibility");
       lastCount = CANDO_PROMPT.length;
       lastTyping = false;
       lastClick = false;
@@ -156,6 +156,7 @@ export function CanDoSection() {
       const promptOpacity = detached ? 1 - easeInCubic(exit) : 0;
       const promptVisible = promptOpacity > 0;
       const contentOpacity = easeOutCubic(segment(progress, 0.38, 0.47));
+      if (send) send.style.visibility = promptVisible && contentOpacity > 0.5 ? "visible" : "hidden";
       const originOpacity = 1 - easeOutCubic(segment(progress, 0.26, 0.4));
 
       section.classList.toggle("is-prompt-detached", detached);
@@ -187,11 +188,6 @@ export function CanDoSection() {
       if (count !== lastCount) {
         lastCount = count;
         if (typedNode) typedNode.textContent = CANDO_PROMPT.slice(0, count);
-        if (count >= CANDO_PROMPT.length * 0.95) {
-          box.setAttribute("aria-label", CANDO_PROMPT);
-        } else {
-          box.removeAttribute("aria-label");
-        }
       }
 
       const typing = typeT > 0.02 && typeT < 0.98 && count < CANDO_PROMPT.length;
@@ -246,7 +242,7 @@ export function CanDoSection() {
           <h2 id="landing-cando-title" className="landing-cando-title">
             <span className="landing-cando-line">
               <span className="landing-cando-accent">And,</span>{" "}
-              <span className="landing-cando-text">What can you actually</span>
+              <span className="landing-cando-text">What can you actually</span>{" "}
             </span>
             <span className="landing-cando-line">
               <span className="landing-cando-text">do with</span>
@@ -256,7 +252,7 @@ export function CanDoSection() {
                 </span>
               </span>
               {" "}
-              <span className="landing-cando-text">drawsy?</span>
+              <span className="landing-cando-text">Drawsy?</span>
             </span>
           </h2>
 

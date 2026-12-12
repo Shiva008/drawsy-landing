@@ -114,6 +114,8 @@ export function HeroFloatingFrames() {
                 src={shot.src}
                 alt=""
                 fill
+                loading={shot.id === "g9" ? "eager" : "lazy"}
+                fetchPriority={shot.id === "g9" ? "high" : "auto"}
                 sizes={shot.id === "g12" || shot.id === "g13" ? "(max-width: 1099px) min(30vw, 210px), 136px" : "(max-width: 1099px) min(30vw, 210px), 256px"}
               />
             </span>

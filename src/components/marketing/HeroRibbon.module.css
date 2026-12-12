@@ -23,6 +23,7 @@
 }
 
 .lettering {
+  display: none;
   fill: #fff;
   font-family: var(--font-display);
   font-size: 52px;
@@ -31,33 +32,12 @@
   clip-path: inset(0 0 0 100%) view-box;
 }
 
+.lettering[data-visible] {
+  display: inline;
+}
+
 .separator {
   fill-opacity: 0.35;
-}
-
-.pause {
-  position: absolute;
-  inset-inline-end: clamp(12px, 2vw, 32px);
-  inset-block-end: 10px;
-  z-index: 1;
-  padding: 6px 12px;
-  min-height: 44px;
-  border: 1px solid currentColor;
-  border-radius: 999px;
-  background: var(--background);
-  color: var(--foreground);
-  font: 600 12px var(--font-display);
-  cursor: pointer;
-}
-
-.art:not([data-started]) + .pause {
-  visibility: hidden;
-}
-
-@media (hover: hover) {
-  .ribbon:not(:hover) .pause:not(:focus-visible) {
-    opacity: 0;
-  }
 }
 
 .messages {
@@ -71,11 +51,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .art { display: none; }
-
-
-  .pause {
-    display: none;
-  }
 
   .messages {
     position: static;

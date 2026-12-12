@@ -46,7 +46,7 @@ export function cardGrowProgress(top: number, viewHeight: number) {
 }
 
 export function AudienceSection() {
-  const cascadeRef = useRef<HTMLDivElement>(null);
+  const cascadeRef = useRef<HTMLUListElement>(null);
 
   useLayoutEffect(() => {
     const cascade = cascadeRef.current;
@@ -71,7 +71,6 @@ export function AudienceSection() {
         if (value === lastProgress[index]) return;
         lastProgress[index] = value;
         card.style.transform = `scale(${(0.78 + 0.22 * value).toFixed(3)})`;
-        card.style.opacity = (0.7 + 0.3 * value).toFixed(3);
       });
     };
     const requestPaint = () => {
@@ -91,7 +90,6 @@ export function AudienceSection() {
       cascade.classList.remove("is-scrub");
       cards.forEach((card) => {
         card.style.removeProperty("transform");
-        card.style.removeProperty("opacity");
       });
     };
   }, []);
@@ -99,22 +97,20 @@ export function AudienceSection() {
   return (
     <section className="landing-audience" aria-label="Use case cards">
       <div className="landing-audience-cascade-viewport">
-        <div
+        <ul
           ref={cascadeRef}
           className="landing-audience-cascade"
-          role="list"
         >
           {CARDS.map((card) => (
-            <article
+            <li
               key={card.id}
               className={`landing-audience-cascade-card tone-${card.tone} ${card.place}`}
-              role="listitem"
             >
               <h3 className="landing-audience-cascade-title">{card.title}</h3>
               <p className="landing-audience-cascade-body">{card.body}</p>
-            </article>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

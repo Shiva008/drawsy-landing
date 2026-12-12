@@ -24,6 +24,7 @@
 
 .desktopPath {
   aspect-ratio: 1440 / 2013;
+  overflow: visible;
 }
 
 .entry {
@@ -41,30 +42,6 @@
 
 @media (width > 1296px) {
   .track { width: 1296px; }
-  .track::after {
-    content: "";
-    position: absolute;
-    right: 100%;
-    bottom: calc(100% * 157 / 2205);
-    width: 50vw;
-    height: calc(45px * 2013 / 2205);
-    transform: translateY(50%);
-    background: var(--curve-orange);
-    opacity: .2;
-    transition: opacity .2s .64s;
-  }
-  .track[data-orion-reached]::after { opacity: 1; }
-  .track::before {
-    position: absolute;
-    top: var(--pen-y);
-    left: 0;
-    width: 50vw;
-    height: calc(45px * 2013 / 2205);
-    background: color-mix(in srgb, var(--curve-orange) 20%, transparent);
-    transform: translate(-100%, -50%);
-    pointer-events: none;
-    content: "";
-  }
 
   .entry {
     --entry-gutter: calc((100vw - 1296px) / 2);
@@ -420,7 +397,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .track::after { opacity: 1; transition: none; }
   .entry {
     --entry-progress: 1;
   }

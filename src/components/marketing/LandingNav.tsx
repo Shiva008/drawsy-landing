@@ -147,14 +147,14 @@ export function LandingNav() {
       </svg>
 
       <div className="landing-nav-inner">
-        <Link href="/" className="landing-nav-logo" aria-label={brand.name}>
+        <Link href="/" className="landing-nav-logo" aria-label={`${brand.wordmark} home`}>
           <Image
             src="/assets/drawsy-mark.svg"
             alt=""
             width={32}
             height={32}
             className="landing-nav-logo-mark"
-            priority
+            loading="eager"
           />
           <span className="landing-nav-logo-text">{brand.wordmark}</span>
         </Link>

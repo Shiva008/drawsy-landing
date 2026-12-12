@@ -1,6 +1,6 @@
 import { CtaSection } from "@/components/marketing/CtaSection";
 import { FooterSection } from "@/components/marketing/FooterSection";
-import { AuthNavbar } from "@/components/auth/AuthNavbar";
+import { LandingNav } from "@/components/marketing/LandingNav";
 
 type PricingShellProps = {
   children: React.ReactNode;
@@ -9,7 +9,7 @@ type PricingShellProps = {
 export function PricingShell({ children }: PricingShellProps) {
   return (
     <div className="pricing-page">
-      <AuthNavbar />
+      <LandingNav />
       <main className="pricing-main">
         {children}
         <CtaSection />

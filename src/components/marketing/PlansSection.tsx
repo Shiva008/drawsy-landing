@@ -34,7 +34,7 @@ export function PlanPicker({ period, setPeriod, proAction }: PlanPickerProps) {
           alt=""
           width={1088}
           height={1336}
-          sizes="(max-width: 1440px) 19vw, 272px"
+          sizes="min(19vw, 520px)"
           className="landing-plans-cloud landing-plans-cloud-left"
         />
         <Image
@@ -42,7 +42,7 @@ export function PlanPicker({ period, setPeriod, proAction }: PlanPickerProps) {
           alt=""
           width={1088}
           height={1336}
-          sizes="(max-width: 1440px) 23vw, 332px"
+          sizes="min(23vw, 560px)"
           className="landing-plans-cloud landing-plans-cloud-right"
         />
         <div className="landing-plans-stack">
@@ -106,7 +106,7 @@ export function PlanPicker({ period, setPeriod, proAction }: PlanPickerProps) {
                 <article className="landing-plans-card" key={plan.id}>
                   <div className="landing-plans-panel">
                     <PlanHeading className={`landing-plans-name${paid ? " landing-plans-name-accent" : ""}`}>
-                      {plan.name}
+                      {plan.name}{" "}
                       {action?.current && <span className="plan-workspace-label">Current</span>}
                       {plan.badge && <span className="plan-workspace-label">{plan.badge}</span>}
                     </PlanHeading>

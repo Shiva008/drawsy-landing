@@ -1,13 +1,14 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { getSmoothScroller } from "@/components/motion/SmoothScroll";
 
 const SPLASH_SRC = "/assets/logo-intro-liquid-v2.svg";
 const LOAD_TIMEOUT_MS = 2000;
-// The SVG starts its final reveal at 2.78s and runs it for 0.72s.
-const PLAYBACK_MS = 3500;
+// The SVG starts its final reveal at 1.39s and runs it for 0.36s.
+const PLAYBACK_MS = 1750;
 
 export function SiteIntro() {
   const pathname = usePathname();
@@ -37,8 +38,8 @@ function IntroOverlay() {
     }
 
     const scroller = getSmoothScroller();
-    const logo = new window.Image();
-    logo.alt = "";
+    const logo = overlay.querySelector("img");
+    if (!logo) return;
     let timer: number;
     let finished = false;
 
@@ -46,15 +47,16 @@ function IntroOverlay() {
       if (finished) return;
       finished = true;
       window.clearTimeout(timer);
-      logo.onload = null;
-      logo.onerror = null;
-      logo.remove();
+      logo.removeEventListener("load", onLoad);
+      logo.removeEventListener("error", finish);
       overlay.removeAttribute("data-playing");
       overlay.removeAttribute("data-pending");
       root.classList.remove("is-site-intro");
       scroller?.start();
       motion.removeEventListener("change", onMotionChange);
       window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("wheel", finish);
+      window.removeEventListener("pointerdown", finish);
       document.removeEventListener("focusin", finish);
       window.dispatchEvent(new Event("site-intro-done"));
     };
@@ -70,26 +72,37 @@ function IntroOverlay() {
     scroller?.stop();
     motion.addEventListener("change", onMotionChange);
     window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("wheel", finish, { passive: true });
+    window.addEventListener("pointerdown", finish);
     document.addEventListener("focusin", finish);
 
-    timer = window.setTimeout(finish, LOAD_TIMEOUT_MS);
-    logo.onload = () => {
+    function onLoad() {
+      if (!overlay || !logo || finished) return;
       window.clearTimeout(timer);
       overlay.setAttribute("data-playing", "");
-      timer = window.setTimeout(finish, PLAYBACK_MS);
-    };
-    logo.onerror = finish;
-    overlay.append(logo);
-    logo.src = SPLASH_SRC;
+      // The server-rendered SVG may already have started before hydration.
+      const resource = performance.getEntriesByName(logo.currentSrc, "resource")[0];
+      const elapsed = resource ? performance.now() - resource.startTime - resource.duration : 0;
+      timer = window.setTimeout(finish, Math.max(0, PLAYBACK_MS - elapsed));
+    }
+    if (logo.complete) {
+      if (logo.naturalWidth) onLoad();
+      else finish();
+    } else {
+      timer = window.setTimeout(finish, LOAD_TIMEOUT_MS);
+      logo.addEventListener("load", onLoad);
+      logo.addEventListener("error", finish);
+    }
 
     return finish;
   }, []);
 
   return (
     <>
-      <link rel="preload" as="image" href={SPLASH_SRC} media="(prefers-reduced-motion: no-preference)" />
       <noscript><style>{`.site-intro { display: none !important; } html, body { overflow: auto !important; }`}</style></noscript>
-      <div ref={overlayRef} className="site-intro" data-pending="" aria-hidden="true" />
+      <div ref={overlayRef} className="site-intro" data-pending="" aria-hidden="true">
+        <Image src={SPLASH_SRC} alt="" width={1085} height={1085} unoptimized loading="eager" />
+      </div>
     </>
   );
 }

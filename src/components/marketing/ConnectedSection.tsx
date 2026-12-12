@@ -139,7 +139,7 @@ export function ConnectedSection() {
         <div className="landing-connected-frame">
           <h2 id="landing-connected-title" className="landing-connected-title">
             Everything{" "}
-            <span className="landing-cando-accent">connected.</span>
+            <span className="landing-cando-accent">connected.</span>{" "}
             <br />
             Everything in{" "}
             <span className="landing-cando-accent">context.</span>

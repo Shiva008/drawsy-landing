@@ -2,7 +2,7 @@
 
 import { PlanPicker } from "@/components/marketing/PlansSection";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { siteConfig } from "@/config/site";
 import {
   isProEntitlement,
@@ -148,26 +148,36 @@ function proSubtitle(entitlement: BillingEntitlementState, billing: BillingPerio
     : "You already have Pro.";
 }
 
-function PricingViewInner() {
+// Only the optional checkout cadence needs the query string. The public
+// plan grid and comparison must be present in the prerendered HTML.
+function BillingQuery({ onChange }: { onChange: (period: BillingPeriod) => void }) {
+  const cadence = useSearchParams().get("cadence");
+  useEffect(() => {
+    onChange(cadence === "annual" ? "yearly" : "monthly");
+  }, [cadence, onChange]);
+  return null;
+}
+
+export function PricingView() {
   const router = useRouter();
   const pathname = usePathname();
-  const searchParams = useSearchParams();
-  const [billing, setBilling] = useState<BillingPeriod>(() =>
-    searchParams.get("cadence") === "annual" ? "yearly" : "monthly",
-  );
+  const [billing, setBilling] = useState<BillingPeriod>("monthly");
   const entitlement = useBillingEntitlement();
   const proAction = proCta(entitlement, billing);
 
   const setBillingPeriod = (next: BillingPeriod) => {
     setBilling(next);
-    if (searchParams.get("billing") !== "ready") return;
-    const params = new URLSearchParams(searchParams.toString());
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("billing") !== "ready") return;
     params.set("cadence", next === "monthly" ? "monthly" : "annual");
     router.replace(`${pathname}?${params.toString()}`, { scroll: false });
   };
 
   return (
     <>
+      <Suspense fallback={null}>
+        <BillingQuery onChange={setBilling} />
+      </Suspense>
       <PlanPicker
         period={billing}
         setPeriod={setBillingPeriod}
@@ -204,6 +214,7 @@ function PricingViewInner() {
         <p className="pricing-swipe">Swipe to compare all plans →</p>
         <div className="pricing-table-wrap" tabIndex={0} role="region" aria-label="Plan comparison">
           <table className="pricing-table">
+            <caption className="sr-only">Compare Drawsy AI plan features</caption>
             <thead>
               <tr>
                 <th scope="col">Features</th>
@@ -236,13 +247,5 @@ function PricingViewInner() {
         </a>
       </section>
     </>
-  );
-}
-
-export function PricingView() {
-  return (
-    <Suspense fallback={<p className="pricing-lead">Loading plans…</p>}>
-      <PricingViewInner />
-    </Suspense>
   );
 }

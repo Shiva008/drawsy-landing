@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef } from "react";
 import styles from "./HeroRibbon.module.css";
 
 const messages = [
@@ -26,9 +26,6 @@ export function HeroRibbon() {
   const letteringRef = useRef<SVGTextElement>(null);
   const textRef = useRef<SVGTextPathElement>(null);
   const cycleRef = useRef<SVGTSpanElement>(null);
-  const pausedRef = useRef(false);
-  const wakeRef = useRef<(() => void) | null>(null);
-  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
     const ribbon = ribbonRef.current;
@@ -51,17 +48,19 @@ export function HeroRibbon() {
     let progress = 0;
     let previousFrame: number | null = null;
     let visible = false;
-    let cycleLength = cycle.getComputedTextLength();
+    let cycleLength = 0;
     let travel = 0;
     let lastReveal = -1;
 
     const paintReveal = (reveal: number) => {
       if (reveal === lastReveal) return;
 
-      if ((reveal > 0.1) !== (lastReveal > 0.1)) {
-        ribbon.toggleAttribute("data-started", reveal > 0.1);
-      }
       band.setAttribute("stroke-dashoffset", String(reveal - 1));
+      // SVG text-on-path layout is expensive even behind a fully closed clip.
+      if (reveal === 0 || lastReveal <= 0) {
+        lettering.toggleAttribute("data-visible", reveal > 0);
+        if (reveal > 0) cycleLength = cycle.getComputedTextLength();
+      }
       const sample = reveal * sampleCount;
       const index = Math.min(sampleCount - 1, Math.floor(sample));
       const edge = revealEdges[index] +
@@ -82,14 +81,14 @@ export function HeroRibbon() {
       // Ease the rounded tip into view and let it settle off the left edge.
       paintReveal(progress * progress * (3 - 2 * progress));
 
-      if (progress > 0 && !pausedRef.current && cycleLength > 0 && previousFrame !== null) {
+      if (progress > 0 && cycleLength > 0 && previousFrame !== null) {
         const seconds = elapsed / 1000;
         travel = (travel + seconds * headlineSpeed) % cycleLength;
         text.setAttribute("startOffset", String(-travel));
       }
       previousFrame = now;
 
-      if (progress !== targetReveal || (progress > 0 && !pausedRef.current)) {
+      if (progress !== targetReveal || progress > 0) {
         frame = window.requestAnimationFrame(paint);
       } else {
         previousFrame = null;
@@ -105,19 +104,23 @@ export function HeroRibbon() {
         return;
       }
 
-      if (!cycleLength) cycleLength = cycle.getComputedTextLength();
-      // The whole ribbon can already fit behind the splash on a tall phone.
-      // Measure travel from the hero instead of starting a timer on intersection.
+      // Keep the scroll entrance on phones. On tall desktops reveal the part
+      // already visible below the height-limited hero after a zoom change.
       const top = ribbon.getBoundingClientRect().top;
       const viewport = window.innerHeight;
-      const entrance = Math.min(viewport, top + window.scrollY);
+      const entrance = window.innerWidth < 1100 ? Math.min(viewport, top + window.scrollY) : viewport;
       const distance = Math.max(1, Math.min(viewport * 0.42, entrance * 0.65, ribbon.clientHeight * 1.6));
       targetReveal = Math.min(1, Math.max(0, (entrance - top) / distance));
       if (frame === null) frame = window.requestAnimationFrame(paint);
     };
 
     const measureText = () => {
-      cycleLength = cycle.getComputedTextLength();
+      if (progress > 0) cycleLength = cycle.getComputedTextLength();
+    };
+
+    const resize = () => {
+      measureText();
+      syncAnimation();
     };
 
     const observer = new IntersectionObserver(([entry]) => {
@@ -129,30 +132,22 @@ export function HeroRibbon() {
       syncAnimation();
     });
     observer.observe(ribbon);
-    wakeRef.current = syncAnimation;
     window.addEventListener("scroll", syncAnimation, { passive: true });
-    window.addEventListener("resize", syncAnimation);
+    window.addEventListener("resize", resize);
     document.addEventListener("visibilitychange", syncAnimation);
     motion.addEventListener("change", syncAnimation);
     document.fonts.addEventListener("loadingdone", measureText);
 
     return () => {
       observer.disconnect();
-      wakeRef.current = null;
       window.removeEventListener("scroll", syncAnimation);
-      window.removeEventListener("resize", syncAnimation);
+      window.removeEventListener("resize", resize);
       document.removeEventListener("visibilitychange", syncAnimation);
       motion.removeEventListener("change", syncAnimation);
       document.fonts.removeEventListener("loadingdone", measureText);
       if (frame !== null) window.cancelAnimationFrame(frame);
     };
   }, []);
-
-  const toggleTicker = () => {
-    pausedRef.current = !pausedRef.current;
-    setPaused(pausedRef.current);
-    wakeRef.current?.();
-  };
 
   return (
     <div id="hero-ribbon" className={styles.ribbon}>
@@ -193,14 +188,6 @@ export function HeroRibbon() {
           </textPath>
         </text>
       </svg>
-      <button
-        type="button"
-        className={styles.pause}
-        aria-label={paused ? "Play headlines" : "Pause headlines"}
-        onClick={toggleTicker}
-      >
-        {paused ? "Play" : "Pause"}
-      </button>
     </div>
   );
 }

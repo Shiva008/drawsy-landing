@@ -11,7 +11,8 @@ const STEPS = [
     body: "Describe what you want to create in your own words. It can be a diagram, workflow, chart or anything you have in mind.",
     media: (
       <Image
-        src="/assets/walkthrough-duck.svg"
+        src="/assets/walkthrough-duck.webp"
+        sizes="(max-width: 520px) 80vw, 418px"
         alt=""
         width={418}
         height={300}
@@ -36,7 +37,7 @@ const STEPS = [
     media: (
       <Image
         src="/watchit_all_together.png"
-        alt=""
+        alt="A mind map generated from a prompt, with branches for technology, culture and sustainability"
         width={2829}
         height={1923}
         sizes="(max-width: 900px) calc(100vw - 64px), 480px"

@@ -64,7 +64,8 @@ export function ClaritySection() {
         </div>
         <div className={`${styles.card} ${styles.thirdCard}`}>
           <Image
-            src="/assets/curve-orion.svg"
+            src="/assets/curve-orion.webp"
+            sizes="(max-width: 767px) min(40vw, 208px), min(23vw, 288px)"
             alt="Diagram of the Orion constellation"
             width={289}
             height={340}

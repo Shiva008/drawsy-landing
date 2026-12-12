@@ -10,7 +10,7 @@ export function FooterSection() {
           alt=""
           width={1088}
           height={1336}
-          sizes="(max-width: 640px) 47vw, (max-width: 1440px) 35vw, 504px"
+          sizes="(max-width: 640px) 47vw, min(35vw, 19vw + 231px)"
           className="landing-footer-cloud landing-footer-cloud-left"
         />
         <Image
@@ -18,7 +18,7 @@ export function FooterSection() {
           alt=""
           width={1088}
           height={1336}
-          sizes="(max-width: 640px) 51vw, (max-width: 1440px) 40vw, 576px"
+          sizes="(max-width: 640px) 51vw, min(40vw, 21vw + 274px)"
           className="landing-footer-cloud landing-footer-cloud-right"
         />
         <Image
@@ -26,7 +26,7 @@ export function FooterSection() {
           alt=""
           width={3268}
           height={2408}
-          sizes="(max-width: 640px) 82vw, (max-width: 1440px) 57vw, 821px"
+          sizes="(max-width: 640px) 82vw, min(57vw, 26vw + 446px)"
           className="landing-footer-mascot"
         />
       </div>

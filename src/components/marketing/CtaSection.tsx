@@ -7,8 +7,8 @@ const CTA_LINKS = [
   { label: "Contact Us", href: `mailto:${siteConfig.email}` },
   { label: "Pricing", href: "/pricing" },
   { label: "Companion", href: "/companion" },
-  { label: "Terms & Conditions", href: "/terms" },
-  { label: "Privacy Policy", href: "/privacy" },
+  { label: "Terms of Service", href: `${siteConfig.url}/terms` },
+  { label: "Privacy Policy", href: `${siteConfig.url}/privacy` },
 ] as const;
 
 /** Frame 26 — 1360×445, links in Frame 137. */
