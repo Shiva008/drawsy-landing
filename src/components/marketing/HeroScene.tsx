@@ -25,12 +25,8 @@ export function HeroScene({ children }: HeroSceneProps) {
 
     // Start the stagger under the splash so the title is visible as it opens.
     // On a return visit or a skipped splash, start immediately.
-    const logo = document.querySelector<HTMLImageElement>(".site-intro[data-pending] img");
-    const image = logo && performance.getEntriesByName(logo.currentSrc, "resource")[0];
-    const elapsed = image ? performance.now() - image.startTime - image.duration : 0;
-    const delay = logo ? Math.max(0, 800 - elapsed) : 0;
-    if (!delay) play();
-    const timer = delay ? window.setTimeout(play, delay) : undefined;
+    const pending = document.querySelector(".site-intro[data-pending]");
+    const timer = window.setTimeout(play, pending ? 800 : 0);
     window.addEventListener("site-intro-done", play, { once: true });
 
     return () => {

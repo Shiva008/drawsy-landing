@@ -4,7 +4,7 @@ import { useSyncExternalStore } from "react";
 import {
   detectCompanionOs,
   type CompanionOsId,
-} from "@/lib/companion/downloads";
+} from "@/lib/companion/detectOs";
 
 const subscribe = () => () => {};
 

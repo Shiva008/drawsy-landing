@@ -8368,6 +8368,18 @@ h2.landing-connectors-eyebrow {
   overflow: hidden;
 }
 
+.ci-inner .landing-companion-cli-optional {
+  margin-top: clamp(16px, 2vw, 28px);
+}
+.ci-inner .landing-companion-cli-optional .landing-companion-terminal-code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.ci-inner .landing-companion-cli-optional :is(.landing-companion-terminal-bar, .landing-companion-os-pills) {
+  flex-wrap: wrap;
+}
+.ci-inner .landing-companion-cli-optional button { min-height: 44px; }
+
 .landing-companion-cli-optional-summary {
   display: flex;
   align-items: center;

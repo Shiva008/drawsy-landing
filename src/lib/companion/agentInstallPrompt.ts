@@ -1,23 +1,21 @@
 import { siteConfig } from "@/config/site";
-import { companionRelease } from "@/lib/companion/downloads";
+import { companionRelease, companionOsLabels, type InstallOs } from "./downloads";
 
-/** Full handoff for Cursor, Claude Code, Codex, ChatGPT, etc. */
-export function buildCompanionAgentInstallPrompt(): string {
-  const storeUrl = companionRelease.storeUrl;
-  const installScript = companionRelease.installScriptUrl;
-  const canvasUrl = siteConfig.appUrl;
+/** Keep the platform and installer identical to the selected terminal tab. */
+export function buildCompanionAgentInstallPrompt(os: InstallOs, command: string) {
+  const platform = os === "macos" ? "Apple Silicon macOS" : companionOsLabels[os] + " x64";
+  return `Install Drawsy Companion on this computer so Drawsy can connect to the local coding tools I already use. Complete the setup and verify the result.
 
-  return `Install Drawsy Companion on this computer so Drawsy can connect to the Codex or OpenCode I already use. Complete the setup and verify what actually happened; do not only give me instructions.
+- Confirm that this is my own ${platform} desktop. If the OS or processor does not match, or this is a remote machine, container, or CI environment, stop and explain. Never bypass security warnings or confirmations.
+- Check whether Companion is already running at http://127.0.0.1:3031/health. The desktop app and CLI share one connection. Do not run both, replace an existing installation, or stop an unknown process. If already running, report its status and skip installation.
+- For the desktop app, use my local ${os === "windows" ? "PowerShell or Command Prompt" : "terminal"} and run:
+${command}
+${os === "windows"
+  ? "If winget fails, open " + companionRelease.storeUrl + " and let me complete the Store prompts. Do not use unsigned downloads unless I explicitly request them."
+  : "The installer checks the selected release against SHA256SUMS. Stop if verification fails."}
+- Do not install, update, sign in to, or change any coding tool. Preserve existing logins and do not read secrets.
+- Only if I explicitly request a windowless service, use the CLI instead. Require existing Node.js 22+ and npm, pnpm or Bun. Check CLI status first. Only update a confirmed CLI service with my permission, after disabling its sign-in startup and stopping it. Install @drawsy/companion@latest globally with --ignore-scripts, then run drawsy-companion setup (on Windows use npm.cmd, pnpm.cmd or bun and drawsy-companion.cmd).
+- For desktop, verify the app opened and /health on 127.0.0.1:3031 reports ok=true. For CLI, verify drawsy-companion status reports running and startup enabled. Report each local tool's availability exactly as Companion reports it. Detection alone does not prove runtime compatibility.
 
-- Use this computer's terminal. If this is a remote machine, container, or CI environment, stop and tell me Companion must run on my own computer.
-- Prefer the desktop app; it does not need Node.js, npm, administrator access, or sudo. On 64-bit Windows, run "winget install --id 9PD4MGJ9BW4F --source msstore" from Command Prompt or PowerShell. This installs from the official Microsoft Store listing at ${storeUrl}. If winget cannot install it, open that Store link and let me finish any Store sign-in or confirmation.
-- On Apple Silicon macOS or x64 Linux, run in Terminal: "curl -fsSL ${installScript} | sh". This downloads the latest stable GitHub release, checks its SHA-256 checksum, installs for my account, and opens the app.
-- Do not use the unsigned Windows GitHub EXE or ZIP unless I specifically ask for that alternate. Never bypass a security warning or Store confirmation.
-- If this computer or processor is unsupported, stop and name it.
-- Do not install, update, sign in to, or change Codex or OpenCode. Do not change their existing login or read secrets.
-- The desktop app and terminal CLI use the same local connection. Do not start the CLI alongside the desktop app. Never stop the desktop app or an unknown process to make installation work. If another Companion is using the connection, leave it alone and report the conflict.
-- Only use the terminal CLI if I specifically ask for a windowless background service. It needs Node.js 22 or later and an already-installed npm, pnpm, or Bun. Do not install Node.js or another package manager. First check CLI status; only stop/update a confirmed CLI service, and disable its sign-in startup before updating. If the desktop app or another Companion is using the connection, do not stop it or continue. Install @drawsy/companion globally with the package manager already present, skip package scripts, then run drawsy-companion setup (on Windows use npm.cmd/pnpm.cmd/bun and drawsy-companion.cmd).
-- For the desktop app, verify it opened and http://127.0.0.1:3031/health reports ok=true. For the CLI, verify drawsy-companion status reports running and sign-in startup enabled. Read Codex/OpenCode status from the Companion window or CLI and report it exactly. If a check cannot be made, say so; do not claim success without evidence.
-
-Keep your final report short: say whether installation completed, the installed version if you could verify it, the local connection check, and Codex/OpenCode availability exactly as Companion reports it. If it completed, tell me to visit ${canvasUrl}, sign in, open a canvas, and start AI chat. If it did not, name the blocker and the next step.`;
+Report installation status, verified version, local connection and available tools. If a check was unavailable, say so. On success, direct me to ${siteConfig.appUrl} to sign in, open a canvas and start AI chat. Otherwise explain the blocker and next step.`;
 }

@@ -1,5 +1,5 @@
 export type CompanionOsId = "macos" | "windows" | "linux" | "unknown";
-export type CompanionCpuArch = "arm" | "x86" | "unknown";
+export type CompanionCpuArch = "arm" | "x86" | "32bit" | "unknown";
 
 type NavigatorUADataLike = {
   mobile?: boolean;
@@ -106,7 +106,7 @@ export function detectCompanionOs(userAgent = ""): CompanionOsId {
 function mapArchitecture(raw: string | undefined): CompanionCpuArch {
   const value = (raw || "").toLowerCase();
   if (!value) return "unknown";
-  if (value === "arm" || value.startsWith("arm")) return "arm";
+  if (value.startsWith("arm") || value === "aarch64") return "arm";
   if (value === "x86" || value === "x86_64" || value.includes("x86")) {
     return "x86";
   }
@@ -126,6 +126,7 @@ export async function detectCompanionArchitecture(): Promise<CompanionCpuArch> {
       "bitness",
       "platform",
     ]);
+    if (hints.bitness === "32") return "32bit";
     return mapArchitecture(hints.architecture);
   } catch {
     return "unknown";

@@ -7,7 +7,7 @@ import {
   companionDesktopSurface,
   companionOsLabels,
   companionRelease,
-  desktopInstallCommands,
+  desktopCommand,
   type InstallOs,
 } from "@/lib/companion/downloads";
 import { companionDownload } from "@/lib/companion/content";
@@ -16,6 +16,8 @@ import { useCompanionOsSelection } from "@/lib/companion/CompanionOsProvider";
 import { useCompanionRelease } from "@/lib/companion/useCompanionRelease";
 import { useCompanionArchitecture } from "@/lib/companion/useCompanionArchitecture";
 import { CompanionTerminalBlock } from "@/components/companion/CompanionTerminalBlock";
+import type { PlatformBuild } from "@/lib/companion/githubRelease";
+import { CompanionNodeCliOptional } from "./CompanionNodeCliOptional";
 
 /** Desktop-43 "3 ways to Install" section: tabs + card, buttons follow the visitor's OS. */
 
@@ -26,83 +28,44 @@ const tabs = [
 ] as const;
 type TabId = (typeof tabs)[number]["id"];
 
-function DirectDownload({ os, autoDetected }: { os: InstallOs; autoDetected: boolean }) {
-  const release = useCompanionRelease();
-  const detectedArch = useCompanionArchitecture();
-  // This computer's chip only means something when the visitor is on that OS.
-  const arch = autoDetected ? detectedArch : null;
+function DirectDownload({ os, build }: { os: InstallOs; build?: PlatformBuild | null }) {
   const surface = companionDesktopSurface[os];
-  const version = release ? `v${release.version}` : "latest";
-  const chip = arch === "x86" ? "Intel" : "Apple Silicon";
-
-  let secondary: { href: string; label: string } | null = null;
-  let alt: { href: string; label: string } | null = null;
-  if (os === "macos") {
-    secondary = {
-      href: release?.macDmgUrl ?? companionRelease.releasesUrl,
-      label: `Download ${version} · ${chip} (DMG)`,
-    };
-    alt = {
-      href: release?.macZipUrl ?? companionRelease.releasesUrl,
-      label: `Zip for ${chip}`,
-    };
-  } else if (os === "windows") {
-    secondary = {
-      href: release?.windowsExeUrl ?? companionRelease.releasesUrl,
-      label: `Download ${version} (EXE)`,
-    };
-    alt = { href: companionRelease.releasesUrl, label: "All Windows files on GitHub" };
-  } else {
-    secondary = {
-      href: release?.linuxAppImageUrl ?? companionRelease.releasesUrl,
-      label: `Download ${version} (AppImage)`,
-    };
-    alt = {
-      href: release?.linuxDebUrl ?? companionRelease.releasesUrl,
-      label: "Debian / Ubuntu (.deb)",
-    };
-  }
-
+  const windows = os === "windows";
+  const format = os === "macos" ? "Apple Silicon (DMG)" : windows ? "EXE" : "AppImage";
+  const alternate = os === "linux" ? "Debian / Ubuntu (.deb)" : os === "macos" ? "Apple Silicon ZIP" : "Windows ZIP";
   return (
     <>
       <h3 className="ci-title">{surface.description}</h3>
       <div className="ci-actions">
-        <a
-          href={surface.primaryHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="ci-btn ci-btn--primary"
-        >
+        <a href={windows ? companionRelease.storeUrl : build?.page} target="_blank"
+          rel="noopener noreferrer" className="ci-btn ci-btn--primary">
           {surface.primaryCta}
         </a>
-        <a
-          href={secondary.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="ci-btn ci-btn--outline"
-        >
-          {secondary.label}
-        </a>
-        <a href={alt.href} target="_blank" rel="noopener noreferrer" className="ci-link">
-          {alt.label}
-        </a>
+        {build && <a href={build.installer} target="_blank" rel="noopener noreferrer" className="ci-btn ci-btn--outline">
+          Download v{build.version} · {format}
+        </a>}
+        {build?.alternate && <a href={build.alternate} target="_blank" rel="noopener noreferrer" className="ci-link">
+          {alternate}
+        </a>}
       </div>
-      {os === "macos" && arch === "x86" ? (
-        <p className="ci-note">
-          Current GitHub builds are Apple Silicon. On Intel, use the Terminal Method.
-        </p>
-      ) : null}
-      {os === "windows" ? <p className="ci-note">{companionDownload.windowsDirectHint}</p> : null}
+      {windows && <p className="ci-note">{build ? companionDownload.windowsDirectHint :
+        "Use Microsoft Store while direct downloads are unavailable."}</p>}
     </>
   );
 }
 
 export function CompanionInstallTabs() {
-  const { selectedOs, isAutoDetected, selectOs } = useCompanionOsSelection();
+  const { selectedOs, detected, isAutoDetected, selectOs } = useCompanionOsSelection();
   const [tab, setTab] = useState<TabId>("direct");
   const [copyStatus, setCopyStatus] = useState<string | null>(null);
   const active = tabs.find((t) => t.id === tab)!;
   const osName = selectedOs ? companionOsLabels[selectedOs] : null;
+  const release = useCompanionRelease();
+  const architecture = useCompanionArchitecture();
+  const arch = detected === selectedOs ? architecture : "unknown";
+  const build = selectedOs && release?.platforms[selectedOs];
+  const command = selectedOs && desktopCommand(selectedOs, build?.version);
+  const unsupported = arch === "32bit" || (selectedOs === "macos" ? arch === "x86" : arch === "arm");
 
   async function copy(key: string, value: string) {
     try {
@@ -210,15 +173,28 @@ export function CompanionInstallTabs() {
                     ))}
                   </noscript>
                 </>
+              ) : unsupported ? (
+                <>
+                  <h3 className="ci-title">{selectedOs === "macos" ? "The Mac app requires Apple Silicon." :
+                    "The " + osName + " desktop app requires an x64 computer."}</h3>
+                  <p className="ci-note">This processor isn’t supported by the desktop installer. Choose another computer above.</p>
+                </>
+              ) : !command ? (
+                <div role="status">
+                  <h3 className="ci-title">{release === undefined ? "Checking downloads…" :
+                    "We couldn’t verify a " + osName + " installer."}</h3>
+                  {release !== undefined && <a className="ci-link" href={companionRelease.releasesUrl}
+                    target="_blank" rel="noopener noreferrer">Check releases on GitHub</a>}
+                </div>
               ) : tab === "direct" ? (
-                <DirectDownload os={selectedOs} autoDetected={isAutoDetected} />
+                <DirectDownload os={selectedOs} build={build} />
               ) : tab === "terminal" ? (
                 <>
                   <h3 className="ci-title">One command in your terminal, and Companion installs itself.</h3>
                   <CompanionTerminalBlock
-                    shellLabel={selectedOs === "windows" ? "PowerShell / Command Prompt" : "Terminal"}
-                    command={desktopInstallCommands[selectedOs]}
-                    copyKey="native"
+                    shellLabel={selectedOs === "windows" ? "PowerShell / Command Prompt" : selectedOs === "macos" ? "Terminal · Apple Silicon" : "Terminal · Linux x64"}
+                    command={command}
+                    copyKey={selectedOs}
                     copyStatus={copyStatus}
                     onCopy={(k, v) => void copy(k, v)}
                   />
@@ -229,8 +205,8 @@ export function CompanionInstallTabs() {
                   <h3 className="ci-title">Paste one prompt and your AI agent installs it for you.</h3>
                   <CompanionTerminalBlock
                     shellLabel={companionDownload.agentPromptBarLabel}
-                    command={buildCompanionAgentInstallPrompt()}
-                    copyKey="agent"
+                    command={buildCompanionAgentInstallPrompt(selectedOs, command)}
+                    copyKey={"agent-" + selectedOs}
                     copyStatus={copyStatus}
                     onCopy={(k, v) => void copy(k, v)}
                     copyLabels={{
@@ -264,6 +240,9 @@ export function CompanionInstallTabs() {
           </div>
         </div>
 
+        <div className="landing-companion-install-more">
+          <CompanionNodeCliOptional />
+        </div>
         <p className="sr-only" aria-live="polite">
           {copyStatus?.endsWith("-ok") ? "Copied to clipboard" : copyStatus?.endsWith("-fail") ? "Could not copy" : ""}
         </p>

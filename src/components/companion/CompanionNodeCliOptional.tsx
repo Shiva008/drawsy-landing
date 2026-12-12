@@ -90,15 +90,15 @@ export function CompanionNodeCliOptional() {
                     : `Terminal · ${packageManager}`
                 }
                 command={cliCommand}
-                copyKey="cli"
+                copyKey={selectedOs + packageManager}
                 copyStatus={copyStatus}
                 onCopy={(key, value) => void copy(key, value)}
               />
             ) : null}
             {selectedOs ? (
               <p className="landing-companion-cli-os-note">
-                Uses the same {companionOsLabels[selectedOs]} system selected
-                above.
+                On {companionOsLabels[selectedOs]}, check the service with{" "}
+                <code>{selectedOs === "windows" ? "drawsy-companion.cmd" : "drawsy-companion"} status</code>.
               </p>
             ) : null}
           </>
