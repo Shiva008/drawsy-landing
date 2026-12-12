@@ -4,12 +4,12 @@ import { useLayoutEffect, useRef } from "react";
 import Image from "next/image";
 import { AloneLead } from "@/components/marketing/AloneLead";
 
-// Percentage positions within the drawing area, excluding the AI sidebar.
+// Arrow tips in the original 2824 × 1680 image, independent of the label size.
 const CURSORS = [
-  { name: "Adarsh", left: 35, top: 12, flip: false, color: "#c74b09" },
-  { name: "Anshul", left: 64, top: 62, flip: false, color: "#235dcc" },
-  { name: "Malika", left: 8, top: 25, flip: true, color: "#00843b" },
-  { name: "Shivam", left: 12, top: 65, flip: true, color: "#ad185d" },
+  { name: "Adarsh", x: 1520, y: 270, flip: false, from: "#f17634", to: "#f5a275" },
+  { name: "Ansh", x: 1220, y: 1266, flip: false, from: "#3670e2", to: "#6390e8" },
+  { name: "Malika", x: 846, y: 665, flip: true, from: "#00a835", to: "#00db45" },
+  { name: "Shivam", x: 1068, y: 1495, flip: false, from: "#a30939", to: "#dc1745" },
 ] as const;
 
 function clamp01(value: number) {
@@ -211,14 +211,14 @@ export function AloneSection() {
                         sizes="(max-width: 1024px) min(90vw, 680px), min(76vw, 1100px)"
                       />
                       <ul className="landing-alone-cursors" aria-label="Collaborators">
-                        {CURSORS.map(({ name, left, top, flip, color }) => (
+                        {CURSORS.map(({ name, x, y, flip, from, to }) => (
                           <li
                             key={name}
                             className={`landing-alone-cursor is-align-${flip ? "end" : "start"}`}
-                            style={{ left: `${left}%`, top: `${top}%` }}
+                            style={{ left: `${100 * x / 2824}%`, top: `${100 * y / 1680}%` }}
                           >
                             <CursorArrow flip={flip} />
-                            <span className="landing-alone-cursor-label" style={{ background: color }}>
+                            <span className="landing-alone-cursor-label" style={{ background: `linear-gradient(180deg, ${from}, ${to})` }}>
                               {name}
                             </span>
                           </li>
