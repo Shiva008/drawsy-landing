@@ -7,8 +7,8 @@ import { getSmoothScroller } from "@/components/motion/SmoothScroll";
 
 const SPLASH_SRC = "/assets/logo-intro-liquid-v2.svg";
 const LOAD_TIMEOUT_MS = 2000;
-// The SVG starts its final reveal at 1.39s and runs it for 0.36s.
-const PLAYBACK_MS = 1750;
+// The SVG starts its final reveal at 2.78s and runs it for 0.72s.
+const PLAYBACK_MS = 3500;
 
 export function SiteIntro() {
   const pathname = usePathname();
@@ -43,14 +43,15 @@ function IntroOverlay() {
     let timer: number;
     let finished = false;
 
-    const finish = () => {
+    const finish = () => stop(true);
+    const stop = (notify: boolean) => {
       if (finished) return;
       finished = true;
       window.clearTimeout(timer);
       logo.removeEventListener("load", onLoad);
       logo.removeEventListener("error", finish);
       overlay.removeAttribute("data-playing");
-      overlay.removeAttribute("data-pending");
+      if (notify) overlay.removeAttribute("data-pending");
       root.classList.remove("is-site-intro");
       scroller?.start();
       motion.removeEventListener("change", onMotionChange);
@@ -58,7 +59,7 @@ function IntroOverlay() {
       window.removeEventListener("wheel", finish);
       window.removeEventListener("pointerdown", finish);
       document.removeEventListener("focusin", finish);
-      window.dispatchEvent(new Event("site-intro-done"));
+      if (notify) window.dispatchEvent(new Event("site-intro-done"));
     };
 
     const onMotionChange = () => {
@@ -94,7 +95,9 @@ function IntroOverlay() {
       logo.addEventListener("error", finish);
     }
 
-    return finish;
+    // Strict Mode replays effects with the overlay still mounted. Keep the
+    // intro pending so that replay cannot start the hero prematurely.
+    return () => stop(!overlay.isConnected);
   }, []);
 
   return (

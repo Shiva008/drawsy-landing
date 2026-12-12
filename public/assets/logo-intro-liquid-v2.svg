@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-1100 -1100 3285 3285" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Logo intro">
 <title>Logo intro</title>
 <!--
-  Logo splash intro · liquid v2 · 1.75s · plays once, ends fully transparent
+  Logo splash intro · liquid v2 · ~3.4s · plays once, ends fully transparent
   Assemble → anticipation → pulled into orange (camera centres on it) → orange squash & pop
   → droplets burst out, hang, grow, drift back and merge like water → wind-up → liquid splash
   with brand-colour spray → organic liquid hole reveals the site
@@ -10,11 +10,11 @@
   * { transform-box: view-box; }
 
   /* 1 ─ assemble: masked reveals, expo-out, overlapping */
-  #purple { animation: rise-purple 0.31s cubic-bezier(.16,1,.3,1) 0.025s both; }
-  #green  { animation: rise-green  0.275s cubic-bezier(.16,1,.3,1) 0.08s both; }
-  #blue   { animation: drop-blue   0.25s  cubic-bezier(.16,1,.3,1) 0.14s both; }
-  #pink   { transform-origin: 516px 374px; animation: pink-drop 0.31s 0.19s both; }
-  #orange { transform-origin: 540px 790px; animation: spin-in 0.275s cubic-bezier(.34,1.56,.64,1) 0.26s both; }
+  #purple { animation: rise-purple .62s cubic-bezier(.16,1,.3,1) .05s both; }
+  #green  { animation: rise-green  .55s cubic-bezier(.16,1,.3,1) .16s both; }
+  #blue   { animation: drop-blue   .5s  cubic-bezier(.16,1,.3,1) .28s both; }
+  #pink   { transform-origin: 516px 374px; animation: pink-drop .62s .38s both; }
+  #orange { transform-origin: 540px 790px; animation: spin-in .55s cubic-bezier(.34,1.56,.64,1) .52s both; }
   @keyframes rise-purple { from { transform: translate(-480px,548px); } to { transform: none; } }
   @keyframes rise-green  { from { transform: translate(-150px,620px); } to { transform: none; } }
   @keyframes drop-blue   { from { transform: translate(125px,-460px); } to { transform: none; } }
@@ -28,15 +28,15 @@
   @keyframes spin-in { from { transform: scale(0) rotate(-120deg); } to { transform: none; } }
 
   /* 2 ─ breathe + camera re-centres on orange */
-  #logo { transform-origin: 542px 560px; animation: breathe 0.225s cubic-bezier(.45,0,.55,1) 0.49s both; }
+  #logo { transform-origin: 542px 560px; animation: breathe .45s cubic-bezier(.45,0,.55,1) .98s both; }
   @keyframes breathe { 0%,100% { transform: scale(1); } 50% { transform: scale(1.035); } }
-  #cam { animation: cam 0.275s cubic-bezier(.65,0,.35,1) 0.54s both; }
+  #cam { animation: cam .55s cubic-bezier(.65,0,.35,1) 1.08s both; }
   @keyframes cam { to { transform: translate(2px,-248px); } }
 
   /* 3 ─ anticipation, then pulled into orange */
-  .suck { transform-origin: 540px 790px; animation: suck 0.21s both; }
-  #s-blue { animation-delay: 0.57s; } #s-green { animation-delay: 0.59s; }
-  #s-pink { animation-delay: 0.6s; }  #s-purple { animation-delay: 0.615s; }
+  .suck { transform-origin: 540px 790px; animation: suck .42s both; }
+  #s-blue { animation-delay: 1.14s; } #s-green { animation-delay: 1.18s; }
+  #s-pink { animation-delay: 1.2s; }  #s-purple { animation-delay: 1.23s; }
   @keyframes suck {
     0%   { transform: none; animation-timing-function: cubic-bezier(.33,1,.68,1); }
     30%  { transform: scale(1.07); animation-timing-function: cubic-bezier(.7,0,.84,0); }
@@ -44,7 +44,7 @@
   }
 
   /* 4 ─ orange holds, squash, stretch, pops */
-  #o-pop { transform-origin: 540px 790px; animation: bubble 0.23s 0.65s both; }
+  #o-pop { transform-origin: 540px 790px; animation: bubble .46s 1.3s both; }
   @keyframes bubble {
     0%   { transform: none; animation-timing-function: cubic-bezier(.3,0,.5,1); }
     20%  { transform: scale(1.06); animation-timing-function: cubic-bezier(.45,0,.55,1); }
@@ -52,12 +52,12 @@
     80%  { transform: scale(1.3) rotate(6deg); opacity: 1; animation-timing-function: cubic-bezier(.7,0,.84,0); }
     100% { transform: scale(1.75) rotate(9deg); opacity: 0; }
   }
-  #ring { transform-origin: 540px 790px; animation: ring 0.25s cubic-bezier(.16,1,.3,1) 0.83s both; }
+  #ring { transform-origin: 540px 790px; animation: ring .5s cubic-bezier(.16,1,.3,1) 1.66s both; }
   @keyframes ring { from { transform: scale(.5); opacity: 0; stroke-width: 34; } 15% { opacity: .8; } to { transform: scale(3.4); opacity: 0; stroke-width: 2; } }
 
   /* 5 ─ droplets: burst out → hang → grow & merge → wind-up → splash */
   .drop { transform-origin: 540px 790px; }
-  #core { transform-origin: 540px 790px; animation: core 0.6s 0.8s both; }
+  #core { transform-origin: 540px 790px; animation: core 1.2s 1.60s both; }
   @keyframes core {
     0%   { transform: scale(0); }
     46%  { transform: scale(0); animation-timing-function: cubic-bezier(.34,1.56,.64,1); }
@@ -65,31 +65,31 @@
     70%  { transform: scale(1.3,1.38); animation-timing-function: cubic-bezier(.6,0,.85,.25); }
     100% { transform: scale(80); }
   }
-    #d0{animation:d0 0.6s 0.81s both}
-  #d1{animation:d1 0.6s 0.815s both}
-  #d2{animation:d2 0.6s 0.815s both}
-  #d3{animation:d3 0.6s 0.81s both}
-  #d4{animation:d4 0.6s 0.805s both}
-  #d5{animation:d5 0.6s 0.815s both}
-  #d6{animation:d6 0.6s 0.81s both}
-  #d7{animation:d7 0.6s 0.815s both}
-  #d8{animation:d8 0.6s 0.815s both}
-  #s0{animation:s0 0.275s cubic-bezier(.16,1,.3,1) 1.285s both}
-  #s1{animation:s1 0.275s cubic-bezier(.16,1,.3,1) 1.28s both}
-  #s2{animation:s2 0.275s cubic-bezier(.16,1,.3,1) 1.25s both}
-  #s3{animation:s3 0.275s cubic-bezier(.16,1,.3,1) 1.25s both}
-  #s4{animation:s4 0.275s cubic-bezier(.16,1,.3,1) 1.25s both}
-  #s5{animation:s5 0.275s cubic-bezier(.16,1,.3,1) 1.275s both}
-  #s6{animation:s6 0.275s cubic-bezier(.16,1,.3,1) 1.255s both}
-  #s7{animation:s7 0.275s cubic-bezier(.16,1,.3,1) 1.25s both}
-  #s8{animation:s8 0.275s cubic-bezier(.16,1,.3,1) 1.285s both}
-  #s9{animation:s9 0.275s cubic-bezier(.16,1,.3,1) 1.255s both}
-  #s10{animation:s10 0.275s cubic-bezier(.16,1,.3,1) 1.25s both}
-  #s11{animation:s11 0.275s cubic-bezier(.16,1,.3,1) 1.275s both}
-  #s12{animation:s12 0.275s cubic-bezier(.16,1,.3,1) 1.25s both}
-  #s13{animation:s13 0.275s cubic-bezier(.16,1,.3,1) 1.26s both}
-  #s14{animation:s14 0.275s cubic-bezier(.16,1,.3,1) 1.27s both}
-  #s15{animation:s15 0.275s cubic-bezier(.16,1,.3,1) 1.28s both}
+    #d0{animation:d0 1.2s 1.62s both}
+  #d1{animation:d1 1.2s 1.63s both}
+  #d2{animation:d2 1.2s 1.63s both}
+  #d3{animation:d3 1.2s 1.62s both}
+  #d4{animation:d4 1.2s 1.61s both}
+  #d5{animation:d5 1.2s 1.63s both}
+  #d6{animation:d6 1.2s 1.62s both}
+  #d7{animation:d7 1.2s 1.63s both}
+  #d8{animation:d8 1.2s 1.63s both}
+  #s0{animation:s0 .55s cubic-bezier(.16,1,.3,1) 2.57s both}
+  #s1{animation:s1 .55s cubic-bezier(.16,1,.3,1) 2.56s both}
+  #s2{animation:s2 .55s cubic-bezier(.16,1,.3,1) 2.50s both}
+  #s3{animation:s3 .55s cubic-bezier(.16,1,.3,1) 2.50s both}
+  #s4{animation:s4 .55s cubic-bezier(.16,1,.3,1) 2.50s both}
+  #s5{animation:s5 .55s cubic-bezier(.16,1,.3,1) 2.55s both}
+  #s6{animation:s6 .55s cubic-bezier(.16,1,.3,1) 2.51s both}
+  #s7{animation:s7 .55s cubic-bezier(.16,1,.3,1) 2.50s both}
+  #s8{animation:s8 .55s cubic-bezier(.16,1,.3,1) 2.57s both}
+  #s9{animation:s9 .55s cubic-bezier(.16,1,.3,1) 2.51s both}
+  #s10{animation:s10 .55s cubic-bezier(.16,1,.3,1) 2.50s both}
+  #s11{animation:s11 .55s cubic-bezier(.16,1,.3,1) 2.55s both}
+  #s12{animation:s12 .55s cubic-bezier(.16,1,.3,1) 2.50s both}
+  #s13{animation:s13 .55s cubic-bezier(.16,1,.3,1) 2.52s both}
+  #s14{animation:s14 .55s cubic-bezier(.16,1,.3,1) 2.54s both}
+  #s15{animation:s15 .55s cubic-bezier(.16,1,.3,1) 2.56s both}
 @keyframes d0{
  0%{transform:translate(0.0px,-0.0px) rotate(-1.4deg) scale(0);animation-timing-function:cubic-bezier(.16,1,.3,1)}
  12%{transform:translate(440.9px,-10.5px) rotate(-1.4deg) scale(.5,.22);animation-timing-function:cubic-bezier(.33,1,.68,1)}
@@ -228,16 +228,12 @@
  100%{transform:translate(1027.9px,-1143.6px) rotate(311.9deg) scale(0.35);opacity:0}}
 
   /* 6 ─ organic liquid hole */
-  #hole { transform-origin: 542px 542px; animation: hole 0.36s cubic-bezier(.55,0,.15,1) 1.39s both; }
+  #hole { transform-origin: 542px 542px; animation: hole .72s cubic-bezier(.55,0,.15,1) 2.78s both; }
   @keyframes hole { from { transform: scale(0) rotate(0); } to { transform: scale(105) rotate(40deg); } }
 
-  /* Keep the particle paths but skip full-frame blur passes on small screens. */
-  @media (max-width: 1024px), (orientation: portrait) {
-    #scene g[filter], #hole g[filter] { filter: none; }
-  }
   @media (prefers-reduced-motion: reduce) {
-    * { animation-duration: 0.005s !important; animation-delay: 0s !important; }
-    #scene { animation: fadeout 0.2s 0.3s both !important; }
+    * { animation-duration: .01s !important; animation-delay: 0s !important; }
+    #scene { animation: fadeout .4s .6s both !important; }
     @keyframes fadeout { to { opacity: 0; } }
   }
 ]]></style>

@@ -23,15 +23,19 @@ export function HeroScene({ children }: HeroSceneProps) {
       return;
     }
 
-    // Start the stagger under the splash so the title is visible as it opens.
-    // On a return visit or a skipped splash, start immediately.
-    const pending = document.querySelector(".site-intro[data-pending]");
-    const timer = window.setTimeout(play, pending ? 800 : 0);
-    window.addEventListener("site-intro-done", play, { once: true });
+    let id = 0;
+    const queuePlay = () => {
+      id = requestAnimationFrame(() => {
+        id = requestAnimationFrame(play);
+      });
+    };
+    window.addEventListener("site-intro-done", queuePlay);
+    if (!document.querySelector(".site-intro[data-pending]") &&
+        !document.documentElement.classList.contains("is-site-intro")) queuePlay();
 
     return () => {
-      window.clearTimeout(timer);
-      window.removeEventListener("site-intro-done", play);
+      cancelAnimationFrame(id);
+      window.removeEventListener("site-intro-done", queuePlay);
       hero.classList.remove("is-intro-played");
     };
   }, []);
