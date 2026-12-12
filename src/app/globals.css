@@ -6025,7 +6025,7 @@ h2.landing-connectors-eyebrow {
 }
 
 .landing-alone.is-scrub .landing-alone-bar-track {
-  --alone-track: 0.95;
+  --alone-track: 0.12;
   --alone-line-bright: 0;
 }
 

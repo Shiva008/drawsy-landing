@@ -60,9 +60,10 @@ export function AloneSection() {
     const pin = section.querySelector<HTMLElement>(".landing-alone-pin");
     const sticky = section.querySelector<HTMLElement>(".landing-alone-sticky");
     const stage = section.querySelector<HTMLElement>(".landing-alone-stage");
+    const shot = section.querySelector<HTMLElement>(".landing-alone-shot");
     const track = section.querySelector<HTMLElement>(".landing-alone-bar-track");
     const lead = section.querySelector<HTMLElement>(".landing-alone-lead");
-    if (!pin || !sticky || !stage || !track || !lead) return;
+    if (!pin || !sticky || !stage || !shot || !track || !lead) return;
     const cursors = section.querySelectorAll<HTMLElement>(".landing-alone-cursor");
 
     let tick = 0;
@@ -81,6 +82,7 @@ export function AloneSection() {
       section.classList.remove("is-scrub", "is-pinned", "is-drawing-line");
       sticky.style.removeProperty("--alone-pin-top");
       stage.style.removeProperty("--alone-unroll");
+      shot.style.removeProperty("opacity");
       track.style.removeProperty("--alone-track");
       track.style.removeProperty("--alone-line-bright");
 
@@ -102,12 +104,13 @@ export function AloneSection() {
       lastProgress = progress;
 
       const line = easeOutCubic(segment(progress, 0, 0.2));
-      const opening = segment(progress, 0.16, 0.74);
-      const unroll = opening * opening * (3 - 2 * opening);
-      const leadIn = easeOutCubic(segment(progress, 0.78, 0.96));
+      const unroll = easeOutCubic(segment(progress, 0.22, 0.78));
+      const shotIn = easeOutCubic(segment(progress, 0.38, 0.82));
+      const leadIn = easeOutCubic(segment(progress, 0.76, 0.94));
 
       stage.style.setProperty("--alone-unroll", unroll.toFixed(4));
-      track.style.setProperty("--alone-track", (0.95 + line * 0.05).toFixed(4));
+      shot.style.opacity = (shotIn * unroll).toFixed(3);
+      track.style.setProperty("--alone-track", (0.12 + line * 0.88).toFixed(4));
       track.style.setProperty("--alone-line-bright", line.toFixed(4));
 
       section.classList.toggle("is-drawing-line", line < 0.98 && unroll < 0.02);
@@ -116,7 +119,7 @@ export function AloneSection() {
 
       cursors.forEach((node, index) => {
         const local = easeOutCubic(
-          segment(progress, 0.68 + index * 0.035, 0.94),
+          segment(progress, 0.8 + index * 0.035, 0.98),
         );
         const align = node.classList.contains("is-align-end");
         const fromX = align ? -cursorTravel : cursorTravel;
@@ -144,19 +147,12 @@ export function AloneSection() {
       cursorTravel = Math.min(40, stage.offsetWidth * 0.05);
       const height = sticky.offsetHeight;
       const viewport = window.innerHeight;
-      const fits = height + inset <= viewport;
-      section.classList.toggle("is-pinned", fits);
-      if (fits) {
-        // Use the same start and end as CSS sticky, including the nav inset.
-        start = Math.round((viewport + inset - height) / 2);
-        sticky.style.setProperty("--alone-pin-top", `${start}px`);
-        range = pin.offsetHeight - height;
-      } else {
-        // Keep tall layouts scrollable. Finish before the caption leaves view.
-        start = viewport * 0.84;
-        range = height + start - viewport * 0.92;
-      }
-      range = Math.max(1, range);
+      // Pin the roller before drawing. Tall screens of artwork scroll past
+      // normally after the projector opens, keeping the caption reachable.
+      section.classList.add("is-pinned");
+      start = Math.max(inset, Math.round((viewport + inset - height) / 2));
+      sticky.style.setProperty("--alone-pin-top", `${start}px`);
+      range = Math.max(1, pin.offsetHeight - height);
       if (tick) cancelAnimationFrame(tick);
       paint();
     };
