@@ -1,36 +1,35 @@
 import { siteConfig } from "@/config/site";
 
 export const companionPageMeta = {
-  title: "Drawsy Companion — Local AI for Codex & OpenCode",
+  title: "Drawsy AI Companion — Connect Your AI Harness",
   description:
-    "Use Drawsy free with Companion. It connects the Codex or OpenCode you already have to the files and code on your computer. Windows, macOS, and Linux.",
+    "Connect your preferred AI harness to your Drawsy AI canvas and local project files. Get Companion free for Windows, macOS, or Linux.",
   keywords: [
-    "Drawsy Companion",
-    "Codex CLI",
-    "OpenCode",
+    "Drawsy AI Companion",
+    "AI harnesses",
+    "local coding agents",
     "local AI",
-    "Drawsy canvas",
+    "Drawsy AI canvas",
     "Microsoft Store",
   ],
 } as const;
 
 export const companionLanding = {
-  eyebrow: "Drawsy Companion",
-  title: "Bring your local AI into Drawsy.",
+  eyebrow: "Drawsy AI Companion",
+  title: "Bring your local AI into Drawsy AI.",
   titleAccent: "local AI",
   subtitle:
-    "Use Drawsy free with Companion. It connects the AI you already use to the files on your computer.",
-  installHint: "Install Companion on your computer, then open Drawsy.",
+    "Use Drawsy AI free with Companion. It connects the AI you already use to the files on your computer.",
+  installHint: "Install Companion on your computer, then open Drawsy AI.",
   learnMore: "Setup guide",
 } as const;
 
 export const companionHero = {
-  eyebrow: "Drawsy Companion",
-  /** Companion page can name Codex and OpenCode; the home section stays general. */
+  eyebrow: "Drawsy AI Companion",
   titleLead: "Use the AI you",
   titleAccent: "already have.",
   subtitle:
-    "Use Drawsy free with Companion. It connects the Codex or OpenCode you already have to the files and code on your computer.",
+    "Connect your preferred AI harness to your Drawsy AI canvas, local files, and code. Get started for free with Companion.",
   secondaryCta: "Steps after install",
   primaryCtaUnknown: "Choose how to install",
 } as const;
@@ -62,7 +61,7 @@ export const companionDownload = {
   agentPromptEyebrow: "AI agent",
   agentPromptHeading: "Copy a setup prompt",
   agentPromptLead:
-    "Paste into Cursor, Claude Code, Codex, or ChatGPT on this computer. Your agent installs Companion and verifies it — not just instructions.",
+    "Paste the prompt into an agent that can run terminal commands on this computer. It will install Companion and verify the setup.",
   agentPromptCompat:
     "Needs an agent that can run terminal commands locally (not a remote or CI machine).",
   agentPromptBarLabel: "System prompt",
@@ -71,10 +70,10 @@ export const companionDownload = {
   agentPromptCopyFailed: "Copy failed",
   agentPromptAfterCopyTitle: "Next:",
   agentPromptAfterCopySteps: [
-    "Open your agent (Cursor, Claude Code, Codex, ChatGPT, …)",
+    "Open an agent that can run local commands",
     "Paste the full prompt and send it",
     "Approve terminal commands when the agent asks",
-    "When it reports success, open Drawsy and start a canvas",
+    "When it reports success, open Drawsy AI and start a canvas",
   ] as const,
 } as const;
 
@@ -88,30 +87,50 @@ export const companionHelp = {
   faqTitle: "Frequently Asked",
   faqTitleAccent: "Questions",
   benefitsTitle: "Benefits",
-  valueTitle: "Drawsy is free for this. Your AI stays where it already is.",
+  valueTitle: "Drawsy AI is free for this. Your AI stays where it already is.",
   valueLead:
-    "Companion is a free app on your computer. It connects Drawsy to Codex or OpenCode you already use, and to the files and code on your machine. You do not buy that AI from Drawsy.",
+    "Drawsy AI Companion is a free desktop app. It connects your canvas to the AI harness you use and the project files you choose.",
   valuePoints: [
-    "One of Codex or OpenCode is enough. Install it if you do not have it yet.",
+    "Choose any supported AI harness. One is enough to get started.",
     "You pick a folder. Companion does not upload your whole computer.",
-    "Cloud sync, shared boards, and invites are optional Drawsy Pro, not required to start.",
+    "You can start for free. Drawsy AI Pro adds cloud sync, shared boards, and invites.",
   ],
   items: [
     {
-      question: "What do I pay Drawsy for?",
+      question: "What do I pay Drawsy AI for?",
       answer:
         "Optional Pro features: cloud sync for canvases, presentation and Kanban sync, inviting people to boards, and cloud comments. Local canvas and Companion stay on the free plan.",
       links: [{ label: "See pricing", href: "/pricing" }],
     },
     {
-      question: "Do I pay Drawsy for this AI?",
+      question: "Can I use my existing AI subscription?",
       answer:
-        "No. You use Drawsy free with Companion. The AI is Codex or OpenCode you already have, working on the files and code on your computer.",
+        "Yes, if your chosen harness supports it. Companion is free. Your provider’s sign-in requirements, usage limits, and charges still apply.",
     },
     {
-      question: "Do I need both Codex and OpenCode?",
+      question: "Do I need more than one AI harness?",
       answer:
-        "No. Install one CLI you already use. Companion talks to whichever you have running on this machine.",
+        "No. Install and sign in to one supported harness on the computer running Companion. If you already use one, you can keep it.",
+    },
+    {
+      question: "Which AI harnesses can I use with Companion?",
+      answer:
+        "Local options include Claude Code, Codex, Antigravity, DeepSeek Harness, Oh My Pi, OpenCode, and Pi. Availability depends on your operating system and installed tools.",
+    },
+    {
+      question: "Can I switch between harnesses?",
+      answer:
+        "Yes. Choose another available harness in the canvas. For local work, first set up that harness on your computer and check its permissions.",
+    },
+    {
+      question: "Can I use Drawsy AI without Companion?",
+      answer:
+        "Yes. You can use the web canvas and hosted Sparx without installing Companion. Install Companion to work with local tools and files.",
+    },
+    {
+      question: "How does Cloud Workspace differ from Companion?",
+      answer:
+        "Companion connects to tools on your computer. Cloud Workspace runs your agent in a separate cloud environment. Its options include Claude Code, Codex, Grok Build, Cursor, Oh My Pi, OpenCode, and Pi.",
     },
     {
       question: "Can I install on a remote server or in CI?",
@@ -126,7 +145,7 @@ export const companionHelp = {
     {
       question: "What can Companion see on my computer?",
       answer:
-        "Whatever you connect in Drawsy — typically a project folder — plus what Codex or OpenCode is allowed to use on this machine. The link runs locally (Companion on localhost). Drawsy isn’t uploading your disk; your CLI tools work the way they already do, with Drawsy as the front end.",
+        "You choose the project folder to connect. Companion runs locally. Your harness may have additional permissions and may send selected context to its model provider.",
     },
   ],
 } as const;
@@ -134,10 +153,10 @@ export const companionHelp = {
 /** Section `#after-install` — single walkthrough; no duplicate CTAs (see steps 4–6). */
 export const companionConnect = {
   eyebrow: "Next",
-  title: "Use Drawsy with Companion",
+  title: "Use Drawsy AI with Companion",
   subtitle:
-    "On the same computer as Companion. If you do not have Codex or OpenCode yet, start at step 1.",
-  openDrawsy: "Open Drawsy",
+    "Set up one supported AI harness on the computer where you installed Companion.",
+  openDrawsy: "Open Drawsy AI",
   openDrawsyHref: siteConfig.appUrl,
   backToInstall: "Need to install Companion?",
 } as const;
@@ -149,9 +168,9 @@ export const openCodeInstallUrl = "https://opencode.ai/docs/#install";
 export const companionAfterInstallSteps = [
   {
     step: "1",
-    name: "Codex or OpenCode",
+    name: "Choose your AI harness",
     description:
-      "Install Codex CLI or OpenCode CLI on this machine (one is enough):",
+      "Use a supported local harness you already have, or try one of these examples.",
     icon: "/assets/companion/steps/terminal.png",
     links: [
       { label: "Codex CLI", href: codexCliInstallUrl },
@@ -167,10 +186,10 @@ export const companionAfterInstallSteps = [
   },
   {
     step: "3",
-    name: "Open Drawsy",
-    description: "Sign in on Drawsy Web if needed, then open or create a canvas:",
+    name: "Open Drawsy AI",
+    description: "Sign in on Drawsy AI Web if needed, then open or create a canvas:",
     icon: "/assets/companion/steps/drawsy.png",
-    links: [{ label: "Drawsy Web", href: siteConfig.appUrl }],
+    links: [{ label: "Drawsy AI Web", href: siteConfig.appUrl }],
   },
   {
     step: "4",
@@ -182,7 +201,7 @@ export const companionAfterInstallSteps = [
     step: "5",
     name: "Start building",
     description:
-      "Ask Drawsy to plan or build using Codex or OpenCode — with the files and folders you connected on this machine.",
+      "Ask your chosen harness to plan or build with the project files you connected.",
     icon: "/assets/companion/steps/sparkles.png",
   },
 ] as const;
@@ -207,7 +226,7 @@ export function companionStructuredData() {
   const software = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    name: "Drawsy Companion",
+    name: "Drawsy AI Companion",
     applicationCategory: "DeveloperApplication",
     operatingSystem: "Windows, macOS, Linux",
     url: pageUrl,

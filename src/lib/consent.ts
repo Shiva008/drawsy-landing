@@ -1,7 +1,7 @@
 /**
  * Cookie / tracking consent helpers.
  *
- * Today Drawsy only sets essential cookies (auth, billing session, account
+ * Today Drawsy AI only sets essential cookies (auth, billing session, account
  * sync). Analytics is a no-op placeholder. When a real analytics/marketing
  * vendor is added, gate it with `hasConsent("analytics")` and show a CMP
  * with “Essential only” / “Accept all” (and optional category toggles).

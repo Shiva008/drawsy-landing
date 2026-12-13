@@ -13,6 +13,10 @@ const robots = await read("/robots.txt");
 assert.match(robots, /User-Agent: \*\s+Allow: \/\s/i);
 assert.match(robots, /Sitemap: https:\/\/app\.drawsyai\.com\/sitemap\.xml/);
 assert.ok((await read("/llms-full.txt")).length > 1000);
+const companionGuide = await read("/companion.md");
+assert.match(companionGuide, /Drawsy AI Companion/);
+assert.match(companionGuide, /Claude Code.*Antigravity.*DeepSeek Harness.*OpenCode/);
+assert.match(companionGuide, /Cloud Workspace.*Grok Build.*Cursor/);
 const paths = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => new URL(match[1]).pathname);
 assert.equal(paths.length, new Set(paths).size);
 const posts = paths.filter(path => path.startsWith("/blog/"));
@@ -26,6 +30,7 @@ for (const path of ["/", "/pricing", "/companion", "/blog", ...pages.map(page =>
 for (const path of paths) {
   assert.doesNotMatch(path, /^\/(login|signup|billing|profile|checkout|api)(\/|$)/);
   const html = await read(path);
+  assert.doesNotMatch(html, /<title>[^<]*Drawsy AI[^<]*Drawsy AI[^<]*<\/title>/i, path);
   assert.match(html, /<title>[^<]+<\/title>/, path);
   assert.match(html, /name="description" content="[^"]+"/, path);
   assert.doesNotMatch(html, /name="robots" content="[^"]*noindex/, path);

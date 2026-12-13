@@ -4,11 +4,11 @@
 
 Effective date: 31 October 2026. Last updated: 8 December 2026.
 
-Drawsy AI ("Drawsy") is a product of Doable Works. Drawsy is owned and operated by Doable Works, a Partnership registered in India, with its registered address at 4th Floor, Bldg No. 14 / Flat No. 13, Navjivan Cooperative Housing Society, Lamington Road, Dr Dadasaheb Bhadkamkar Marg, Mumbai Central, Mumbai, Maharashtra 400008, India ("Doable Works", "we", "us", or "our"). See [Business & legal information](/legal#legal-name).
+Drawsy AI is owned and operated by Doable Works, a Partnership registered in India, with its registered address at 4th Floor, Bldg No. 14 / Flat No. 13, Navjivan Cooperative Housing Society, Lamington Road, Dr Dadasaheb Bhadkamkar Marg, Mumbai Central, Mumbai, Maharashtra 400008, India ("Doable Works", "we", "us", or "our"). See [Business & legal information](/legal#legal-name).
 
-These Terms of Service ("Terms") are an agreement between you and Doable Works. They apply to app.drawsyai.com (website, login, profile, pricing, and billing), drawsyai.com (canvas and workspace), Drawsy Companion, connectors, and related Drawsy services (together, the "Service").
+These Terms of Service ("Terms") are an agreement between you and Doable Works. They apply to app.drawsyai.com (website, login, profile, pricing, and billing), drawsyai.com (canvas and workspace), Drawsy AI Companion, connectors, and related Drawsy AI services (together, the "Service").
 
-By creating an account, buying a paid plan, or using the Service, you agree to these Terms, our [Privacy Policy](/privacy), our [Refund & Cancellation Policy](/refund-policy), and our [Acceptable Use Policy](/acceptable-use). If you use Drawsy for an organisation, you confirm that you can accept these Terms for it.
+By creating an account, buying a paid plan, or using the Service, you agree to these Terms, our [Privacy Policy](/privacy), our [Refund & Cancellation Policy](/refund-policy), and our [Acceptable Use Policy](/acceptable-use). If you use Drawsy AI for an organisation, you confirm that you can accept these Terms for it.
 
 ## Eligibility and accounts
 
@@ -20,7 +20,7 @@ You can use the guest canvas without an account. Account features require sign-i
 
 Keep your sign-in details, sessions, shared links, and API keys secure. You are responsible for activity under your account. Tell us promptly at [shivam@drawsyai.com](mailto:shivam@drawsyai.com) if you think your account has been compromised.
 
-## Using Drawsy
+## Using Drawsy AI
 
 You may use the Service lawfully and in line with these Terms. You must not:
 
@@ -38,7 +38,7 @@ Guest mode and paid plans are subject to fair-use limits. We may suspend or limi
 
 ## Your content
 
-You keep ownership of the content you create, upload, or store in Drawsy. You give Doable Works a limited licence to host, store, process, transmit, and display that content only as needed to provide and secure the Service and the features you choose to use (for example sync, collaboration, sharing, exports, and AI requests).
+You keep ownership of the content you create, upload, or store in Drawsy AI. You give Doable Works a limited licence to host, store, process, transmit, and display that content only as needed to provide and secure the Service and the features you choose to use (for example sync, collaboration, sharing, exports, and AI requests).
 
 You confirm that you have the rights and permissions needed for the content you add, including content from connected sources and personal data about other people.
 
@@ -58,7 +58,7 @@ As between you and Doable Works, you own the output generated from your inputs, 
 
 ## Paid plans, billing, and cancellation
 
-The Free plan is free. The [Pricing page](/pricing) shows current monthly and yearly prices for Drawsy Pro and Drawsy Pro 2 in USD. Checkout shows the total in your billing currency before payment. Applicable taxes may apply under Indian tax law.
+The Free plan is free. The [Pricing page](/pricing) shows current monthly and yearly prices for Drawsy AI Pro and Drawsy AI Pro 2 in USD. Checkout shows the total in your billing currency before payment. Applicable taxes may apply under Indian tax law.
 
 When you subscribe, you authorize Razorpay to charge the amount shown at checkout for the selected monthly or yearly billing period. Your subscription renews at that interval until cancelled or ended. Previous one-time payments keep their original end date. They convert to recurring billing only if you set up a subscription.
 
@@ -74,11 +74,11 @@ Enterprise plans are governed by a separate written agreement where one is signe
 
 ## Our intellectual property
 
-Drawsy, the Drawsy AI name and logo, and the software, design, and content of the Service (other than your content) belong to Doable Works or its licensors. These Terms do not give you any right to use them except to use the Service as allowed here.
+The Drawsy AI name and logo, the product, and the software, design, and content of the Service (other than your content) belong to Doable Works or its licensors. These Terms do not give you any right to use them except to use the Service as allowed here.
 
 ## Availability and changes to the Service
 
-We work to keep Drawsy available and secure, but we do not guarantee that it will be uninterrupted or error-free. We may add, change, or remove features. If we remove a core paid feature, we will give reasonable notice where practical. We are not responsible for delays or failures caused by events outside our reasonable control, such as outages at hosting, network, payment, or AI providers.
+We work to keep Drawsy AI available and secure, but we do not guarantee that it will be uninterrupted or error-free. We may add, change, or remove features. If we remove a core paid feature, we will give reasonable notice where practical. We are not responsible for delays or failures caused by events outside our reasonable control, such as outages at hosting, network, payment, or AI providers.
 
 ## Disclaimers and limitation of liability
 
@@ -86,7 +86,7 @@ To the extent permitted by law, the Service is provided "as is" and "as availabl
 
 ## Suspension and termination
 
-You can stop using Drawsy and delete supported content or request account deletion at any time. We may suspend or terminate access if you seriously or repeatedly breach these Terms, if required by law, or to protect the Service or other users. Where reasonable, we will give notice and a chance to export your content.
+You can stop using Drawsy AI and delete supported content or request account deletion at any time. We may suspend or terminate access if you seriously or repeatedly breach these Terms, if required by law, or to protect the Service or other users. Where reasonable, we will give notice and a chance to export your content.
 
 ## Governing law and disputes
 

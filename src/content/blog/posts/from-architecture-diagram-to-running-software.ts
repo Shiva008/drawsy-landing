@@ -177,7 +177,7 @@ Project context`,
     heading: "5. Let the coding agent work from that context",
     body: [
       "With architecture and project context on the board, a coding agent can plan against something richer than a one-line prompt.",
-      "In practice that often means a local development workflow — for example Codex CLI or OpenCode — with [Drawsy Companion](/companion) bridging the Drawsy AI canvas to the agent on your machine. This article is the workflow, not a Companion landing page.",
+      "In practice that often means a local development workflow — for example Codex CLI or OpenCode — with [Drawsy AI Companion](/companion) connecting your canvas to the agent on your machine. This article is the workflow, not a Companion landing page.",
     ],
     pre: [
       `Architecture
@@ -340,7 +340,7 @@ const faqs = [
   {
     question: "How do AI coding agents fit this workflow?",
     answer:
-      "Agents plan, read, change, and verify against selected project context — including architecture on the canvas. Local agents such as Codex CLI or OpenCode can connect through Drawsy Companion.",
+      "Agents plan, read, change, and verify against selected project context — including architecture on the canvas. Local agents such as Codex CLI or OpenCode can connect through Drawsy AI Companion.",
   },
   {
     question: "What is live preview on the canvas?",
@@ -369,7 +369,7 @@ export const fromArchitectureDiagramToRunningSoftwarePost: BlogPost = {
   publishedAt: "2026-08-27T14:00:00.000Z",
   updatedAt: "2026-08-27T14:00:00.000Z",
   authorSlug: "shivam-nimbalkar",
-  reviewedBy: "Drawsy engineering team",
+  reviewedBy: "Drawsy AI engineering team",
   category: "Architecture",
   tags: [
     "Architecture",

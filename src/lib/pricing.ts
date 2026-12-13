@@ -33,7 +33,7 @@ export const pricingPlans: PricingPlan[] = [
   {
     id: "free",
     name: "Free",
-    subtitle: "Explore Drawsy",
+    subtitle: "Explore Drawsy AI",
     cta: "Start building free",
     ctaHref: () => siteConfig.appUrl,
     ctaVariant: "outline",
@@ -96,7 +96,7 @@ export const pricingPlans: PricingPlan[] = [
     name: "Enterprise",
     subtitle: "For organizations that need more control.",
     cta: "Contact sales",
-    ctaHref: () => "mailto:" + siteConfig.salesEmail + "?subject=Drawsy%20Enterprise%20inquiry",
+    ctaHref: () => "mailto:" + siteConfig.salesEmail + "?subject=Drawsy%20AI%20Enterprise%20inquiry",
     ctaVariant: "outline",
     features: [
       "Everything in Pro 2",

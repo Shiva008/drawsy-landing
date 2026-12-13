@@ -17,7 +17,7 @@ const date = (value: number) => new Date(value).toLocaleDateString(undefined, { 
 
 export function Renewal({ fromCanvas, expired }: { fromCanvas: boolean; expired: boolean }) {
   const [statement, setStatement] = useState<Statement>();
-  const [message, setMessage] = useState(expired ? "This link has expired. Reopen Billing from Drawsy." : "Checking your subscription…");
+  const [message, setMessage] = useState(expired ? "This link has expired. Reopen Billing from Drawsy AI." : "Checking your subscription…");
   const [confirm, setConfirm] = useState(false);
   const [busy, setBusy] = useState(false);
   const session = useRef("");
@@ -58,7 +58,7 @@ export function Renewal({ fromCanvas, expired }: { fromCanvas: boolean; expired:
       setMessage("");
     }
     void load().catch(() => {
-      if (!signal.aborted) setMessage("We couldn’t verify this billing session. Reopen Billing from Drawsy or contact support.");
+      if (!signal.aborted) setMessage("We couldn’t verify this billing session. Reopen Billing from Drawsy AI or contact support.");
     });
     return () => controller.abort();
   }, [expired, fromCanvas]);
@@ -111,7 +111,7 @@ export function Renewal({ fromCanvas, expired }: { fromCanvas: boolean; expired:
     </>}
     <p role="status">{message}</p>
     <p><Link className="underline" href="/pricing">See plans</Link> · <a className="underline" href={"mailto:" + siteConfig.salesEmail}>Billing support</a></p>
-    {fromCanvas || expired ? <a className="back" href={siteConfig.appUrl}>Return to Drawsy</a> :
-      <CanvasLink className="back" href="/login">Return to Drawsy</CanvasLink>}
+    {fromCanvas || expired ? <a className="back" href={siteConfig.appUrl}>Return to Drawsy AI</a> :
+      <CanvasLink className="back" href="/login">Return to Drawsy AI</CanvasLink>}
   </>;
 }

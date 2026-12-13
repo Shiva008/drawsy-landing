@@ -11,7 +11,7 @@ const description =
   "AI is moving beyond chat. Explore how AI workspaces combine context, visual canvases, connected tools, and agents to turn scattered ideas into real work.";
 
 const tldr =
-  "Chat is useful, but real work is not a conversation — it is context, decisions, tools, and action. AI workspaces combine visual canvases, connected context, and agents so AI can understand the work instead of only answering prompts. Drawsy is that layer: one canvas for thinking, connectors for context, agents for execution, and Companion for local coding workflows. Chat does not disappear — it becomes one interface inside the workspace.";
+  "Chat is useful, but real work is not a conversation — it is context, decisions, tools, and action. AI workspaces combine visual canvases, connected context, and agents so AI can understand the work instead of only answering prompts. Drawsy AI is that layer: one canvas for thinking, connectors for context, agents for execution, and Companion for local coding workflows. Chat does not disappear — it becomes one interface inside the workspace.";
 
 const sections: ContentSection[] = [
   {
@@ -86,7 +86,7 @@ const sections: ContentSection[] = [
     id: "canvases-real",
     heading: "AI canvases are becoming a real interface",
     body: [
-      "This is not only a Drawsy thesis.",
+      "This is not only a Drawsy AI thesis.",
       "[Google’s Canvas in AI Mode](https://blog.google/products-and-platforms/products/search/ai-mode-canvas-writing-coding/) is positioned as a space for longer projects and plans, including coding and interactive tools. [Sheets Canvas](https://workspaceupdates.googleblog.com/2026/08/use-google-sheets-canvas-to-visualize-data.html) turns spreadsheet data into interactive visual apps.",
       "[GitHub has described canvases](https://github.blog/ai-and-ml/github-copilot/how-to-build-interactive-experiences-with-canvases/) as useful when work does not fit a linear conversation — when people need to visualize, combine sources, and act.",
       "Other products are putting coding agents onto visual agent canvases for local workflows. The direction is consistent: **AI is moving from a place you talk to into a place where you work.**",
@@ -118,7 +118,7 @@ const sections: ContentSection[] = [
     ],
     diagram: "scattered-tools",
     bullets: [
-      "Drawsy’s starting point is simple: **your work already exists**.",
+      "Drawsy AI’s starting point is simple: **your work already exists**.",
       "Bring context together instead of rebuilding it inside every AI conversation.",
       "When the pieces connect, AI gets closer to the environment humans already work in.",
     ],
@@ -167,15 +167,15 @@ const sections: ContentSection[] = [
     body: [
       "For developers, the workspace gets more interesting when it can reach the machine you already use: project files, Git, terminal, coding agent.",
       "You should not need a brand-new hosted environment just to get AI help. Connect the visual workspace to the environment you already trust.",
-      "That is the idea behind [Drawsy Companion](/companion).",
+      "That is the idea behind [Drawsy AI Companion](/companion).",
     ],
   },
   {
     id: "companion",
-    heading: "Drawsy Companion: canvas meets your machine",
+    heading: "Drawsy AI Companion: canvas meets your machine",
     body: [
-      "Companion is a local runtime that connects the Drawsy web canvas to supported coding agents and tools on your computer.",
-      "You keep Codex CLI **or** OpenCode CLI — one is enough. Companion bridges the visual workspace to the local project.",
+      "Companion is a local runtime that connects the Drawsy AI web canvas to supported coding agents and tools on your computer.",
+      "Choose **one supported local AI harness**. Companion bridges the visual workspace to the local project.",
       "Details and setup: [Companion download](/companion#download) and [local AI coding agent + AI canvas](/blog/local-ai-coding-agent-ai-canvas).",
     ],
     diagram: "companion-bridge",
@@ -255,11 +255,11 @@ const sections: ContentSection[] = [
   },
   {
     id: "drawsy-fits",
-    heading: "Where Drawsy fits",
+    heading: "Where Drawsy AI fits",
     body: [
-      "Drawsy is built around one line: **one canvas, many ways to think.**",
+      "Drawsy AI is built around one line: **one canvas, many ways to think.**",
       "Bring work together. Connect tools. Organize context. Let AI understand it. Use agents when work needs to happen. Keep humans in charge of decisions that matter.",
-      "For developers, Companion extends that workspace to the local machine with Codex CLI or OpenCode. For teams, connectors pull external context onto the board. For product, research, planning, design, and systems work, the canvas is the visual layer for relationships.",
+      "For developers, Companion extends that workspace to the local machine with your preferred supported AI harness. For teams, connectors pull external context onto the board. For product, research, planning, design, and systems work, the canvas is the visual layer for relationships.",
       "The result is not only an AI that answers questions. It is a workspace designed to help turn **ideas into real work.**",
       `Start on the canvas at ${canvasLink}, explore [how to start](/how-to), or open the [AI workspace](/ai-workspace) definition.`,
     ],
@@ -303,17 +303,17 @@ const faqs = [
       "A local AI coding workflow lets an agent work with a development environment and project resources on your computer. The model itself may still be hosted remotely depending on agent and configuration.",
   },
   {
-    question: "What is Drawsy Companion?",
+    question: "What is Drawsy AI Companion?",
     answer:
-      "Drawsy Companion is Drawsy’s local runtime for connecting the Drawsy web canvas to supported coding agents and local development resources.",
+      "Drawsy AI Companion connects your web canvas to supported coding agents and project files on your computer.",
   },
   {
-    question: "Can Drawsy work with Codex or OpenCode?",
+    question: "Can Drawsy AI work with my local coding agent?",
     answer:
-      "Yes. Drawsy Companion connects the Drawsy canvas with supported local coding agents such as Codex CLI and OpenCode CLI.",
+      "Yes. Drawsy AI Companion connects your canvas with supported local coding agents such as Claude Code, Codex CLI, OpenCode, and Pi.",
   },
   {
-    question: "Do I need both Codex and OpenCode?",
+    question: "Do I need more than one AI harness?",
     answer: "No. One supported coding agent is enough.",
   },
 ];
@@ -333,7 +333,7 @@ export const aiWorkspaceContextCanvasAgentsPost: BlogPost = {
   publishedAt: "2026-08-23T12:00:00.000Z",
   updatedAt: "2026-08-23T12:40:00.000Z",
   authorSlug: "shivam-nimbalkar",
-  reviewedBy: "Drawsy engineering team",
+  reviewedBy: "Drawsy AI engineering team",
   category: "AI Workspace",
   tags: [
     "AI Workspace",
@@ -362,7 +362,7 @@ export const aiWorkspaceContextCanvasAgentsPost: BlogPost = {
   hero: "/blog/ai-workspace-context-canvas-agents-v2.webp",
   ogImage: "/blog/ai-workspace-context-canvas-agents-og-v2.jpg",
   heroAlt:
-    "Drawsy on a laptop — AI workspace canvas with research, strategy, design, code, GitHub, and agents; from chatbots to context, canvases, and agents",
+    "Drawsy AI on a laptop — AI workspace canvas with research, strategy, design, code, GitHub, and agents; from chatbots to context, canvases, and agents",
   readingTimeMinutes: 12,
   featured: false,
   sections,
@@ -371,9 +371,9 @@ export const aiWorkspaceContextCanvasAgentsPost: BlogPost = {
     title: "Try the new way to work",
     description:
       "Bring ideas, context, tools, and AI together on one canvas — then connect local agents when you need execution.",
-    primaryLabel: "Start building with Drawsy",
+    primaryLabel: "Start building with Drawsy AI",
     primaryHref: canvasLink,
-    secondaryLabel: "Explore Drawsy Companion",
+    secondaryLabel: "Explore Drawsy AI Companion",
     secondaryHref: "/companion",
   },
   relatedSlugs: [
@@ -397,8 +397,8 @@ export const aiWorkspaceContextCanvasAgentsPost: BlogPost = {
       href: "/context-engineering",
     },
     {
-      title: "Drawsy Companion",
-      description: "Local bridge to Codex CLI and OpenCode.",
+      title: "Drawsy AI Companion",
+      description: "Connect a local AI harness to your canvas.",
       href: "/companion",
     },
   ],

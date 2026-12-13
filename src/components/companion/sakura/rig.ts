@@ -14,7 +14,7 @@ export function initSakuraRig(): () => void {
     { name: "Cursor",      logo: "/companion/sakura/logos/cursor.svg",      url: "" },
     { name: "Pi",          logo: "/companion/sakura/logos/pi.svg",          url: "" },
     { name: "Claude Code", logo: "/companion/sakura/logos/claude-code.svg", url: "" },
-    { name: "Grok",        logo: "/companion/sakura/logos/grok.svg",        url: "" },
+    { name: "Grok Build",        logo: "/companion/sakura/logos/grok.svg",        url: "" },
     { name: "Oh My Pi",    logo: "/companion/sakura/logos/oh-my-pi.svg",    url: "" },
     { name: "Sparx",       logo: "/companion/sakura/logos/sparx.svg",       url: "" },
     { name: "OpenCode",    logo: "/icons/localai/opencode.png",    url: "" },

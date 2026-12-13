@@ -125,7 +125,7 @@ export function PlanPicker({ period, setPeriod, pricingPage }: PlanPickerProps) 
                       <EnterpriseContact href={plan.ctaHref(period)} label={plan.cta} />
                     ) : current || plan.id === "free" ? (
                       <CanvasLink className="landing-plans-cta" href={current ? "/login" : plan.ctaHref(period)}>
-                        {current ? "Open Drawsy" : plan.cta}
+                        {current ? "Open Drawsy AI" : plan.cta}
                       </CanvasLink>
                     ) : <a
                       href={checking || failed ? undefined : plan.ctaHref(period)}

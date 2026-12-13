@@ -259,8 +259,8 @@ Pagination conventions`,
     body: [
       "An [AI workspace](/ai-workspace) is one way to keep the right pieces next to each other: ideas, docs, code links, decisions, diagrams, and agent work — instead of scattering them across Slack, Notion, GitHub, whiteboards, and chat.",
       "The point is not “give AI more stuff.” It is make relationships visible so both humans and agents can use them.",
-      "On Drawsy, that often looks like idea → architecture → documentation → code → decisions → AI → implementation on one board. If you are pairing that visual layer with local coding agents such as Codex CLI or OpenCode, read [how to use a local AI coding agent with an AI canvas](/blog/local-ai-coding-agent-ai-canvas).",
-      `Try the canvas at ${canvasLink}, skim [how to start](/how-to), or see [Drawsy agents](/agents) when you want AI that works with the board — not beside it.`,
+      "On Drawsy AI, that often looks like idea → architecture → documentation → code → decisions → AI → implementation on one board. If you are pairing that visual layer with local coding agents such as Codex CLI or OpenCode, read [how to use a local AI coding agent with an AI canvas](/blog/local-ai-coding-agent-ai-canvas).",
+      `Try the canvas at ${canvasLink}, skim [how to start](/how-to), or see [Drawsy AI agents](/agents) when you want AI that works with the board — not beside it.`,
     ],
     diagram: "workspace-flow",
   },
@@ -319,7 +319,7 @@ export const contextEngineeringForAiAgentsPost: BlogPost = {
   publishedAt: "2026-08-13T10:00:00.000Z",
   updatedAt: "2026-08-23T10:00:00.000Z",
   authorSlug: "shivam-nimbalkar",
-  reviewedBy: "Drawsy engineering team",
+  reviewedBy: "Drawsy AI engineering team",
   category: "AI Agents",
   tags: [
     "AI Agents",
@@ -381,7 +381,7 @@ export const contextEngineeringForAiAgentsPost: BlogPost = {
     },
     {
       title: "Local AI coding agent + AI canvas",
-      description: "How Codex CLI / OpenCode connect to a visual workspace.",
+      description: "How local AI harnesses connect to a visual workspace.",
       href: "/blog/local-ai-coding-agent-ai-canvas",
     },
     {

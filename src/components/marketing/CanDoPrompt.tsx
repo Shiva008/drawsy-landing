@@ -17,7 +17,7 @@ export function CanDoPrompt() {
       <a
         href="#clarity"
         className="landing-cando-send"
-        aria-label="Explore Drawsy diagram examples"
+        aria-label="Explore Drawsy AI diagram examples"
       >
         <svg
           className="landing-cando-arrow"

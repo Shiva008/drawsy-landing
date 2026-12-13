@@ -299,7 +299,7 @@ export function FastSection() {
               </div>
               <p className="landing-fast-lead">
                 Whether it&apos;s something simple or complex, just describe
-                your idea to Drawsy and watch it come to life!
+                your idea to Drawsy AI and watch it come to life!
               </p>
             </div>
           </div>

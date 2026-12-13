@@ -200,7 +200,7 @@ export function AloneSection() {
                     <div className="landing-alone-shot">
                       <Image
                         src="/colaboration.png"
-                        alt="Drawsy collaboration canvas with AI sidebar"
+                        alt="Drawsy AI collaboration canvas with AI sidebar"
                         width={2824}
                         height={1680}
                         className="landing-alone-shot-img"

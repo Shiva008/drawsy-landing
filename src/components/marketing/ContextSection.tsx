@@ -25,7 +25,7 @@ const STEPS = [
     number: "2",
     align: "right",
     title: "Choose your AI",
-    body: "Pick a supported AI model or connect your own to power your creation.",
+    body: "Choose a supported AI harness or use hosted Sparx on your canvas.",
     media: <TogetherChooseAi />,
   },
   {
@@ -33,7 +33,7 @@ const STEPS = [
     number: "3",
     align: "left",
     title: "Watch it come together",
-    body: "Drawsy turns your instructions into a visual output, bringing your idea to life.",
+    body: "Drawsy AI turns your instructions into a visual output, bringing your idea to life.",
     media: (
       <Image
         src="/watchit_all_together.png"
@@ -53,7 +53,7 @@ const STEPS = [
     media: (
       <Image
         src="/assets/walkthrough-refine.png"
-        alt="Drawsy’s search panel open over a diagram"
+        alt="Drawsy AI’s search panel open over a diagram"
         width={2940}
         height={1912}
         sizes="(max-width: 480px) 130vw, 596px"

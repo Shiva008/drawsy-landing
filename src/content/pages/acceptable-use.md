@@ -4,13 +4,13 @@
 
 Effective date: 31 October 2026. Last updated: 8 December 2026.
 
-Drawsy AI ("Drawsy") is a product of Doable Works. Drawsy is owned and operated by Doable Works ("Doable Works", "we", "us", or "our"). This Acceptable Use Policy ("AUP") forms part of our [Terms of Service](/terms).
+Drawsy AI is owned and operated by Doable Works ("Doable Works", "we", "us", or "our"). This Acceptable Use Policy ("AUP") forms part of our [Terms of Service](/terms).
 
-It applies to everyone who uses Drawsy: the canvas, workspaces, real-time collaboration and voice, comments, Kanban, presentations, AI features and agents, connectors, Drawsy Companion, and shared links. That includes guests who open a shared room or link without an account.
+It applies to everyone who uses Drawsy AI: the canvas, workspaces, real-time collaboration and voice, comments, Kanban, presentations, AI features and agents, connectors, Drawsy AI Companion, and shared links. That includes guests who open a shared room or link without an account.
 
 ## Content you must not create, upload, or share
 
-Do not use Drawsy to host, generate, display, or share content that:
+Do not use Drawsy AI to host, generate, display, or share content that:
 
 - belongs to someone else and you have no right to use, or infringes copyright, trademark, or other intellectual property rights;
 - is obscene, pornographic, paedophilic, or harmful to children;
@@ -28,7 +28,7 @@ Do not use AI features to generate anything prohibited by the content rules abov
 
 Do not present AI-generated images, voices, or documents of real people as genuine when they are not, or use them to deceive.
 
-Do not try to bypass the safety controls of Drawsy or of the model provider, or to extract model weights, system prompts, or other non-public parts of the service.
+Do not try to bypass the safety controls of Drawsy AI or of the model provider, or to extract model weights, system prompts, or other non-public parts of the service.
 
 Do not rely on AI output alone for medical, legal, financial, employment, or other decisions with serious effects on people. Have a qualified person review it.
 
@@ -50,15 +50,15 @@ Connect only accounts and sources that you are authorised to use.
 
 Do not use connectors to access, collect, or expose data you are not permitted to access.
 
-When you bring personal data about other people into Drawsy (for example from email, calendar, or files), you are responsible for having the right to use it that way.
+When you bring personal data about other people into Drawsy AI (for example from email, calendar, or files), you are responsible for having the right to use it that way.
 
 ## Security and technical misuse
 
 You must not:
 
-- probe, scan, or test the security of Drawsy without our written permission (see reporting below);
+- probe, scan, or test the security of Drawsy AI without our written permission (see reporting below);
 - bypass sign-in, access controls, plan or fair-use limits, or payment;
-- access Drawsy through automated means other than the interfaces we provide or document, or scrape the service at scale;
+- access Drawsy AI through automated means other than the interfaces we provide or document, or scrape the service at scale;
 - create accounts in bulk or use multiple free accounts to avoid limits;
 - overload or interfere with the service, other users, or our providers' infrastructure; or
 - reverse engineer the service, except where the law allows it.

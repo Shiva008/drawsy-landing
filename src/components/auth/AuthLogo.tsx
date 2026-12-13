@@ -22,7 +22,7 @@ export function AuthLogo({
         priority
       />
       {showWordmark ? (
-        <span className="auth-nav-logo-text">{brand.wordmark}</span>
+        <span className="auth-nav-logo-text">{brand.name}</span>
       ) : null}
     </Link>
   );

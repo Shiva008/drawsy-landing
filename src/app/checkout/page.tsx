@@ -15,7 +15,7 @@ export default function CheckoutPage() {
   return (
     <main className="checkout">
       <Link className="checkout-brand" href="/">
-        <Image src="/assets/drawsy-mark.svg" alt="" width={32} height={32} /> DrawsyAI
+        <Image src="/assets/drawsy-mark.svg" alt="" width={32} height={32} /> Drawsy AI
       </Link>
       <Suspense fallback={<p role="status">Preparing checkout…</p>}>
         <BillingCheckout />

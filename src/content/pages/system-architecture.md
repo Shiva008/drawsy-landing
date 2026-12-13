@@ -35,7 +35,7 @@ GitHub
    ↓
 Project context
    ↓
-Drawsy canvas
+Drawsy AI canvas
    ↓
 Architecture map
    ↓
@@ -77,7 +77,7 @@ AWS resources
       ↓
 Infrastructure context
       ↓
-Drawsy canvas
+Drawsy AI canvas
       ↓
 Editable architecture
       ↓
@@ -91,7 +91,7 @@ Reason / redesign
 
 ## Give coding agents the architecture behind the task
 
-Architecture without implementation context is incomplete. Implementation without architecture context is risky. Drawsy AI provides a visual project layer so supported coding workflows — including Codex CLI and OpenCode CLI via Companion — can work from selected workspace context rather than an isolated prompt.
+Architecture without implementation context is incomplete. Implementation without architecture context is risky. Drawsy AI provides a visual project layer so supported coding workflows — including supported local AI harnesses via Companion — can work from selected workspace context rather than an isolated prompt.
 
 Learn what [AI coding agents](/ai-coding-agents) are, then use this page for the architecture → agent → build loop.
 
@@ -140,7 +140,7 @@ Repository
     ↕
  DRAW.md
     ↕
-Drawsy canvas
+Drawsy AI canvas
     ↕
 Coding agent
 ```
@@ -177,7 +177,7 @@ For the category, see [AI workspace](/ai-workspace) and [AI canvas](/ai-canvas).
 
 For sources and grounding, see [connected context](/connected-context) and [context engineering](/context-engineering).
 
-For the agent layer, see [AI coding agents](/ai-coding-agents) and [Drawsy Companion](/companion).
+For the agent layer, see [AI coding agents](/ai-coding-agents) and [Drawsy AI Companion](/companion).
 
 Start free: https://drawsyai.com
 
@@ -187,7 +187,7 @@ Start free: https://drawsyai.com
 
 An AI system architecture tool helps you design, understand, and communicate software architecture with visual maps plus project context — not only static diagrams. Drawsy AI is an AI workspace used for that work.
 
-### Can Drawsy create system architecture diagrams?
+### Can Drawsy AI create system architecture diagrams?
 
 Yes. You can map services, dependencies, and flows on an infinite canvas, with AI helping expand or question the design from the context you authorize.
 
@@ -195,13 +195,13 @@ Yes. You can map services, dependencies, and flows on an infinite canvas, with A
 
 Yes. Connect GitHub and related sources, map the architecture on the canvas, and ask AI about relationships in the context you selected.
 
-### Can Drawsy visualize AWS infrastructure?
+### Can Drawsy AI visualize AWS infrastructure?
 
 Yes. Connect AWS resource context, bring infrastructure onto the canvas as editable architecture, and reason about or redesign it beside application design — without replacing the AWS console.
 
 ### What is DRAW.md?
 
-DRAW.md keeps architecture close to the code: a project document in the repository that can render into editable Drawsy canvas content and stay available to coding agents working from that workspace.
+DRAW.md keeps architecture close to the code: a project document in the repository that can render into editable Drawsy AI canvas content and stay available to coding agents working from that workspace.
 
 ### Can I connect GitHub to an architecture workspace?
 
@@ -213,12 +213,12 @@ AI can help explore options, structure incomplete designs, and question gaps. It
 
 ### Can I use coding agents with my architecture?
 
-Yes. Architecture and project context on the canvas can inform coding-agent workflows, including Codex CLI and OpenCode CLI via Drawsy Companion.
+Yes. Architecture and project context on the canvas can inform coding-agent workflows, including supported local AI harnesses via Drawsy AI Companion.
 
 ### Can I turn architecture into working software?
 
 Drawsy AI supports continuing past the diagram — agents, code, and live previews — so architecture work can feed implementation and refinement on the same workspace.
 
-### Does Drawsy replace my architecture or diagramming tools?
+### Does Drawsy AI replace my architecture or diagramming tools?
 
 No. Drawsy AI is a visual workspace around your existing stack — cloud console, Git, IDE, and docs — not a replacement for them.

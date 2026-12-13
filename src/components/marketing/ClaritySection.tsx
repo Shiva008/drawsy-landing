@@ -4,7 +4,7 @@ import { ScrollCurve } from "./ScrollCurve";
 import styles from "./ScrollCurve.module.css";
 
 const aiLogos = [
-  "OpenCode", "Claude Code", "Cursor", "Grok",
+  "OpenCode", "Claude Code", "Cursor", "Grok Build",
   "Codex", "Sparx", "Oh My Pi", "Pi",
 ] as const;
 
@@ -22,13 +22,13 @@ export function ClaritySection() {
           </h2>
           <p>
             Whether it&apos;s something simple or complex, just describe your
-            idea to Drawsy and watch it come to life!
+            idea to Drawsy AI and watch it come to life!
           </p>
         </div>
         <div className={`${styles.card} ${styles.firstCard}`}>
           <Image
             src="/create_digrams.png"
-            alt="Drawsy canvas showing a generated diagram"
+            alt="Drawsy AI canvas showing a generated diagram"
             fill
             quality={90}
             sizes="(max-width: 680px) 36vw, (max-width: 1440px) 22vw, 320px"
@@ -41,8 +41,8 @@ export function ClaritySection() {
             Work With the <span className={styles.hand}><span className={styles.accent}>AI</span> You Love.</span>
           </h2>
           <p>
-            Connect your preferred AI models, run local models, and build with
-            the intelligence you trust, all while staying in control.
+            Choose a supported AI harness, work locally with Companion, or use
+            Cloud Workspace to run your agent in the cloud.
           </p>
         </div>
         <div className={`${styles.card} ${styles.secondCard}`} aria-hidden="true">
@@ -59,7 +59,7 @@ export function ClaritySection() {
           </h2>
           <p>
             Got something else in mind? Describe it, explore possibilities,
-            and let Drawsy bring your next big idea to life.
+            and let Drawsy AI bring your next big idea to life.
           </p>
         </div>
         <div className={`${styles.card} ${styles.thirdCard}`}>

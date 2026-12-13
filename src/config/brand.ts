@@ -1,8 +1,6 @@
 export const brand = {
   name: "Drawsy AI",
-  /** Compact nav / logo lockup (no space) */
-  wordmark: "DrawsyAI",
-  shortName: "Drawsy",
+  heroLead: "Drawsy",
 
   tagline: "A canvas that thinks with you.",
   definition: "Drawsy AI is an AI-native visual workspace for developers and teams.",

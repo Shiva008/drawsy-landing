@@ -40,7 +40,7 @@ export function getAuthErrorMessage(
       return "Your session expired. Sign in again.";
     case "AUTH_UNAVAILABLE":
     case "AUTH_FAILED":
-      return "Drawsy could not start your session. Please try again shortly.";
+      return "Drawsy AI could not start your session. Please try again shortly.";
     default:
       return mode === "reset"
         ? "We could not send the reset email. Please try again."

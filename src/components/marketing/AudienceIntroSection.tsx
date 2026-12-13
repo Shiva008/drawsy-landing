@@ -1,6 +1,6 @@
 import { AudienceLead } from "@/components/marketing/AudienceLead";
 
-/** Figma Desktop-22 — “Who is DrawsyAI for?” band (y=1116), before use-case cards */
+/** Figma Desktop-22 — “Who is Drawsy AI for?” band (y=1116), before use-case cards */
 export function AudienceIntroSection() {
   return (
     <section
@@ -13,7 +13,7 @@ export function AudienceIntroSection() {
           <h2 id="landing-audience-title" className="landing-audience-kicker">
             Who is{" "}
             <br />
-            <span className="landing-audience-kicker-brand">DrawsyAI</span>{" "}
+            <span className="landing-audience-kicker-brand">Drawsy AI</span>{" "}
             for?
           </h2>
           <AudienceLead />

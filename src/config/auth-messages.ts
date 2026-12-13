@@ -21,5 +21,5 @@ export const authMessages = {
     "Your email is not verified yet. Open the link, then try again.",
   redirecting: "Taking you to your workspace…",
   firebaseNotConfigured:
-    "Drawsy authentication is not configured. Set NEXT_PUBLIC_DRAWSY_FIREBASE_CONFIG.",
+    "Drawsy AI authentication is not configured. Set NEXT_PUBLIC_DRAWSY_FIREBASE_CONFIG.",
 } as const;

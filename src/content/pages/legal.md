@@ -2,7 +2,7 @@
 
 ## Legal business name
 
-Drawsy AI ("Drawsy") is a product of Doable Works. Drawsy is owned and operated by Doable Works.
+Drawsy AI is owned and operated by Doable Works.
 
 The legal name of the business that operates Drawsy AI is Doable Works. Doable Works is a Partnership registered in India and is the legal entity responsible for the service at https://app.drawsyai.com and https://drawsyai.com.
 

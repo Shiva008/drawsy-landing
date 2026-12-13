@@ -22,7 +22,7 @@ export function EnterpriseContact({ href, label }: { href: string; label: string
         const field = (key: string) => String(data.get(key) ?? "").trim();
         if (!field("message")) return setStatus("Please describe what your team needs.");
         const body = [
-          "Hi Shivam,", "", "I’d like to learn more about Drawsy Enterprise.",
+          "Hi Shivam,", "", "I’d like to learn more about Drawsy AI Enterprise.",
           ...(field("company") ? ["Organization: " + field("company")] : []),
           "Reply to: " + field("email"), "", field("message"), "", "Thank you!"
         ].join("\r\n");

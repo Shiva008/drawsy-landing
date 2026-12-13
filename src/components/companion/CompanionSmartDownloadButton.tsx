@@ -38,8 +38,8 @@ export function CompanionSmartDownloadButton({
         : {})}
       aria-label={
         platform
-          ? `Install Drawsy Companion on ${platform.name}`
-          : "Choose your platform to install Drawsy Companion"
+          ? `Install Drawsy AI Companion on ${platform.name}`
+          : "Choose your platform to install Drawsy AI Companion"
       }
     >
       <span className="landing-btn-label">{label}</span>

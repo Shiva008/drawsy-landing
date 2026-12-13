@@ -39,7 +39,7 @@ export function MagicSection() {
 
             <p className="landing-magic-body">
               Get more out of your AI with powerful harnesses built for
-              different workflows. Connect them to Drawsy and create, execute,
+              different workflows. Connect them to Drawsy AI and create, execute,
               and manage complex tasks with greater efficiency.
             </p>
           </div>

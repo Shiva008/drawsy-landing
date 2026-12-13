@@ -7,7 +7,7 @@ import { CompanionConnectSection } from "@/components/companion/CompanionConnect
 /**
  * Full companion install + connect flow:
  * 1. Install: "3 ways to Install" tabs (direct download, terminal, AI agent)
- * 2. Connect (5-step walkthrough + Open Drawsy)
+ * 2. Connect (5-step walkthrough + Open Drawsy AI)
  */
 export function CompanionInstallFlow() {
   return (

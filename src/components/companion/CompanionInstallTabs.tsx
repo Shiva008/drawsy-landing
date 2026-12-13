@@ -230,7 +230,7 @@ export function CompanionInstallTabs() {
           <div className="ci-panel">
             <Image
               src="/preview_drawsy.png"
-              alt="Drawsy canvas with drawing and diagram tools"
+              alt="Drawsy AI canvas with drawing and diagram tools"
               width={2828}
               height={1684}
               sizes="(max-width: 960px) 86vw, min(70vw, 960px)"

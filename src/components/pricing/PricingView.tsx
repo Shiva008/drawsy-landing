@@ -44,7 +44,7 @@ export function PricingView() {
 
       <section
         className="pricing-trust"
-        aria-label="Why Drawsy"
+        aria-label="Why Drawsy AI"
         data-reveal
         data-reveal-stagger
       >

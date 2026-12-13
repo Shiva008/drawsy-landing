@@ -29,7 +29,7 @@ async function clearLocalSession() {
 }
 
 /**
- * Revoke Drawsy session (best-effort), clear billing cookie via BFF,
+ * Revoke Drawsy AI session (best-effort), clear billing cookie via BFF,
  * notify other surfaces, and Firebase sign-out.
  * Local sign-out always completes so tabs/cookies cannot desync.
  */

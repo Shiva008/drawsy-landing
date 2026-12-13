@@ -6,7 +6,7 @@ import styles from "./HeroRibbon.module.css";
 const messages = [
   "Big ideas deserve clear visuals",
   "From scattered thoughts to structured thinking",
-  "Imagine it. Prompt it. Drawsy it.",
+  "Imagine it. Prompt it. Create it.",
 ];
 
 // Vector 49 bounds, with the crest aligned to the Figma lettering guide.

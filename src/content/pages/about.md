@@ -2,7 +2,7 @@
 
 > A canvas that thinks with you
 
-Drawsy is an AI workspace for visual thinking and collaboration. Teams draw on an infinite canvas, connect tools and project context, collaborate in real time, and ask AI grounded in their work.
+Drawsy AI is an AI workspace for visual thinking and collaboration. Teams draw on an infinite canvas, connect tools and project context, collaborate in real time, and ask AI grounded in their work.
 
 Drawsy AI is a product of Doable Works.
 

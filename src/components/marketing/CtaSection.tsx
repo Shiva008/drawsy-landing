@@ -28,11 +28,11 @@ export function CtaSection() {
           </h2>
           <p className="landing-cta-subtitle">
             Bring your ideas, information, and complexity to{" "}
-            {brand.shortName}—and turn them into something you can see,
+            {brand.name}—and turn them into something you can see,
             understand, and explore.
           </p>
           <CanvasLink href={authConfig.routes.signup} className="landing-cta-btn">
-            Visualise with {brand.shortName}
+            Visualise with {brand.name}
           </CanvasLink>
           <nav className="landing-cta-links" aria-label="More">
             {CTA_LINKS.map((link) => (

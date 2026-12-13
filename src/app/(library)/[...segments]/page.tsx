@@ -18,7 +18,7 @@ async function lookup({ params }: Props) {
 }
 export async function generateMetadata(props: Props) {
   const { title, summary: description, path } = await lookup(props);
-  return { title, description, alternates: { canonical: path },
+  return { title: title.includes(siteConfig.name) ? { absolute: title } : title, description, alternates: { canonical: path },
     openGraph: { title, description, url: path, images: [socialImage] } };
 }
 export default async function Guide(props: Props) {

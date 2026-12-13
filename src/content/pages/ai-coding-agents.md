@@ -110,7 +110,7 @@ Autonomy also raises stakes. Unguarded agents can delete tests, leak secrets int
 
 ## How Drawsy AI relates
 
-Drawsy AI gives coding workflows a visual project context around the agent. Developers can map architecture, connect project sources, and use Drawsy Companion to bridge the canvas with tools such as Codex CLI and OpenCode CLI.
+Drawsy AI gives coding workflows a visual project context around the agent. Developers can map architecture, connect project sources, and use Drawsy AI Companion to bridge the canvas with tools such as Claude Code, Codex CLI, OpenCode, and Pi.
 
 Sketch boundaries on the board at https://drawsyai.com, connect a repo or docs when you need richer answers, and keep planning next to the same context the agent should respect. Drawsy AI Agents help with workspace-grounded research, structure, and analysis — they are not a replacement for your editor agent or CI.
 
@@ -125,7 +125,7 @@ Project sources
    +
 Repository
    ↓
-Drawsy Companion
+Drawsy AI Companion
    ↓
 Coding agent
 ```
@@ -138,7 +138,7 @@ Developers can apply these workflows in an [AI workspace for developers](/use-ca
 
 An [AI workspace](/ai-workspace) is where visual work, sources, and AI share context; an [AI canvas](/ai-canvas) is the surface for architecture and decisions.
 
-For the local bridge to Codex CLI and OpenCode CLI, see [Drawsy Companion](/companion).
+To connect your preferred local AI harness, see [Drawsy AI Companion](/companion).
 
 ## Try it
 
@@ -169,4 +169,4 @@ Not perfectly, and not all at once. Agents work from retrieved or selected slice
 
 ### How does Drawsy AI work with AI coding agents?
 
-Drawsy AI provides a visual canvas for architecture and decisions, connected project sources, and Drawsy Companion to bridge the canvas with local agents such as Codex CLI and OpenCode CLI — so coding work stays tied to project context.
+Drawsy AI provides a visual canvas for architecture and decisions, connected project sources, and Drawsy AI Companion to bridge the canvas with local agents such as Claude Code, Codex CLI, OpenCode, and Pi — so coding work stays tied to project context.

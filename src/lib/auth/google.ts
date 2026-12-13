@@ -43,7 +43,7 @@ const postToken = async <T>(path: string, idToken: string, user: User): Promise<
     }
     if (response.status === 503) {
       throw authFailure(
-        "Drawsy is temporarily unavailable. Try again in a moment.",
+        "Drawsy AI is temporarily unavailable. Try again in a moment.",
         "AUTH_UNAVAILABLE",
       );
     }
@@ -124,11 +124,11 @@ export async function exchangeDrawsyAuthHandoff(code: string): Promise<User> {
     body: JSON.stringify({ code }),
   });
   if (!response.ok) {
-    throw new Error("The Drawsy account handoff is invalid or expired.");
+    throw new Error("The Drawsy AI account handoff is invalid or expired.");
   }
   const payload = (await response.json()) as { customToken?: string };
   if (!payload.customToken) {
-    throw new Error("The Drawsy account handoff is invalid or expired.");
+    throw new Error("The Drawsy AI account handoff is invalid or expired.");
   }
   return (await signInWithCustomToken(getDrawsyAuth(), payload.customToken))
     .user;

@@ -1,5 +1,7 @@
+import { brand } from "./brand";
+
 /**
- * Drawsy uses two hosts on the same brand:
+ * Drawsy AI uses two hosts on the same brand:
  *
  * app.drawsyai.com         → Landing, login, public marketing
  * drawsyai.com             → Free canvas / authenticated workspace
@@ -43,8 +45,7 @@ export function isDrawsyCanvasOrigin(origin: string): boolean {
 }
 
 export const siteConfig = {
-  name: "Drawsy AI",
-  shortName: "Drawsy",
+  name: brand.name,
   url: domains.marketing,
   /** Free canvas on the product host. */
   appUrl: domains.product,

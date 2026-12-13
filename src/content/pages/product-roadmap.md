@@ -131,7 +131,7 @@ Yes. Connect docs, files, conversations, and meeting notes so research stays bes
 
 Yes. Keep the roadmap connected to engineering workflows and architecture so delivery teams share the same plan. See the developers and system architecture use cases.
 
-### Is Drawsy a project management tool?
+### Is Drawsy AI a project management tool?
 
 No. Drawsy AI is a visual AI workspace for planning and context. It does not replace your project tracker — it connects planning artifacts to the systems and tasks around them.
 

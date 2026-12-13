@@ -76,8 +76,8 @@ export function LoveSection() {
             <span className="landing-love-title-word">AI You Love</span>.
           </h2>
           <p className="landing-love-lead">
-            Connect your preferred AI models, run local models, and build with
-            the intelligence you trust, all while staying in control.
+            Choose a supported AI harness, work locally with Companion, or use
+            Cloud Workspace to run your agent in the cloud.
           </p>
 
           <article className="landing-love-card is-codex">
@@ -161,7 +161,7 @@ export function LoveSection() {
             </div>
             <Image
               src="/preview_drawsy.png"
-              alt="Drawsy canvas live preview"
+              alt="Drawsy AI canvas live preview"
               width={2828}
               height={1684}
               className="landing-love-preview-shot"

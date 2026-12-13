@@ -41,7 +41,7 @@ export function AuthNavbar() {
   let ctaLabel = "Login";
   if (signedIn) {
     ctaHref = authConfig.routes.login;
-    ctaLabel = "Open Drawsy";
+    ctaLabel = "Open Drawsy AI";
   } else if (onLoginFlow) {
     ctaHref = authConfig.routes.signup + returnQuery;
     ctaLabel = "Sign Up";

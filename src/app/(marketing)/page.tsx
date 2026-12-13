@@ -67,7 +67,7 @@ export default function MarketingHomePage() {
 
             <div className="landing-hero-copy">
               <h1 className="landing-hero-title">
-                {brand.shortName} <span className="landing-hero-title-ai">AI</span>
+                {brand.heroLead} <span className="landing-hero-title-ai">AI</span>
               </h1>
 
               <p className="landing-hero-subtitle">
@@ -82,7 +82,7 @@ export default function MarketingHomePage() {
                 className="landing-btn-primary"
               >
                 <span className="landing-btn-label">
-                  Visualise with {brand.shortName}
+                  Visualise with {brand.name}
                 </span>
               </CanvasLink>
               <a href="#how-it-works" className="landing-btn-secondary">

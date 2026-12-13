@@ -13,7 +13,7 @@ export default async function BillingPage({ searchParams }: {
 }) {
   const params = await searchParams;
   return <main className="checkout">
-    <Link className="checkout-brand" href="/">DrawsyAI</Link>
+    <Link className="checkout-brand" href="/">Drawsy AI</Link>
     <section className="checkout-panel result">
       <h1>Subscription <span>renewal</span></h1>
       <Renewal key={params.handoff || params.from || "direct"} fromCanvas={params.from === "canvas"} expired={!!params.handoff} />

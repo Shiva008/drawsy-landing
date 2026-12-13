@@ -9,7 +9,7 @@ import {
 } from "@/lib/companion/content";
 
 /**
- * Desktop-43 Frame 191: orange "Use Drawsy with Companion" stepper.
+ * Desktop-43 Frame 191: orange "Use Drawsy AI with Companion" stepper.
  * Desktop: the section pins and scrolling moves through the steps (the ring shows progress
  * within a step); clicking a dot scrolls to that step. When nobody scrolls, the steps run
  * on their own every few seconds, also with the cursor over them (phones: always, no pin).

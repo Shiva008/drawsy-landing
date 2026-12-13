@@ -4,12 +4,12 @@ import { browserLocalPersistence, browserSessionPersistence, indexedDBLocalPersi
 const firebaseConfig = () => {
   const raw = process.env.NEXT_PUBLIC_DRAWSY_FIREBASE_CONFIG;
   if (!raw) {
-    throw new Error("Drawsy authentication is not configured.");
+    throw new Error("Drawsy AI authentication is not configured.");
   }
   try {
     return JSON.parse(raw) as Record<string, string>;
   } catch {
-    throw new Error("Drawsy authentication configuration is invalid.");
+    throw new Error("Drawsy AI authentication configuration is invalid.");
   }
 };
 

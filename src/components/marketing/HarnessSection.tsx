@@ -44,7 +44,7 @@ export const harnesses = [
     ),
   },
   {
-    name: "Grok",
+    name: "Grok Build",
     icon: (
       <svg viewBox="0 0 24 24" fill="#111">
         <path d="M1 8h5l5.5 7.1L21 3h2l-9.1 14.6 3.7 5.4h-5L1 8Zm0 15 6.1-7.5 2.2 3L5.5 23H1ZM19 12l4-6v17h-4V12Z" />
@@ -96,8 +96,8 @@ export function HarnessSection() {
           <div className={styles.intro}>
             <h2 id="harness-title" className={styles.title}>Host your agent harness.</h2>
             <p className={styles.description}>
-              Choose a ready-made harness or bring your own. Keep each customer’s
-              tools, files, and credentials in a separate sandbox.
+              Choose a cloud harness for your workspace or use hosted Sparx.
+              Companion connects supported local tools on your computer.
             </p>
           </div>
 

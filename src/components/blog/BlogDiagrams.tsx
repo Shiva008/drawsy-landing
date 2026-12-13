@@ -355,11 +355,11 @@ function LocalAgentMachineDiagram() {
 
 function CompanionBridgeDiagram() {
   return (
-    <DiagramShell title="Drawsy Companion bridge">
+    <DiagramShell title="Drawsy AI Companion bridge">
       <div className="flex flex-col items-center py-2">
-        <FlowCard label="Drawsy canvas" tone="purple" icon={LayoutDashboard} />
+        <FlowCard label="Drawsy AI canvas" tone="purple" icon={LayoutDashboard} />
         <FlowArrow />
-        <FlowCard label="Drawsy Companion (local)" tone="cyan" icon={Monitor} />
+        <FlowCard label="Drawsy AI Companion (local)" tone="cyan" icon={Monitor} />
         <FlowArrow />
         <div className="grid w-full max-w-[420px] gap-2 sm:grid-cols-2">
           <FlowCard label="Codex CLI" tone="amber" icon={Terminal} />
@@ -369,7 +369,7 @@ function CompanionBridgeDiagram() {
         <FlowCard label="Local project" tone="green" icon={FolderTree} />
       </div>
       <p className="mt-3 text-center text-[11px] text-stone-600">
-        One coding agent is enough — pick Codex or OpenCode.
+        These are two examples. Choose any supported local harness.
       </p>
     </DiagramShell>
   );
@@ -719,7 +719,7 @@ function MissingLayerDiagram() {
           <FlowCard label="Requirements" tone="neutral" />
         </div>
         <FlowArrow />
-        <FlowCard label="Drawsy canvas" tone="purple" icon={LayoutDashboard} />
+        <FlowCard label="Drawsy AI canvas" tone="purple" icon={LayoutDashboard} />
         <FlowArrow />
         <div className="grid w-full max-w-[420px] gap-2 sm:grid-cols-2">
           <FlowCard label="AI context" tone="cyan" icon={Brain} />

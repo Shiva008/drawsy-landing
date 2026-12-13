@@ -37,8 +37,8 @@ export function DesktopDownloadCard() {
     : "/companion#download";
   const title =
     platform != null
-      ? `Drawsy for ${platform.name}`
-      : "Drawsy for your desktop";
+      ? `Drawsy AI for ${platform.name}`
+      : "Drawsy AI for your desktop";
   const external = href.startsWith("http");
 
   return (
@@ -67,7 +67,7 @@ export function DesktopDownloadCard() {
           {...(external
             ? { target: "_blank", rel: "noopener noreferrer" }
             : {})}
-          aria-label={getCompanionInstallLabel(os, "Download Drawsy")}
+          aria-label={getCompanionInstallLabel(os, "Download Drawsy AI")}
         >
           <span>Download</span>
           <DownloadIcon />

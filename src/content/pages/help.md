@@ -31,11 +31,11 @@ Yes. Guest mode lets you open https://drawsyai.com and use the canvas without si
 
 Sign in when you want persistence across devices, sharing, version history (Pro+), or team collaboration. Guest sessions may be ephemeral until you create an account.
 
-### How does Drawsy authentication work?
+### How does Drawsy AI authentication work?
 
-Drawsy uses Firebase Authentication. Choose Google, X, or email/password at /login; email accounts must verify their address before entering the workspace.
+Drawsy AI uses Firebase Authentication. Choose Google, X, or email/password at /login; email accounts must verify their address before entering the workspace.
 
-New users get an account automatically and enter the canvas directly — there is no workspace picker. Forgot-password and verification emails are handled by Firebase. Manage your profile in [Drawsy](https://drawsyai.com).
+New users get an account automatically and enter the canvas directly — there is no workspace picker. Forgot-password and verification emails are handled by Firebase. Manage your profile in [Drawsy AI](https://drawsyai.com).
 
 ### Saving & sharing
 
@@ -45,9 +45,9 @@ Choose a plan on [Pricing](/pricing). After checkout, you’ll return to your ca
 
 ### Connectors
 
-Connectors bring documents, code, conversations, and data into your workspace so AI can use project context. You control what Drawsy can access — it reads only what you authorize.
+Connectors bring documents, code, conversations, and data into your workspace so AI can use project context. You control what Drawsy AI can access — it reads only what you authorize.
 
-Basic connectors are on Free; all connectors unlock on Pro and above. See the Connectors section on the home page (/#connectors) for the full list. Connector scope does not grant Drawsy unlimited memory — context is assembled from what you connect at question time.
+Basic connectors are on Free; all connectors unlock on Pro and above. See the Connectors section on the home page (/#connectors) for the full list. Connector scope does not grant Drawsy AI unlimited memory — context is assembled from what you connect at question time.
 
 ### Agents
 

@@ -93,9 +93,9 @@ Learn what [AI coding agents](/ai-coding-agents) are and how they differ from as
 
 ## Bring the canvas into your development workflow
 
-Drawsy Companion connects the Drawsy canvas with local project folders and tools such as Codex CLI and OpenCode CLI. Your project files stay on your machine; the canvas holds the spatial map of what you are building.
+Drawsy AI Companion connects your canvas with local project folders and tools such as Claude Code, Codex CLI, OpenCode, and Pi. Your project files stay on your machine; the canvas holds the spatial map of what you are building.
 
-Explore [Drawsy Companion](/companion) for installers and setup. Companion is a local bridge — whether prompts reach an external model still depends on the coding agent and provider you configure.
+Explore [Drawsy AI Companion](/companion) for installers and setup. Companion is a local bridge — whether prompts reach an external model still depends on the coding agent and provider you configure.
 
 ## Why a visual workspace?
 
@@ -131,7 +131,7 @@ Yes. GitHub is a core connector for developer workflows. You authorize access an
 
 ### Can developers use AI coding agents with Drawsy AI?
 
-Yes. Drawsy AI provides a visual project layer around agent workflows, and Drawsy Companion bridges the canvas with local tools such as Codex CLI and OpenCode CLI.
+Yes. Drawsy AI provides a visual project layer around agent workflows, and Companion bridges the canvas with local tools such as Claude Code, Codex CLI, OpenCode, and Pi.
 
 ### Does Drawsy AI replace my IDE?
 
@@ -141,6 +141,6 @@ No. Drawsy AI is a visual workspace around your existing tools — editor, GitHu
 
 Yes. You can open the canvas at https://drawsyai.com in guest mode without an account. Sign in when you need to save, share, or use account features.
 
-### What coding tools work with Drawsy Companion?
+### What coding tools work with Drawsy AI Companion?
 
-Drawsy Companion currently documents bridges for Codex CLI and OpenCode CLI, plus local project folders. See the Companion page for the latest supported setup.
+Drawsy AI Companion connects your local project folders to supported harnesses such as Claude Code, Codex, OpenCode, and Pi. See [the setup guide](/companion#after-install) for details.

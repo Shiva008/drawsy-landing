@@ -145,7 +145,7 @@ export function ConnectedSection() {
             <span className="landing-cando-accent">context.</span>
           </h2>
           <p className="landing-connected-lead">
-            Bring the tools and information you already use into Drawsy.
+            Bring the tools and information you already use into Drawsy AI.
           </p>
 
           <ul className="landing-connected-tiles" aria-label="Supported connectors">

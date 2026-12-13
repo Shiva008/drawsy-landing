@@ -26,7 +26,7 @@ function subscribe(notify: () => void) {
         if (!user) return publish(false);
         try {
           const { claims } = await user.getIdTokenResult();
-          // A provider credential alone is not a completed Drawsy login.
+          // A provider credential alone is not a completed Drawsy AI login.
           if (current === revision && auth.currentUser === user) {
             publish(typeof claims.drawsySessionId === "string" && !!claims.drawsySessionId);
           }

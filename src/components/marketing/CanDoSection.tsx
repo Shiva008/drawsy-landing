@@ -27,7 +27,7 @@ function easeInCubic(t: number) {
   return t ** 3;
 }
 
-/** “And, What can you actually do with drawsy?” → handoff to Create Diagrams. */
+/** “And, What can you actually do with Drawsy AI?” → handoff to Create Diagrams. */
 export function CanDoSection() {
   const sectionRef = useRef<HTMLElement>(null);
 
@@ -252,7 +252,7 @@ export function CanDoSection() {
                 </span>
               </span>
               {" "}
-              <span className="landing-cando-text">Drawsy?</span>
+              <span className="landing-cando-text">Drawsy AI?</span>
             </span>
           </h2>
 

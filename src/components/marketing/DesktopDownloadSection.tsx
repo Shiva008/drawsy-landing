@@ -19,7 +19,7 @@ export function DesktopDownloadSection() {
               <span className="landing-cando-accent">desktop.</span>
             </h2>
             <p className="landing-desktop-lead">
-              Download Drawsy for your operating system and turn scattered
+              Download Drawsy AI for your operating system and turn scattered
               information into visual understanding.
             </p>
 
@@ -29,7 +29,7 @@ export function DesktopDownloadSection() {
 
             <h3 className="landing-desktop-more">Looking for more?</h3>
             <p className="landing-desktop-more-lead">
-              Explore Drawsy&apos;s resource, extensions, and supported tools in
+              Explore Drawsy AI&apos;s resource, extensions, and supported tools in
               one place.
             </p>
             <Link href="/resources" className="landing-desktop-explore">

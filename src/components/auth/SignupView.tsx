@@ -35,7 +35,7 @@ function SignupViewInner() {
 
       <h1 className="auth-title">Start seeing it <span>differently.</span></h1>
       <p className="auth-subtitle">
-        Create your Drawsy account and turn information into visual
+        Create your Drawsy AI account and turn information into visual
         understanding.
       </p>
 

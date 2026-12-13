@@ -1,3 +1,4 @@
+import { companionHelp, companionPageMeta } from "./companion/content";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { blogPosts } from "@/content/blog";
@@ -9,7 +10,7 @@ import { siteConfig } from "@/config/site";
 const main = [
   { path: "/", title: brand.name, summary: brand.definition },
   { path: "/pricing", title: "Pricing", summary: "Compare Free, Pro, Pro 2 and Enterprise." },
-  { path: "/companion", title: "Drawsy Companion", summary: "Connect local AI tools to Drawsy on Windows, macOS and Linux." },
+  { path: "/companion", title: "Drawsy AI Companion", summary: companionPageMeta.description },
   { path: "/blog", title: "Drawsy AI Blog", summary: "Articles about visual thinking, software architecture and AI agents." },
 ];
 
@@ -33,7 +34,11 @@ export async function markdown(path: string) {
     "/": [brand.tagline, brand.supportingCopy, "[Open the canvas](" + siteConfig.appUrl + ")"],
     "/blog": blogPosts.map(post => "- [" + post.title + "](" + absolute("/blog/" + post.slug) + ")"),
     "/pricing": pricingPlans.map(plan => "## " + plan.name + "\n\n" + (plan.id === "enterprise" ? "Custom pricing" : plan.price.monthly + " monthly, " + plan.price.yearly + " yearly") + "\n\n" + plan.features.map(f => "- " + (typeof f === "string" ? f : f.label)).join("\n")),
-    "/companion": ["[Installation options](" + absolute("/companion#download") + ")", "[Setup guide](" + absolute("/companion#after-install") + ")"],
+    "/companion": [
+      "[Installation options](" + absolute("/companion#download") + ")",
+      "[Setup guide](" + absolute("/companion#after-install") + ")",
+      ...companionHelp.items.map(item => "## " + item.question + "\n\n" + item.answer),
+    ],
   };
   return ["# " + entry.title, entry.summary, ...content[path as keyof typeof content]].join("\n\n");
 }

@@ -19,9 +19,9 @@ Three long-form blog posts cover AI workspaces, local coding agents with Compani
 - RSS feed at /blog/rss.xml
 - Author pages for Shivam Nimbalkar and Drawsy AI Team
 
-## 2026-08-15 — Drawsy Companion launch
+## 2026-08-15 — Drawsy AI Companion launch
 
-Drawsy Companion connects local Codex CLI and OpenCode workflows to the visual canvas. Free desktop app for Windows, macOS, and Linux.
+Drawsy AI Companion connects local Codex CLI and OpenCode workflows to the visual canvas. Free desktop app for Windows, macOS, and Linux.
 
 - Local bridge between coding agents and canvas context
 - Dedicated /companion page with install guides

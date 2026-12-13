@@ -66,7 +66,7 @@ export function CompanionHelpSection() {
             </svg>
             <Image
               src="/companion/companion-teddy.webp"
-              alt="Drawsy mascot in a knit hat, typing on a laptop"
+              alt="Drawsy AI mascot in a knit hat, typing on a laptop"
               width={1024}
               height={1024}
               sizes="(max-width: 820px) 92vw, 670px"

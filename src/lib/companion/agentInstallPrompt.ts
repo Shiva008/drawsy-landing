@@ -4,7 +4,7 @@ import { companionRelease, companionOsLabels, type InstallOs } from "./downloads
 /** Keep the platform and installer identical to the selected terminal tab. */
 export function buildCompanionAgentInstallPrompt(os: InstallOs, command: string) {
   const platform = os === "macos" ? "Apple Silicon macOS" : companionOsLabels[os] + " x64";
-  return `Install Drawsy Companion on this computer so Drawsy can connect to the local coding tools I already use. Complete the setup and verify the result.
+  return `Install Drawsy AI Companion on this computer so Drawsy AI can connect to the local coding tools I already use. Complete the setup and verify the result.
 
 - Confirm that this is my own ${platform} desktop. If the OS or processor does not match, or this is a remote machine, container, or CI environment, stop and explain. Never bypass security warnings or confirmations.
 - Check whether Companion is already running at http://127.0.0.1:3031/health. The desktop app and CLI share one connection. Do not run both, replace an existing installation, or stop an unknown process. If already running, report its status and skip installation.

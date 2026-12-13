@@ -7,7 +7,7 @@ import {
 } from "@/lib/companion/content";
 
 export const metadata: Metadata = {
-  title: companionPageMeta.title,
+  title: { absolute: companionPageMeta.title },
   description: companionPageMeta.description,
   keywords: [...companionPageMeta.keywords],
   alternates: { canonical: "/companion" },

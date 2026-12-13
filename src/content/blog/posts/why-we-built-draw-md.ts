@@ -102,7 +102,7 @@ Drawsy AI canvas
       "**Repository** — where the system actually changes. Source of truth for implementation stays in Git.",
       "**DRAW.md** — the project-local architecture document that can travel with the repo and render into the canvas.",
       "**Drawsy AI canvas** — the editable visual workspace where services, flows, and decisions stay visible beside connected context.",
-      "**AI / agent** — coding agents and workspace AI that can use that shared map when implementing or questioning the design — including local workflows through [Drawsy Companion](/companion).",
+      "**AI / agent** — coding agents and workspace AI that can use that shared map when implementing or questioning the design — including local workflows through [Drawsy AI Companion](/companion).",
     ],
   },
   {
@@ -223,7 +223,7 @@ export const whyWeBuiltDrawMdPost: BlogPost = {
   publishedAt: "2026-08-27T10:00:00.000Z",
   updatedAt: "2026-08-27T10:00:00.000Z",
   authorSlug: "shivam-nimbalkar",
-  reviewedBy: "Drawsy engineering team",
+  reviewedBy: "Drawsy AI engineering team",
   category: "Architecture",
   tags: [
     "DRAW.md",
@@ -295,7 +295,7 @@ export const whyWeBuiltDrawMdPost: BlogPost = {
     },
     {
       title: "Local AI coding agent + AI canvas",
-      description: "How Codex CLI / OpenCode connect to a visual workspace.",
+      description: "How local AI harnesses connect to a visual workspace.",
       href: "/blog/local-ai-coding-agent-ai-canvas",
     },
   ],

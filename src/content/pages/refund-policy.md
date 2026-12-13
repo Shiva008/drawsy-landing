@@ -4,19 +4,19 @@
 
 Effective date: 31 October 2026. Last updated: 8 December 2026.
 
-Drawsy AI ("Drawsy") is a product of Doable Works. Drawsy is owned and operated by Doable Works ("Doable Works", "we", "us", or "our"). This Refund & Cancellation Policy explains how paid Drawsy subscriptions are billed, how to cancel, and when refunds are available. It forms part of our [Terms of Service](/terms).
+Drawsy AI is owned and operated by Doable Works ("Doable Works", "we", "us", or "our"). This Refund & Cancellation Policy explains how paid Drawsy AI subscriptions are billed, how to cancel, and when refunds are available. It forms part of our [Terms of Service](/terms).
 
 ## What you are buying
 
-Drawsy is a software-as-a-service product. Paid plans unlock account features such as cloud sync, cloud media storage, presentation and Kanban sync, Kanban invitations, and cloud comments, as described on our [Pricing page](/pricing). The Free plan costs nothing and does not require a card.
+Drawsy AI is a software-as-a-service product. Paid plans unlock account features such as cloud sync, cloud media storage, presentation and Kanban sync, Kanban invitations, and cloud comments, as described on our [Pricing page](/pricing). The Free plan costs nothing and does not require a card.
 
-Drawsy Pro and Drawsy Pro 2 offer monthly and yearly subscriptions. The [Pricing page](/pricing) lists prices in USD. Checkout shows the total in your billing currency. The price shown at checkout applies. Applicable taxes may apply under Indian tax law.
+Drawsy AI Pro and Drawsy AI Pro 2 offer monthly and yearly subscriptions. The [Pricing page](/pricing) lists prices in USD. Checkout shows the total in your billing currency. The price shown at checkout applies. Applicable taxes may apply under Indian tax law.
 
 Enterprise plans are not sold self-serve. Any Enterprise agreement follows the refund terms in that signed agreement.
 
 ## Delivery (no physical shipping)
 
-Drawsy is delivered digitally. We do not ship any physical goods. Pro features are activated on your Drawsy account once our payment provider confirms the payment, normally within a few minutes. If Pro is not active within 24 hours of a successful payment, contact [shivam@drawsyai.com](mailto:shivam@drawsyai.com) with your transaction reference.
+Drawsy AI is delivered digitally. We do not ship any physical goods. Pro features are activated on your Drawsy AI account once our payment provider confirms the payment, normally within a few minutes. If Pro is not active within 24 hours of a successful payment, contact [shivam@drawsyai.com](mailto:shivam@drawsyai.com) with your transaction reference.
 
 ## Billing and renewal
 
@@ -65,7 +65,7 @@ If money is debited but the payment fails or is not confirmed, the amount is nor
 
 ## How to request a refund and how it is paid
 
-Email [shivam@drawsyai.com](mailto:shivam@drawsyai.com) from your Drawsy account email with the subject "Refund request", your transaction reference (shown in Razorpay's receipt or on the Billing page), and the reason.
+Email [shivam@drawsyai.com](mailto:shivam@drawsyai.com) from your Drawsy AI account email with the subject "Refund request", your transaction reference (shown in Razorpay's receipt or on the Billing page), and the reason.
 
 We will reply within 2 business days.
 

@@ -25,7 +25,7 @@ export function SakuraScene({ className }: { className?: string }) {
       ref={host}
       className={className}
       role="img"
-      aria-label="Cherry blossom branch with Cursor, Pi, Claude Code, Grok, Oh My Pi, Sparx, OpenCode and Codex"
+      aria-label="Cherry blossom branch with Cursor, Pi, Claude Code, Grok Build, Oh My Pi, Sparx, OpenCode and Codex"
     />
   );
 }

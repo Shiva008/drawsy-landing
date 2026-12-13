@@ -84,7 +84,7 @@ export default async function Article({ params }: Props) {
         {post.cta.secondaryHref && <a href={post.cta.secondaryHref}>{post.cta.secondaryLabel}</a>}</aside>}
       {!!post.relatedPages?.length && <h2>Explore further</h2>}
       {post.relatedPages?.map(page => <p key={page.href}><Link href={page.href}>{page.title}</Link> · {page.description}</p>)}
-      <h2>More from Drawsy</h2>
+      <h2>More from Drawsy AI</h2>
       {getRelatedPosts(post.slug).map(item => <p key={item.slug}><Link href={"/blog/" + item.slug}>{item.title} →</Link></p>)}
     </div>
   </article>;

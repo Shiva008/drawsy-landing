@@ -6,7 +6,7 @@ import { authConfig } from "@/config/auth";
 import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: `Create your ${siteConfig.name} account`,
+  title: { absolute: `Create your ${siteConfig.name} account` },
   description: `Create a ${siteConfig.name} account and start turning information into visual understanding.`,
   robots: { index: false, follow: false },
 };

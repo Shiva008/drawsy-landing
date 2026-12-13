@@ -17,7 +17,7 @@ export const getDrawsyCanvasOrigin = () => {
 };
 
 /**
- * Ask an already-open Drawsy canvas for a one-time account handoff.
+ * Ask an already-open Drawsy AI canvas for a one-time account handoff.
  * Canvas keeps the Firebase session and returns only an opaque code.
  */
 export const requestCanvasAuthHandoff = () =>

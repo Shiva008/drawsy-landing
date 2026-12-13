@@ -320,7 +320,7 @@ export function ConnectedMagentaScene() {
                 tabIndex={library.reveal > 0.45 ? 0 : -1}
               >
                 <span className="landing-connected-magenta-library-cta-label">
-                  Explore Drawsy Now
+                  Explore Drawsy AI Now
                 </span>
               </CanvasLink>
             </div>

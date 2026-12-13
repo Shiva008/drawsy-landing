@@ -59,7 +59,7 @@ export function LandingNav() {
   }, []);
 
   const accountHref = authConfig.routes.login;
-  const accountLabel = signedIn ? "Open Drawsy" : "Sign In";
+  const accountLabel = signedIn ? "Open Drawsy AI" : "Sign In";
   const heroNav = (pathname === "/" || pathname === "/companion") && !scrolled && !open;
 
   return (
@@ -99,7 +99,7 @@ export function LandingNav() {
       </svg>
 
       <div className="landing-nav-inner">
-        <Link href="/" className="landing-nav-logo" aria-label={`${brand.wordmark} home`}>
+        <Link href="/" className="landing-nav-logo" aria-label={`${brand.name} home`}>
           <Image
             src="/assets/drawsy-mark.svg"
             alt=""
@@ -108,7 +108,7 @@ export function LandingNav() {
             className="landing-nav-logo-mark"
             loading="eager"
           />
-          <span className="landing-nav-logo-text">{brand.wordmark}</span>
+          <span className="landing-nav-logo-text">{brand.name}</span>
         </Link>
 
         <nav className="landing-nav-links" aria-label="Primary">

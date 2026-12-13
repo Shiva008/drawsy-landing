@@ -452,8 +452,8 @@ function CheckoutFlow({ mode, plan, period }: {
         <path d="m20 37 11 11 22-25" pathLength="1" stroke="white" strokeLinecap="round" strokeLinejoin="round" strokeWidth="5"/>
       </svg>
       <h1>{confirmed.scheduled ? "Subscription scheduled" : "Payment confirmed"}</h1>
-      <p>{confirmed.scheduled ? "Your current access continues until your new plan starts." : "Drawsy " + planNames[confirmed.plan] + " is active."} Opening your canvas…</p>
-      <button className="pay" onClick={openCanvas}>Open Drawsy now</button>
+      <p>{confirmed.scheduled ? "Your current access continues until your new plan starts." : "Drawsy AI " + planNames[confirmed.plan] + " is active."} Opening your canvas…</p>
+      <button className="pay" onClick={openCanvas}>Open Drawsy AI now</button>
     </section>;
   }
 
@@ -462,7 +462,7 @@ function CheckoutFlow({ mode, plan, period }: {
     <section className="checkout-panel review">
       <div className="summary">
         <p>Your plan</p>
-        <h1>Drawsy <span>{selected.name}</span></h1>
+        <h1>Drawsy AI <span>{selected.name}</span></h1>
         <ul>{selected.features.slice(0, 4).map(feature => {
           const text = typeof feature === "string" ? feature : feature.label;
           return <li key={text}>{text}</li>;
