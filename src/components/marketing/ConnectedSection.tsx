@@ -1,5 +1,7 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 
 /** Band origin on Desktop-6 artboard (min tile top). */
 const BAND_TOP = 10200;
@@ -117,6 +119,13 @@ const TILES = [
   },
 ] as const;
 
+// These ten small logos total ~19 KB. Embed once at build time so a restored
+// scroll position doesn't show empty tiles while separate requests complete.
+const connectorTiles = TILES.map((tile) => ({
+  ...tile,
+  src: `data:image/png;base64,${readFileSync(join(process.cwd(), "public", tile.src), "base64")}`,
+}));
+
 const FRAME_W = 1440;
 const FRAME_H = 11056 - BAND_TOP;
 
@@ -149,7 +158,7 @@ export function ConnectedSection() {
           </p>
 
           <ul className="landing-connected-tiles" aria-label="Supported connectors">
-            {TILES.map((tile) => (
+            {connectorTiles.map((tile) => (
               <li
                 key={tile.id}
                 className="landing-connected-tile"
@@ -167,7 +176,8 @@ export function ConnectedSection() {
                     width: `calc(${tile.iconW} / 146 * 100%)`,
                     height: `calc(${tile.iconH} / 146 * 100%)`,
                   }}
-                  sizes="(max-width: 900px) 48px, 92px"
+                  loading="eager"
+                  unoptimized
                 />
                 <span className="sr-only">{tile.title}</span>
               </li>
