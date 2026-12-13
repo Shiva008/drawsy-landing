@@ -1572,12 +1572,12 @@ html.js .landing-hero:not(.is-intro-played) .landing-hero-actions {
 }
 
 .landing-hero.is-intro-played .landing-hero-shot.is-g7 .landing-hero-shot-photo,
-.landing-hero.is-intro-played .landing-hero-shot.is-g7 .landing-hero-shot-line,
-.landing-hero.is-intro-played .landing-hero-shot.is-g11 .landing-hero-shot-photo,
-.landing-hero.is-intro-played .landing-hero-shot.is-g11 .landing-hero-shot-line {
+.landing-hero.is-intro-played .landing-hero-shot.is-g7 .landing-hero-shot-line {
   animation: hero-shot-focus-in 0.95s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+.landing-hero.is-intro-played .landing-hero-shot.is-g11 .landing-hero-shot-photo,
+.landing-hero.is-intro-played .landing-hero-shot.is-g11 .landing-hero-shot-line,
 .landing-hero.is-intro-played .landing-hero-shot.is-g9 .landing-hero-shot-photo,
 .landing-hero.is-intro-played .landing-hero-shot.is-g9 .landing-hero-shot-line,
 .landing-hero.is-intro-played .landing-hero-shot.is-g8 .landing-hero-shot-photo,
@@ -1761,8 +1761,7 @@ html.js .landing-hero:not(.is-intro-played) .landing-hero-actions {
   top: 104px;
 }
 
-.landing-hero-shot.is-g9 .landing-hero-shot-photo,
-.landing-hero-shot.is-g9 .landing-hero-shot-line {
+.landing-hero-shot:is(.is-g9, .is-g11) :is(.landing-hero-shot-photo, .landing-hero-shot-line) {
   filter: blur(4px);
 }
 
@@ -1855,12 +1854,6 @@ html.js .landing-hero:not(.is-intro-played) .landing-hero-actions {
 }
 
 .landing-hero-frames.is-interactive:not(.has-focus)
-  .landing-hero-shot.is-g9:hover
-  .landing-hero-shot-photo,
-.landing-hero-frames.is-interactive:not(.has-focus)
-  .landing-hero-shot.is-g9:hover
-  .landing-hero-shot-line,
-.landing-hero-frames.is-interactive:not(.has-focus)
   .landing-hero-shot.is-g8:hover
   .landing-hero-shot-photo,
 .landing-hero-frames.is-interactive:not(.has-focus)
@@ -1934,6 +1927,99 @@ html.js .landing-hero:not(.is-intro-played) .landing-hero-actions {
   .landing-hero-shot.is-defocused:hover
   .landing-hero-shot-line {
   filter: blur(2.5px);
+}
+
+.landing-hero-shot[aria-haspopup="dialog"] {
+  cursor: pointer;
+}
+
+.landing-hero-shot[aria-haspopup="dialog"] .landing-hero-shot-photo img {
+  object-fit: contain;
+  background: white;
+}
+
+.landing-hero-frames.is-interactive .landing-hero-shot[aria-haspopup="dialog"]:is(:hover, :focus-visible)
+  :is(.landing-hero-shot-photo, .landing-hero-shot-line) {
+  filter: none;
+  opacity: 1;
+}
+
+html:has(.hero-diagram-preview[open]) {
+  overflow: hidden;
+}
+
+.hero-diagram-preview {
+  margin: auto;
+  min-width: min(94vw, 260px);
+  max-width: none;
+  max-height: 96dvh;
+  padding: 8px;
+  border: 1px solid #ffffffcf;
+  border-radius: 26px;
+  background: linear-gradient(140deg, #ffffffdb, #fff2e894 55%, #ffffffb8);
+  backdrop-filter: blur(22px) saturate(150%);
+  box-shadow: inset 0 1px 6px white, 0 22px 80px #48220738;
+  color: #241e19;
+  pointer-events: auto;
+}
+
+.hero-diagram-preview::backdrop {
+  background: #39271847;
+  backdrop-filter: blur(10px);
+}
+
+.hero-diagram-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 0 8px 12px;
+}
+
+.hero-diagram-toolbar strong {
+  margin-right: auto;
+  font-size: clamp(14px, 3vw, 18px);
+  line-height: 1.25;
+}
+
+.hero-diagram-toolbar button {
+  display: grid;
+  place-items: center;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 24px;
+  background: #ffffffad;
+  box-shadow: inset 0 1px 2px white, 0 2px 6px #45210a10;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.hero-diagram-toolbar button:hover {
+  background: white;
+}
+
+.hero-diagram-paper {
+  overflow: hidden;
+  background: white;
+  border-radius: 18px;
+  padding: 8px;
+}
+
+.hero-diagram-paper img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(96dvh - 92px);
+  object-fit: contain;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-diagram-preview[open] {
+    animation: hero-diagram-open 260ms cubic-bezier(.2,.8,.2,1);
+  }
+  @keyframes hero-diagram-open {
+    from { opacity: 0; transform: translateY(12px) scale(.96); }
+  }
 }
 
 .landing-hero-copy {

@@ -1,14 +1,31 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+
+const DIAGRAMS = {
+  g9: {
+    title: "Pepro",
+    label: "Pepro sequence diagram",
+    src: "/assets/pepro.svg",
+    width: 1585, height: 1115,
+    alt: "Page request and response between the browser, Next.js, Rust API, SQLx and PostgreSQL, including a timeout after 30 seconds.",
+  },
+  g11: {
+    title: "Order Visibility",
+    label: "Order visibility workflow",
+    src: "/assets/order-visibility.svg",
+    width: 1363, height: 1827,
+    alt: "Flowchart showing how rework, costs and quality control checks determine which orders are visible.",
+  },
+} as const;
 
 /** Figma hero viewfinders with interactive depth-of-field focus pull. */
 const SHOTS = [
-  { id: "g9", className: "is-g9", label: "Diagram editor", src: "/create_digrams.png" },
+  { id: "g9", className: "is-g9", ...DIAGRAMS.g9 },
   { id: "g12", className: "is-g12", label: "Canvas sketch", src: "/drawsy_sketch.png" },
   { id: "g7", className: "is-g7", label: "Generated workflow", src: "/watchit_all_together.png" },
-  { id: "g11", className: "is-g11", label: "Connected context", src: "/drawsy_context.png" },
+  { id: "g11", className: "is-g11", ...DIAGRAMS.g11 },
   { id: "g13", className: "is-g13", label: "Edited diagram", src: "/make_it_yours.png" },
   { id: "g8", className: "is-g8", label: "Shared canvas", src: "/colaboration.png" },
 ] as const;
@@ -18,6 +35,11 @@ type ShotId = (typeof SHOTS)[number]["id"];
 const EDGES = ["left", "right", "top", "bottom"] as const;
 
 export function HeroFloatingFrames() {
+  const preview = useRef<HTMLDialogElement>(null);
+  const [diagram, setDiagram] = useState<(typeof DIAGRAMS)[keyof typeof DIAGRAMS] | null>(null);
+  useEffect(() => {
+    if (diagram) preview.current?.showModal();
+  }, [diagram]);
   const [focusedShot, setFocusedShot] = useState<ShotId | null>(null);
   const [interactive, setInteractive] = useState(false);
 
@@ -76,6 +98,7 @@ export function HeroFloatingFrames() {
       aria-label="Hero preview frames"
     >
       {SHOTS.map((shot) => {
+        const hasPreview = "title" in shot;
         const isFocused = focusedShot === shot.id;
         const isDefocused = focusedShot !== null && !isFocused;
         const shotClasses = [
@@ -92,13 +115,18 @@ export function HeroFloatingFrames() {
             key={shot.id}
             type="button"
             className={shotClasses}
-            aria-pressed={isFocused}
+            aria-haspopup={hasPreview ? "dialog" : undefined}
+            aria-pressed={hasPreview ? undefined : isFocused}
             aria-label={
-              isFocused
+              hasPreview ? `Preview ${shot.label}` : isFocused
                 ? `${shot.label} (in focus — click to reset)`
                 : `Focus ${shot.label}`
             }
-            onClick={() => handleToggle(shot.id)}
+            onClick={() => {
+              if (!hasPreview) return handleToggle(shot.id);
+              setFocusedShot(null);
+              setDiagram(shot);
+            }}
             onAnimationEnd={(event) => {
               if (
                 !interactive &&
@@ -129,6 +157,31 @@ export function HeroFloatingFrames() {
           </button>
         );
       })}
+      <dialog
+        ref={preview}
+        className="hero-diagram-preview"
+        aria-label={diagram?.label}
+        style={{ width: diagram ? `min(94vw, 1440px, calc((96dvh - 86px) * ${diagram.width / diagram.height} + 34px))` : undefined }}
+        data-lenis-prevent=""
+        onClick={event => {
+          if (event.target === event.currentTarget) preview.current?.close();
+        }}
+        onClose={() => setDiagram(null)}
+      >
+        <div className="hero-diagram-toolbar">
+          <strong>{diagram?.title}</strong>
+          <button type="button" aria-label="Close preview" onClick={() => preview.current?.close()}>
+            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+            </svg>
+          </button>
+        </div>
+        <div className="hero-diagram-paper">
+          {diagram && (
+            <Image src={diagram.src} width={diagram.width} height={diagram.height} unoptimized alt={diagram.alt} />
+          )}
+        </div>
+      </dialog>
     </div>
   );
 }
