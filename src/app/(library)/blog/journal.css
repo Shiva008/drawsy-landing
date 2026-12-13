@@ -123,6 +123,33 @@
 .archive-search input::placeholder { color: #74645c; }
 .archive-sort svg { right: 15px; }
 .archive-sort select { padding: 0 42px 0 18px; cursor: pointer; font-weight: 700; }
+@supports (appearance: base-select) {
+  .archive-sort select,
+  .archive-sort select::picker(select) { appearance: base-select; }
+  .archive-sort select { align-items: center; min-width: 174px; }
+  .archive-sort select::picker-icon { display: none; }
+  .archive-sort select:open + svg { transform: rotate(180deg); }
+  .archive-sort select::picker(select) {
+    margin-block: 9px;
+    padding: 5px;
+    background: #fff;
+    border: 1px solid var(--edge);
+    border-radius: 24px;
+    box-shadow: 0 2px 0 #e5cbb9, 0 8px 22px #7332001a;
+  }
+  .archive-sort option {
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    color: #241b16;
+    font: 650 15px/1.3 var(--font-fustat), sans-serif;
+    cursor: pointer;
+  }
+  .archive-sort option::checkmark { order: 1; margin-left: auto; }
+  .archive-sort option:is(:hover, :focus-visible) { background: #fff3e9; }
+  .archive-sort option:checked { background: #ffe5d1; color: #9c3900; }
+  .archive-sort option:focus-visible { outline: 2px solid #bf4900; outline-offset: -2px; }
+}
 .topics { margin: 22px 0; }
 .topics button, .clear-filters { min-height: 44px; padding: 9px 16px; font-size: 14px; cursor: pointer; }
 .clear-filters { margin: 8px; }

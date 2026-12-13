@@ -1,6 +1,7 @@
 "use client";
 
 import { NavArrow } from "@/components/NavArrow";
+import { getSmoothScroller } from "@/components/motion/SmoothScroll";
 import Image from "next/image";
 import Link from "next/link";
 import { LayoutGrid, Pause, Play } from "lucide-react";
@@ -31,7 +32,7 @@ function useGlobe(count: number) {
     let frame = 0, last = 0, timer = 0;
     let zoom = 0;
     let tour: { startX: number; startY: number; elapsed: number; paused: boolean } | null = null;
-    let wheelStart = 0, wheelDistance = 0;
+    let wheelStart = 0, wheelDistance = 0, lastPageWheel = 0;
     let drag: { id: number; left: number; top: number; x: number; y: number } | null = null;
     let moved = false;
     const wrap = (i: number) => ((i % count) + count) % count;
@@ -96,6 +97,7 @@ function useGlobe(count: number) {
     }
     const observer = new ResizeObserver(() => {
       w = el.clientWidth; h = el.clientHeight;
+      if (!w || !h) wheelDistance = 0;
       cards[0].style.width = "";
       size = cards[0].offsetWidth;
       const ratio = Math.min(devicePixelRatio, 1.5);
@@ -166,10 +168,23 @@ function useGlobe(count: number) {
     function wheel(e: WheelEvent) {
       if (e.ctrlKey || drag || !size || !e.cancelable) return;
       const horizontal = Math.abs(e.deltaX) > Math.abs(e.deltaY);
-      // Let the visitor reach the footer after a complete turn.
-      if (!horizontal && (window.scrollY > 1 || (e.deltaY > 0 && wheelDistance >= count))) {
-        wheelDistance = 0;
-        return;
+      if (!horizontal) {
+        // The globe uses native wheel input. Stop any footer inertia before
+        // it can overwrite the browser's next scroll position.
+        const scroller = getSmoothScroller();
+        if (scroller?.isScrolling === "smooth" && !scroller.isLocked) {
+          scroller.scrollTo(window.scrollY, { immediate: true });
+        }
+        // Let the footer finish scrolling. At the bottom a fresh downward
+        // gesture over the globe can rotate it again, even with the footer visible.
+        const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+        const scrollPage = e.deltaY > 0 && atBottom
+          ? e.timeStamp - lastPageWheel < 160
+          : window.scrollY > 1 || (e.deltaY > 0 && wheelDistance >= count);
+        if (scrollPage) {
+          lastPageWheel = e.timeStamp;
+          return;
+        }
       }
       e.preventDefault();
       tour = null;
@@ -227,6 +242,9 @@ function useGlobe(count: number) {
     }
     const events = new AbortController();
     const signal = events.signal;
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 1) wheelDistance = 0;
+    }, { signal });
     const visibility = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) pause();
     });
