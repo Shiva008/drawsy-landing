@@ -1,0 +1,16 @@
+.preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: #705849;
+}
+
+.preview button, .preview select {
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: white;
+  cursor: pointer;
+  font-size: 14px;
+}

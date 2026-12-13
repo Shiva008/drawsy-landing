@@ -1,6 +1,8 @@
 "use client";
 
-import { checkoutHref, pricingPlans } from "@/lib/pricing";
+import CheckoutSuccess from "./CheckoutSuccess";
+import CheckoutReview from "./CheckoutReview";
+import { checkoutHref } from "@/lib/pricing";
 import { completeAuthRedirect } from "@/lib/auth/redirect";
 import { clearRevokedSession } from "@/lib/auth/logout";
 import { useSearchParams } from "next/navigation";
@@ -23,7 +25,6 @@ import {
   billingSelection,
   checkoutPath,
   periodUnits,
-  planNames,
   type BillingPeriod,
   type PaidPlanId,
 } from "@/lib/billing/plans";
@@ -34,6 +35,7 @@ type PaymentProof = { paymentId: string; signature: string };
 type ConfirmedSubscription = {
   plan: PaidPlanId;
   scheduled: boolean;
+  email?: string;
 };
 
 const pendingOrderKey = "drawsy_billing_pending_order";
@@ -152,6 +154,7 @@ function CheckoutFlow({ mode, plan, period }: {
 }) {
   const [busy, setBusy] = useState(mode === "start");
   const [message, setMessage] = useState("");
+  const checkoutContact = useRef<{ subscriptionId: string; email: string } | null>(null);
   const [confirmed, setConfirmed] = useState<ConfirmedSubscription | null>(null);
   const [price, setPrice] = useState<CheckoutPrice | null>(null);
   const [priceFailed, setPriceFailed] = useState(false);
@@ -244,6 +247,7 @@ function CheckoutFlow({ mode, plan, period }: {
       rememberCheckout(storageKey, null);
       rememberCheckout(storageKey + "_submitted", null);
       submittedSubscription.current = null;
+      setFirstChargeAt(null);
       setPending(null);
     };
 
@@ -272,6 +276,8 @@ function CheckoutFlow({ mode, plan, period }: {
           notifyAccountChanged("entitlement-changed");
           setConfirmed({
             plan,
+            email: "subscriptionId" in reference && checkoutContact.current?.subscriptionId === reference.subscriptionId
+              ? checkoutContact.current.email : undefined,
             scheduled: checkout.paymentStatus === "scheduled",
           });
           setMessage("");
@@ -366,6 +372,9 @@ function CheckoutFlow({ mode, plan, period }: {
       if (!window.Razorpay) throw new Error("The payment window could not load.");
       const reference = { subscriptionId: subscription.subscriptionId };
       rememberCheckout(pendingSubscriptionKey(plan, period), reference.subscriptionId);
+      // Even if the gateway fails to open, check this subscription before retrying.
+      setPending(reference);
+      checkoutContact.current = { ...reference, email: subscription.prefill.email };
       setFirstChargeAt(subscription.firstChargeAt);
       let submitted = false;
       const checkout = new window.Razorpay({
@@ -442,58 +451,41 @@ function CheckoutFlow({ mode, plan, period }: {
     return () => window.clearTimeout(timer);
   }, [confirmed, openCanvas]);
 
-  const selected = pricingPlans.find(item => item.id === plan)!;
   const unit = periodUnits[period];
   const restart = checkoutHref(plan, period);
+  if (confirmed && !confirmed.scheduled) {
+    return <CheckoutSuccess plan={confirmed.plan} email={confirmed.email} onOpen={openCanvas} />;
+  }
   if (confirmed) {
     return <section className="checkout-panel result" role="status">
       <svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true">
         <circle cx="36" cy="36" r="36" fill="var(--theme-primary)" />
         <path d="m20 37 11 11 22-25" pathLength="1" stroke="white" strokeLinecap="round" strokeLinejoin="round" strokeWidth="5"/>
       </svg>
-      <h1>{confirmed.scheduled ? "Subscription scheduled" : "Payment confirmed"}</h1>
-      <p>{confirmed.scheduled ? "Your current access continues until your new plan starts." : "Drawsy AI " + planNames[confirmed.plan] + " is active."} Opening your canvas…</p>
+      <h1>Subscription scheduled</h1>
+      <p>Your current access continues until your new plan starts. Opening your canvas…</p>
       <button className="pay" onClick={openCanvas}>Open Drawsy AI now</button>
     </section>;
   }
 
-  return <div className="checkout-wrap">
-    <a className="back" href={"/pricing?period=" + period}>← Back to plans</a>
-    <section className="checkout-panel review">
-      <div className="summary">
-        <p>Your plan</p>
-        <h1>Drawsy AI <span>{selected.name}</span></h1>
-        <ul>{selected.features.slice(0, 4).map(feature => {
-          const text = typeof feature === "string" ? feature : feature.label;
-          return <li key={text}>{text}</li>;
-        })}</ul>
-      </div>
-      <div className="payment">
-        <h2>Review your subscription</h2>
-        <div className="price">
-          <span>{period === "yearly" ? "Yearly" : "Monthly"} total{price && " (" + price.currency + ")"}</span>
-          <strong>{price?.displayPrice ?? (priceFailed ? "Unavailable" : "…")}</strong>
-        </div>
-        {price && <p>Renews every {unit} at {price.displayPrice}. You can cancel auto-renewal in <a className="underline" href={fromCanvas ? "/billing?from=canvas" : "/billing"}>Billing</a>.</p>}
-        {firstChargeAt && <p>First scheduled charge on {new Date(firstChargeAt).toLocaleDateString()}.</p>}
-        {message && <p role="status" className="notice">{message}</p>}
-        {pending ? (
-          <button className="pay" disabled={busy} onClick={() => confirmPayment(pending)}>
-            {busy ? "Checking payment…" : "Check payment status"}
-          </button>
-        ) : priceFailed || (mode === "start" && !busy) ? (
-          <>
-            {priceFailed && <p role="alert">We couldn’t load the current price. Restart checkout to refresh your session.</p>}
-            <a className="pay" href={restart}>Restart checkout</a>
-          </>
-        ) : (
-          <button className="pay" disabled={busy || !price} onClick={begin}>
-            {mode === "start" || !price ? "Preparing checkout…" : busy ? "Opening Razorpay…" : "Subscribe for " + price.displayPrice + " / " + unit}
-          </button>
-        )}
-        <p className="secure">Secure checkout with <b>Razorpay</b></p>
-        <p className="policies">By subscribing, you agree to the <a href="/terms" target="_blank" rel="noopener">Terms</a>, <a href="/refund-policy" target="_blank" rel="noopener">Refund Policy</a> and <a href="/acceptable-use" target="_blank" rel="noopener">Acceptable Use Policy</a>.</p>
-      </div>
-    </section>
-  </div>;
+  return (
+    <CheckoutReview plan={plan} period={period} price={price} priceFailed={priceFailed} fromCanvas={fromCanvas}>
+      {firstChargeAt && <p>First scheduled charge on {new Date(firstChargeAt).toLocaleDateString()}.</p>}
+      {message && <p role="status" className="notice">{message}</p>}
+      {pending ? (
+        <button className="pay" disabled={busy} onClick={() => confirmPayment(pending)}>
+          {busy ? "Checking payment…" : "Check payment status"}
+        </button>
+      ) : priceFailed || (mode === "start" && !busy) ? (
+        <>
+          {priceFailed && <p role="alert">We couldn’t load the current price. Restart checkout to refresh your session.</p>}
+          <a className="pay" href={restart}>Restart checkout</a>
+        </>
+      ) : (
+        <button className="pay" disabled={busy || !price} onClick={begin}>
+          {mode === "start" || !price ? "Preparing checkout…" : busy ? "Opening Razorpay…" : "Subscribe for " + price.displayPrice + " / " + unit}
+        </button>
+      )}
+    </CheckoutReview>
+  );
 }

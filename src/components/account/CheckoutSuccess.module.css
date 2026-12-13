@@ -1,0 +1,86 @@
+:global(.checkout):has(.card) {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-content: center;
+  gap: clamp(16px, 3vh, 30px);
+  padding-block: 22px;
+  background:
+    radial-gradient(ellipse at 50% 52%, #ffddc4, transparent 55%),
+    var(--theme-canvas);
+}
+
+:global(.checkout):has(.card)::before,
+:global(.checkout):has(.card)::after {
+  width: clamp(240px, 44vw, 650px);
+  height: min(75%, 810px);
+  background-size: 100% auto;
+}
+
+:global(.checkout):has(.card)::before {
+  left: max(0px, 50% - 720px);
+}
+
+:global(.checkout):has(.card)::after {
+  right: max(0px, 50% - 720px);
+}
+
+:global(.checkout) .card:global(.result) {
+  width: min(100%, 460px);
+  margin: 0;
+  padding: clamp(16px, 3vw, 30px) clamp(20px, 4vw, 40px);
+  color: #2d1912;
+  background: #fff7f0;
+  border: 1px solid #ffffffef;
+  box-shadow:
+    inset 0 2px 3px #fff,
+    inset 0 -3px 8px #fff9,
+    inset 1px 0 2px #fff,
+    0 2px 4px #ae50131a,
+    0 22px 54px -16px #9c420d40;
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  :global(.checkout) .card:global(.result) {
+    background:
+      linear-gradient(135deg, #ffffffbd, transparent 29%, transparent 68%, #ffffff65),
+      radial-gradient(ellipse at 50% 36%, #fff8, transparent 67%),
+      #fff9f438;
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    backdrop-filter: blur(18px) saturate(150%);
+  }
+}
+
+.mascot {
+  display: block;
+  margin: auto;
+  width: min(100%, 39svh, 334px);
+  height: auto;
+}
+
+:global(.checkout) .card p {
+  color: #574137;
+}
+
+:global(.checkout) .card .confirmed {
+  color: #a13a00;
+  font-size: 17px;
+  font-weight: 750;
+  margin: 12px 0 6px;
+}
+
+:global(.checkout) .card h1 {
+  font-size: clamp(26px, 7.7vw, 42px);
+  font-weight: 800;
+}
+
+.email {
+  display: block;
+  overflow-wrap: anywhere;
+  color: #2d1912;
+}
+
+:global(.checkout) .card button {
+  margin-bottom: 2px;
+  font-weight: 750;
+  font-size: 18px;
+}
