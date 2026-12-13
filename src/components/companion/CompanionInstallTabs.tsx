@@ -223,11 +223,6 @@ export function CompanionInstallTabs() {
               )}
             </div>
             {tab === "terminal" && <CompanionNodeCliOptional />}
-            <div className="ci-dots" aria-hidden>
-              {tabs.map((t) => (
-                <span key={t.id} className={tab === t.id ? "is-active" : undefined} />
-              ))}
-            </div>
           </div>
 
           <div className="ci-panel">

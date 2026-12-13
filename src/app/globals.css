@@ -10572,24 +10572,6 @@ h2.landing-connectors-eyebrow {
 .ci-copy .landing-companion-terminal--scroll .landing-companion-terminal-code {
   max-height: 220px;
 }
-.ci-dots {
-  position: absolute;
-  left: 48px;
-  bottom: 23px;
-  display: flex;
-  gap: 12px;
-}
-.ci-dots span {
-  width: 24px;
-  height: 4px;
-  border-radius: 8px;
-  background: #f1f3fa;
-  transition: width 0.25s ease, background 0.25s ease;
-}
-.ci-dots span.is-active {
-  width: 48px;
-  background: #ff6600;
-}
 /* Paint the rim on the panel itself so the corners share one contour. */
 .ci-panel {
   position: relative;
@@ -10675,9 +10657,6 @@ h2.landing-connectors-eyebrow {
   }
   .ci-copy {
     padding: 32px 24px 56px;
-  }
-  .ci-dots {
-    left: 24px;
   }
   .ci-actions {
     margin-top: 32px;
@@ -11648,7 +11627,7 @@ h2.landing-connectors-eyebrow {
   .landing-companion-sakura #sakura-rig #tree { cursor: default; }
   .landing-companion-sakura #sakura-rig .b-in,
   .landing-companion-sakura #sakura-rig .b-ripple,
-  .ci-btn, .ci-dots span { animation: none !important; transition: none; }
+  .ci-btn { animation: none !important; transition: none; }
 }
 
 @media (max-width: 600px) {
@@ -11660,7 +11639,7 @@ h2.landing-connectors-eyebrow {
 
 /* Keep the public walkthrough readable when interaction is unavailable. */
 @media (scripting: none) {
-  .ci-tabs, .ci-os, .ci-dots, .cs-rail, .cs-playback, .cs-media,
+  .ci-tabs, .ci-os, .cs-rail, .cs-playback, .cs-media,
   .landing-plans-toggle, .faq-icon { display: none; }
   .cs-section, .cs-pin, .cs .cs-body, .cs:not(.is-pinned) .cs-body {
     position: static;
