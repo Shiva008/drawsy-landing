@@ -2,10 +2,14 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
 const base = process.env.SITE_TEST_ORIGIN || "http://localhost:3127";
+const preview = new URL(base).hostname.endsWith(".vercel.app");
 const pages = JSON.parse(await readFile(new URL("../src/content/pages/index.json", import.meta.url)));
 async function read(path) {
   const response = await fetch(new URL(path, base), { redirect: "manual" });
   assert.equal(response.status, 200, path);
+  // Text mirrors are readable but only their HTML originals should be indexed.
+  const mirror = path.endsWith(".md") || ["/llms.txt", "/llms-full.txt"].includes(path);
+  assert.equal(/\bnoindex\b/i.test(response.headers.get("x-robots-tag") ?? ""), preview || mirror, path);
   return response.text();
 }
 const sitemap = await read("/sitemap.xml");
@@ -25,10 +29,16 @@ const modified = new Map([...sitemap.matchAll(/<url>(.*?)<\/url>/gs)].map(([, bl
   block.match(/<lastmod>(.*?)<\/lastmod>/)?.[1],
 ]));
 const latest = Math.max(...posts.map(path => Date.parse(modified.get(path))));
+for (const path of paths) {
+  const value = modified.get(path);
+  assert.match(value ?? "", /^\d{4}-\d{2}-\d{2}(?:T[\d:.]+Z)?$/, path);
+  assert.ok(Date.parse(value) <= Date.now(), path);
+  assert.equal(new Date(value).toISOString().slice(0, 10), value.slice(0, 10), path);
+}
 assert.ok(Number.isFinite(latest) && latest <= Date.now());
 assert.equal(Date.parse(modified.get("/blog")), latest);
 for (const page of pages) {
-  if (page.lastModified) assert.equal(modified.get(page.path), page.lastModified);
+  assert.equal(modified.get(page.path), page.lastModified);
 }
 // These are published permalinks. Renaming a headline must never rename a route.
 for (const slug of [
@@ -59,7 +69,10 @@ for (const path of paths) {
   assert.equal((html.match(/<h1[ >]/g) || []).length, 1, path);
   const canonical = html.match(/rel="canonical" href="([^"]+)"/)?.[1];
   assert.ok(canonical, path);
-  assert.equal(new URL(canonical).pathname, path);
+  assert.equal(new URL(canonical).href, "https://app.drawsyai.com" + path);
+  if (pages.some(page => page.path === path)) {
+    assert.ok(schemas.some(([, value]) => JSON.parse(value).dateModified === modified.get(path)), path);
+  }
   const md = (path === "/" ? "/index" : path) + ".md";
   assert.ok(llms.includes(md), md);
   const markdown = await read(md);

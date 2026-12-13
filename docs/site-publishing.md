@@ -16,6 +16,12 @@ Edit [brand.ts](../src/config/brand.ts) for the short name, wordmark, tagline, p
 
 Edit the Markdown in [pages](../src/content/pages) and its title, summary and canonical path in [index.json](../src/content/pages/index.json). The filename is the slug plus .md. The library uses that directory to build routes. Link from /resources or a relevant article so readers can find new guides. Review imported policy wording and support addresses before publishing.
 
+## Sitemap dates and previews
+
+When a page's main content, links or structured data change significantly, record the edit date in YYYY-MM-DD format. Use `lastModified` in [the page directory](../src/content/pages/index.json) for guides and policies, and [the sitemap](../src/app/sitemap.ts) for home, pricing and Companion. Keep article timestamps in `updatedAt`. The blog index follows the latest article update. Preserve dates across rebuilds and cosmetic edits.
+
+Vercel aliases under `*.vercel.app` serve an HTTP `X-Robots-Tag: noindex` header. Keep public pages crawlable so crawlers can read the header. The sitemap and canonical links always use `app.drawsyai.com`.
+
 ## Release checks
 
 - Run `npm run lint`, `node --experimental-strip-types --test tests/entitlement.test.mjs` with Node 22.13 or later, and `npm run build`.

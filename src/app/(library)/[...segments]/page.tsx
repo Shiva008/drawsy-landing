@@ -31,7 +31,7 @@ export default async function Guide(props: Props) {
     name: page.title,
     description: page.summary,
     isPartOf: { "@type": "WebSite", name: siteConfig.name, url: siteConfig.url },
-    dateModified: "lastModified" in page ? page.lastModified : undefined,
+    dateModified: page.lastModified,
   };
   return <article className="reading">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />

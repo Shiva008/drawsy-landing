@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: new URL("/", siteConfig.url).href,
+      lastModified: "2026-12-13",
       images: [
         "/create_digrams.png",
         "/watchit_all_together.png",
@@ -18,9 +19,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: new URL("/companion", siteConfig.url).href,
+      lastModified: "2026-12-13",
       images: [assetUrl("/preview_drawsy.png")],
     },
-    { url: new URL("/pricing", siteConfig.url).href },
+    { url: new URL("/pricing", siteConfig.url).href, lastModified: "2026-12-13" },
     {
       url: new URL("/blog", siteConfig.url).href,
       lastModified: blogPosts.length
@@ -35,7 +37,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...pages.map(page => ({
       url: new URL(page.path, siteConfig.url).href,
-      lastModified: "lastModified" in page ? page.lastModified : undefined,
+      lastModified: page.lastModified,
     })),
   ];
 }

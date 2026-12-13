@@ -4,49 +4,56 @@
     "slug": "how-to",
     "title": "How to start with Drawsy AI",
     "summary": "Step-by-step onboarding: open canvas without login, get value, then sign in only for save/share/account features.",
-    "section": "Resources"
+    "section": "Resources",
+    "lastModified": "2026-09-24"
   },
   {
     "path": "/agents",
     "slug": "agents",
     "title": "Drawsy AI Agents",
     "summary": "AI agents grounded in canvas and connected context.",
-    "section": "Product"
+    "section": "Product",
+    "lastModified": "2026-08-19"
   },
   {
     "path": "/compare",
     "slug": "compare",
     "title": "Drawsy AI Alternatives & Comparisons",
     "summary": "Decision hub: compare Drawsy AI with Miro, FigJam, Excalidraw, and Eraser by workflow: collaboration, diagramming, architecture, or project context + AI + development.",
-    "section": "Resources"
+    "section": "Resources",
+    "lastModified": "2026-12-13"
   },
   {
     "path": "/compare/miro",
     "slug": "compare-miro",
     "title": "Drawsy AI vs Miro",
     "summary": "When Miro’s collaborative whiteboard fits and when Drawsy AI’s visual project context and developer workflows are the better center of gravity.",
-    "section": "Resources"
+    "section": "Resources",
+    "lastModified": "2026-12-13"
   },
   {
     "path": "/compare/figjam",
     "slug": "compare-figjam",
     "title": "Drawsy AI vs FigJam",
     "summary": "When FigJam’s product/design collaboration fits and when Drawsy AI’s connected project context and build workflows are the better center of gravity.",
-    "section": "Resources"
+    "section": "Resources",
+    "lastModified": "2026-12-13"
   },
   {
     "path": "/compare/excalidraw",
     "slug": "compare-excalidraw",
     "title": "Drawsy AI vs Excalidraw",
     "summary": "When Excalidraw’s lightweight diagramming fits and when Drawsy AI’s connected project workflow is the better center of gravity.",
-    "section": "Resources"
+    "section": "Resources",
+    "lastModified": "2026-12-13"
   },
   {
     "path": "/compare/eraser",
     "slug": "compare-eraser",
     "title": "Drawsy AI vs Eraser",
     "summary": "When Eraser’s technical diagramming fits and when Drawsy AI’s architecture-to-implementation project workspace is the better center of gravity.",
-    "section": "Resources"
+    "section": "Resources",
+    "lastModified": "2026-12-13"
   },
   {
     "path": "/resources",
@@ -61,7 +68,8 @@
     "slug": "help",
     "title": "Drawsy AI Help Center",
     "summary": "Support for canvas, accounts, sharing, AI, connectors, and billing.",
-    "section": "Resources"
+    "section": "Resources",
+    "lastModified": "2026-12-13"
   },
   {
     "path": "/changelog",
@@ -76,42 +84,48 @@
     "slug": "legal",
     "title": "Legal & Business Information",
     "summary": "Legal business name and operator details for Drawsy AI (Doable Works).",
-    "section": "Company"
+    "section": "Company",
+    "lastModified": "2026-12-08"
   },
   {
     "path": "/terms",
     "slug": "terms",
     "title": "Terms of Service",
     "summary": "Drawsy AI terms of service for using the marketing site, canvas, billing, and account features.",
-    "section": "Company"
+    "section": "Company",
+    "lastModified": "2026-12-08"
   },
   {
     "path": "/refund-policy",
     "slug": "refund-policy",
     "title": "Refund & Cancellation Policy",
     "summary": "How Drawsy AI Pro and Pro Cloud are billed, ended, and refunded, including Razorpay timelines.",
-    "section": "Company"
+    "section": "Company",
+    "lastModified": "2026-12-08"
   },
   {
     "path": "/acceptable-use",
     "slug": "acceptable-use",
     "title": "Acceptable Use Policy",
     "summary": "Rules for content, AI, sharing, connectors, and security when using Drawsy AI.",
-    "section": "Company"
+    "section": "Company",
+    "lastModified": "2026-12-08"
   },
   {
     "path": "/privacy",
     "slug": "privacy",
     "title": "Privacy Policy",
     "summary": "How Drawsy AI handles account data, connectors, payments, canvas content and guest usage.",
-    "section": "Company"
+    "section": "Company",
+    "lastModified": "2026-12-08"
   },
   {
     "path": "/about",
     "slug": "about",
     "title": "About Drawsy AI",
     "summary": "What Drawsy AI is, who it is for, how Draw → Connect → Understand → Create works, and how to contact the team.",
-    "section": "Company"
+    "section": "Company",
+    "lastModified": "2026-11-02"
   },
   {
     "path": "/ai-workspace",
@@ -126,7 +140,8 @@
     "slug": "ai-canvas",
     "title": "What Is an AI Canvas?",
     "summary": "An AI canvas is an infinite visual surface where diagrams, notes, and other project context can live together while AI can understand and work with what's on the board. Drawsy AI is an example of this approach, combining an infinite canvas with connected project context and AI agents.",
-    "section": "Resources"
+    "section": "Resources",
+    "lastModified": "2026-08-27"
   },
   {
     "path": "/context-engineering",
@@ -141,7 +156,8 @@
     "slug": "context-aware-ai",
     "title": "What Is Context-Aware AI?",
     "summary": "Context-aware AI is AI that uses relevant information about the task, user, project, or environment when generating a response or taking an action. Instead of relying only on a blank prompt, it can use authorized context such as documents, code, conversations, or workspace state. Drawsy AI applies this approach to visual project work by giving AI access to the canvas and connected project sources you choose to expose.",
-    "section": "Resources"
+    "section": "Resources",
+    "lastModified": "2026-08-27"
   },
   {
     "path": "/ai-coding-agents",
@@ -156,48 +172,55 @@
     "slug": "visual-thinking",
     "title": "What Is Visual Thinking?",
     "summary": "Visual thinking is a way of exploring ideas and problems through diagrams, maps, spatial relationships, and other visual representations. By making relationships and structure visible, visual thinking can help people explore complexity before committing to a particular explanation or solution. Drawsy AI provides an infinite canvas for this kind of work, with AI and connected project context available alongside the visual representation.",
-    "section": "Resources"
+    "section": "Resources",
+    "lastModified": "2026-08-27"
   },
   {
     "path": "/connected-context",
     "slug": "connected-context",
     "title": "What Is Connected Context?",
     "summary": "Connected context is project information from the tools and sources you already use (such as documents, code, conversations, files, and data) linked to a shared workspace so people and AI can work from the same sources. Drawsy AI brings authorized sources into the same visual workspace as your canvas, allowing AI and agents to work from project context instead of relying only on information pasted into a prompt.",
-    "section": "Resources"
+    "section": "Resources",
+    "lastModified": "2026-12-13"
   },
   {
     "path": "/use-cases/developers",
     "slug": "developers",
     "title": "An AI Workspace for Developers",
     "summary": "Drawsy AI is an AI workspace for developers where architecture, project context, connected sources, and AI coding agents work together on an infinite canvas.",
-    "section": "Resources"
+    "section": "Resources",
+    "lastModified": "2026-12-13"
   },
   {
     "path": "/use-cases/system-architecture",
     "slug": "system-architecture",
     "title": "AI System Architecture Tool",
     "summary": "Design and understand software architecture with Drawsy AI. Connect project context, visualize systems and AWS infrastructure, work with AI and coding agents, and turn architecture into working software.",
-    "section": "Resources"
+    "section": "Resources",
+    "lastModified": "2026-12-13"
   },
   {
     "path": "/use-cases/product-roadmap",
     "slug": "product-roadmap",
     "title": "AI Product Roadmap Tool",
     "summary": "Plan product roadmaps with Drawsy AI. Turn research into priorities, build visual roadmaps, connect evidence from Notion, Slack, Drive and meetings, and link planning to execution.",
-    "section": "Resources"
+    "section": "Resources",
+    "lastModified": "2026-08-27"
   },
   {
     "path": "/authors/shivam-nimbalkar",
     "slug": "author-shivam-nimbalkar",
     "title": "Shivam Nimbalkar, Founder, Drawsy AI",
     "summary": "Founder of Drawsy AI. Building the visual workspace around AI coding agents with local-first development, connected context, and canvas-native workflows for software teams.",
-    "section": "Resources"
+    "section": "Resources",
+    "lastModified": "2026-12-13"
   },
   {
     "path": "/authors/drawsy-team",
     "slug": "author-drawsy-team",
     "title": "Drawsy AI Team | Product",
     "summary": "We build Drawsy AI, a canvas that thinks with you. Visual thinking, connected context, and AI agents in one workspace.",
-    "section": "Resources"
+    "section": "Resources",
+    "lastModified": "2026-08-23"
   }
 ]
