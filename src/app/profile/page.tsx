@@ -11,5 +11,5 @@ export default async function ProfilePage({ searchParams }: {
     target.searchParams.set("drawsy_auth_handoff", handoff);
     redirect(target.href);
   }
-  redirect("/login");
+  redirect(siteConfig.appUrl);
 }

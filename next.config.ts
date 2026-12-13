@@ -16,7 +16,7 @@ const nextConfig: NextConfig = {
         headers: [{ key: "Content-Type", value: "text/plain" }],
       },
       {
-        source: "/:area(api/auth|api/billing|billing|checkout|profile|auth|login|signup|forgot-password|reset-password)/:path*",
+        source: "/:area(api/auth|api/billing|billing|checkout|account|profile|auth|login|signup|forgot-password|reset-password)/:path*",
         headers: [
           { key: "Cache-Control", value: "private, no-store" },
           { key: "Referrer-Policy", value: "no-referrer" },
@@ -27,6 +27,11 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      { source: "/price", destination: "/pricing", permanent: true },
+      { source: "/plans", destination: "/pricing", permanent: true },
+      { source: "/download", destination: "/companion", permanent: true },
+      { source: "/blogs", destination: "/blog", permanent: true },
+      { source: "/account/billing", destination: "/billing", permanent: false },
       { source: "/for-developers", destination: "/use-cases/developers", permanent: true },
       { source: "/connectors", destination: "/#connectors", permanent: true },
       { source: "/connectors.md", destination: "/index.md", permanent: true },

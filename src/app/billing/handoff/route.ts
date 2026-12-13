@@ -13,7 +13,7 @@ export async function GET(request: Request) {
   const { plan, period } = selection;
   const returnTo = manage ? "/billing?from=canvas" : checkoutPath("ready", plan, period) + "&from=canvas";
   const failureUrl = (reason: "invalid" | "expired") =>
-    new URL(manage ? "/billing?handoff=" + reason : checkoutPath(reason, plan, period), url);
+    new URL(manage ? "/billing?handoff=" + reason : checkoutPath(reason, plan, period) + "&from=canvas", url);
   if (!code)
     return NextResponse.redirect(failureUrl("invalid"));
   const exchange = await billingBackend("/v1/billing/handoffs/exchange", {

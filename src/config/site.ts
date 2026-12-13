@@ -51,7 +51,7 @@ export const siteConfig = {
   appUrl: domains.product,
   authUrl: "/login",
   profileUrl: domains.product,
-  billingUrl: domains.product,
+  billingUrl: "/billing",
   appPricingUrl: "/pricing",
   email: "support@drawsyai.com",
   salesEmail: "shivam@drawsyai.com",

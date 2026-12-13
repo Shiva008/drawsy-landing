@@ -132,22 +132,34 @@ const wait = (ms: number, signal: AbortSignal) =>
     signal.addEventListener("abort", finish, { once: true });
   });
 
+// Ask the canvas for a fresh handoff using the original selection. The
+// marketing session in this browser may belong to someone else.
+function restartHref(plan: PaidPlanId, period: BillingPeriod, fromCanvas: boolean) {
+  if (!fromCanvas) return checkoutHref(plan, period);
+  const target = new URL(getDrawsyCanvasOrigin());
+  target.searchParams.set("billing", plan);
+  target.searchParams.set("period", period);
+  return target.href;
+}
+
 export function BillingCheckout() {
   const params = useSearchParams();
   const mode = params.get("billing");
+  const fromCanvas = params.get("from") === "canvas";
   const selection = billingSelection(params);
-  if (!selection || (mode !== "ready" && mode !== "start")) {
+  if (!selection || (mode !== "ready" && (mode !== "start" || fromCanvas))) {
     return <section className="checkout-panel result">
       <h1>This checkout link has expired</h1>
       <p>Choose your plan again to start a fresh checkout.</p>
-      <a className="pay" href={selection ? checkoutHref(selection.plan, selection.period) : "/pricing"}>Start again</a>
+      <a className="pay" href={selection ? restartHref(selection.plan, selection.period, fromCanvas) : "/pricing"}>Start again</a>
     </section>;
   }
   const { plan, period } = selection;
-  return <CheckoutFlow key={[mode, plan, period].join("-")} mode={mode} plan={plan} period={period} />;
+  return <CheckoutFlow key={[mode, plan, period, fromCanvas].join("-")} mode={mode} plan={plan} period={period} fromCanvas={fromCanvas} />;
 }
 
-function CheckoutFlow({ mode, plan, period }: {
+function CheckoutFlow({ mode, plan, period, fromCanvas }: {
+  fromCanvas: boolean;
   mode: "ready" | "start";
   plan: PaidPlanId;
   period: BillingPeriod;
@@ -159,7 +171,7 @@ function CheckoutFlow({ mode, plan, period }: {
   const [price, setPrice] = useState<CheckoutPrice | null>(null);
   const [priceFailed, setPriceFailed] = useState(false);
   const [firstChargeAt, setFirstChargeAt] = useState<number | null>(null);
-  const fromCanvas = useSearchParams().get("from") === "canvas";
+  const restart = restartHref(plan, period, fromCanvas);
   const [pending, setPending] = useState<CheckoutReference | null>(null);
   const opening = useRef(false);
   const verification = useRef<AbortController | null>(null);
@@ -261,7 +273,7 @@ function CheckoutFlow({ mode, plan, period }: {
       while (!signal.aborted) {
         if (!result.ok) {
           if (result.status === 401) {
-            window.location.replace(checkoutHref(plan, period));
+            window.location.replace(restart);
             return;
           }
           if (result.status === 403 || result.status === 404) {
@@ -313,7 +325,7 @@ function CheckoutFlow({ mode, plan, period }: {
         setBusy(false);
       }
     }
-  }, [plan, period]);
+  }, [plan, period, restart]);
 
   useEffect(() => {
     if (mode !== "ready") return;
@@ -349,7 +361,7 @@ function CheckoutFlow({ mode, plan, period }: {
         body: JSON.stringify({ plan, period }),
       });
       if (response.status === 401) {
-        window.location.replace(checkoutHref(plan, period));
+        window.location.replace(restart);
         return;
       }
       if (response.status === 412) {
@@ -452,7 +464,6 @@ function CheckoutFlow({ mode, plan, period }: {
   }, [confirmed, openCanvas]);
 
   const unit = periodUnits[period];
-  const restart = checkoutHref(plan, period);
   if (confirmed && !confirmed.scheduled) {
     return <CheckoutSuccess plan={confirmed.plan} email={confirmed.email} onOpen={openCanvas} />;
   }

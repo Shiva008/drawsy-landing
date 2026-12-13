@@ -46,7 +46,7 @@ export function useAuthFlow() {
         }
         // Only account deep links need to check the other origin.
         if (returnTo && !createHandoff &&
-          /^\/(checkout|pricing)(\/|$)/.test(new URL(returnTo, location.origin).pathname)) {
+          /^\/(billing|checkout|pricing)(\/|$)/.test(new URL(returnTo, location.origin).pathname)) {
           const code = await requestCanvasAuthHandoff();
           if (!active || !code || auth.currentUser) return;
           await exchangeDrawsyAuthHandoff(code);

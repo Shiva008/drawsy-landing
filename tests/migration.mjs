@@ -3,6 +3,40 @@ import { readFile } from "node:fs/promises";
 
 const base = process.env.SITE_TEST_ORIGIN || "http://localhost:3127";
 const get = path => fetch(base + path, { redirect: "manual" });
+const sitemap = await (await get("/sitemap.xml")).text();
+for (const [source, destination] of Object.entries({
+  "/price": "/pricing",
+  "/plans": "/pricing",
+  "/download": "/companion",
+  "/blogs": "/blog",
+})) {
+  const query = "?utm_source=launch&plan=pro2&period=yearly";
+  for (const suffix of ["", query]) {
+    const response = await get(source + suffix);
+    assert.equal(response.status, 308, source);
+    assert.equal(new URL(response.headers.get("location"), base).href, base + destination + suffix);
+  }
+  const final = await get(destination + query);
+  assert.equal(final.status, 200, destination);
+  const canonical = "https://app.drawsyai.com" + destination;
+  assert.ok((await final.text()).includes('rel="canonical" href="' + canonical + '"'), destination);
+  assert.ok(sitemap.includes("<loc>" + canonical + "</loc>"), destination);
+  assert.ok(!sitemap.includes("<loc>https://app.drawsyai.com" + source + "</loc>"), source);
+}
+assert.equal((await get("/unknown-landing-route")).status, 404);
+for (const [path, target] of Object.entries({
+  "/account": "https://drawsyai.com/",
+  "/profile": "https://drawsyai.com/",
+  "/account/billing": "/billing",
+  "/account/billing?from=canvas": "/billing?from=canvas",
+  "/billing/handoff?returnTo=%2Fbilling": "/billing?handoff=invalid",
+  "/billing/handoff?plan=pro2&period=yearly": "/checkout?billing=invalid&plan=pro2&period=yearly&from=canvas",
+  "/billing/start?plan=pro2&period=yearly": "/checkout?billing=start&plan=pro2&period=yearly",
+})) {
+  const response = await get(path);
+  assert.equal(response.status, 307, path);
+  assert.equal(new URL(response.headers.get("location"), base).href, new URL(target, base).href, path);
+}
 for (const [path, target] of Object.entries({
   "/for-developers": "/use-cases/developers",
   "/connectors": "/#connectors",
