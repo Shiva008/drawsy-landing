@@ -140,6 +140,8 @@ An [AI workspace](/ai-workspace) is where visual work, sources, and AI share con
 
 To connect your preferred local AI harness, see [Drawsy AI Companion](/companion).
 
+[Connect a local coding agent to your canvas with Companion](/blog/local-ai-coding-agent-ai-canvas#setup).
+
 ## Try it
 
 Open the canvas: https://drawsyai.com

@@ -74,6 +74,8 @@ An AI workspace sits at the intersection of [visual thinking](/visual-thinking),
 
 The [AI canvas](/ai-canvas) is the visual surface inside the environment. [Context engineering](/context-engineering) designs what information AI receives; [AI coding agents](/ai-coding-agents) are one way that information is used in software work.
 
+[Compare chat and a shared canvas for ongoing projects](/blog/ai-workspace-context-canvas-agents#what-is-workspace).
+
 ## Try it
 
 Open the canvas: https://drawsyai.com

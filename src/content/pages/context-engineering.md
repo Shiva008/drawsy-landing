@@ -181,6 +181,8 @@ An [AI workspace](/ai-workspace) is the environment where visual work, sources, 
 
 For developer workflows, apply the same principles to [AI coding agents](/ai-coding-agents).
 
+[Apply the six-step context engineering workflow to a coding task](/blog/context-engineering-for-ai-agents#workflow).
+
 ## Try it
 
 Open the canvas: https://drawsyai.com

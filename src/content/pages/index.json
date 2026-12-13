@@ -50,6 +50,7 @@
   },
   {
     "path": "/resources",
+    "lastModified": "2026-12-13",
     "slug": "resources",
     "title": "Resources",
     "summary": "Find Drawsy AI definitions, use cases, comparisons, guides, and help. A discovery hub for existing public pages.",
@@ -114,6 +115,7 @@
   },
   {
     "path": "/ai-workspace",
+    "lastModified": "2026-12-13",
     "slug": "ai-workspace",
     "title": "What Is an AI Workspace?",
     "summary": "An AI workspace is a persistent environment where visual work, connected sources, and AI share the same context — not a chat window bolted onto a separate tool. Drawsy AI is an example of this approach, combining an infinite canvas, connected project context, and AI agents in one workspace.",
@@ -128,6 +130,7 @@
   },
   {
     "path": "/context-engineering",
+    "lastModified": "2026-12-13",
     "slug": "context-engineering",
     "title": "What Is Context Engineering?",
     "summary": "Context engineering is the practice of designing what information an AI system sees — sources, structure, scope, and freshness — so answers stay useful and grounded. Drawsy AI applies these ideas to visual project work by combining canvas content, connected sources, and AI agents in one workspace.",
@@ -142,6 +145,7 @@
   },
   {
     "path": "/ai-coding-agents",
+    "lastModified": "2026-12-13",
     "slug": "ai-coding-agents",
     "title": "What Are AI Coding Agents?",
     "summary": "AI coding agents are systems that plan and execute software tasks with tool access — they work best when they can see repositories, architecture, and decisions, not just isolated files. Drawsy AI connects that agent workflow to visual project context on an infinite canvas.",

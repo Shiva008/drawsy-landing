@@ -1,5 +1,5 @@
 import { getAuthor } from "@/content/authors";
-import { getAllPosts } from "@/content/blog";
+import { blogInfo, getAllPosts } from "@/content/blog";
 import { siteConfig } from "@/config/site";
 import { cdata, escapeXml } from "@/lib/xml";
 
@@ -30,9 +30,9 @@ export function GET() {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
-    <title>Drawsy AI Blog</title>
+    <title>${escapeXml(blogInfo.title)}</title>
     <link>${escapeXml(`${siteConfig.url}/blog`)}</link>
-    <description>Guides on AI workspaces, canvases, context engineering, and visual software workflows.</description>
+    <description>${escapeXml(blogInfo.description)}</description>
     <language>en-us</language>
     <lastBuildDate>${new Date(Math.max(...posts.map(post => Date.parse(post.updatedAt)))).toUTCString()}</lastBuildDate>
 ${items}

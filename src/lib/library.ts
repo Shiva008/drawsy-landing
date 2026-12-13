@@ -1,7 +1,7 @@
 import { companionHelp, companionPageMeta } from "./companion/content";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { blogPosts } from "@/content/blog";
+import { blogInfo, blogPosts } from "@/content/blog";
 import pages from "@/content/pages/index.json";
 import { brand } from "@/config/brand";
 import { pricingPlans } from "@/lib/pricing";
@@ -11,7 +11,7 @@ const main = [
   { path: "/", title: brand.name, summary: brand.definition },
   { path: "/pricing", title: "Pricing", summary: "Compare Free, Pro, Pro Cloud and Enterprise." },
   { path: "/companion", title: "Drawsy AI Companion", summary: companionPageMeta.description },
-  { path: "/blog", title: "Drawsy AI Blog", summary: "Articles about visual thinking, software architecture and AI agents." },
+  { path: "/blog", title: blogInfo.title, summary: blogInfo.description },
 ];
 
 export const entries = [
@@ -32,7 +32,7 @@ export async function markdown(path: string) {
   if (!entry) throw new Error("Unknown page");
   const content = {
     "/": [brand.tagline, brand.supportingCopy, "[Open the canvas](" + siteConfig.appUrl + ")"],
-    "/blog": blogPosts.map(post => "- [" + post.title + "](" + absolute("/blog/" + post.slug) + ")"),
+    "/blog": blogPosts.map(post => "- [" + post.title + "](" + absolute("/blog/" + post.slug) + ") — " + post.description),
     "/pricing": pricingPlans.map(plan => "## " + plan.name + "\n\n" + (plan.id === "enterprise" ? "Custom pricing" : plan.price.monthly + " monthly, " + plan.price.yearly + " yearly") + "\n\n" + plan.features.map(f => "- " + (typeof f === "string" ? f : f.label)).join("\n")),
     "/companion": [
       "[Installation options](" + absolute("/companion#download") + ")",

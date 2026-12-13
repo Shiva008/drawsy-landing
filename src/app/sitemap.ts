@@ -21,7 +21,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       images: [assetUrl("/preview_drawsy.png")],
     },
     { url: new URL("/pricing", siteConfig.url).href },
-    { url: new URL("/blog", siteConfig.url).href },
+    {
+      url: new URL("/blog", siteConfig.url).href,
+      lastModified: blogPosts.length
+        ? new Date(Math.max(...blogPosts.map(post => Date.parse(post.updatedAt))))
+        : undefined,
+    },
     ...blogPosts.map(post => ({
       url: new URL("/blog/" + post.slug, siteConfig.url).href,
       lastModified: post.updatedAt,

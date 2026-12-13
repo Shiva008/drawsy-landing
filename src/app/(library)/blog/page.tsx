@@ -2,13 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { StoryFilter } from "@/components/blog/StoryFilter";
 import { StoryGlobe } from "@/components/blog/StoryGlobe";
-import { blogPosts } from "@/content/blog";
+import { blogInfo, blogPosts } from "@/content/blog";
 import { getAuthor } from "@/content/authors";
 import { absolute } from "@/lib/library";
 import "./journal.css";
 
-const title = "Drawsy AI Blog";
-const description = "Field notes and guides on AI agents, software architecture and visual collaboration.";
+const { searchTitle: title, description } = blogInfo;
 const featured = blogPosts.find(post => post.featured) ?? blogPosts[0];
 const stories = [featured, ...blogPosts.filter(post => post !== featured)];
 const images = [{ url: absolute(featured.ogImage ?? featured.hero), alt: featured.heroAlt }];
@@ -22,7 +21,7 @@ export const metadata = {
 
 export default function Blog() {
   const schema = {
-    "@context": "https://schema.org", "@type": "Blog", name: title, description, url: absolute("/blog"),
+    "@context": "https://schema.org", "@type": "Blog", name: blogInfo.title, description, url: absolute("/blog"),
     blogPost: stories.map(post => ({
       "@type": "BlogPosting", headline: post.title, description: post.description,
       url: absolute("/blog/" + post.slug), datePublished: post.publishedAt, dateModified: post.updatedAt,

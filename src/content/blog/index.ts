@@ -7,6 +7,12 @@ import type { BlogGeoInput, BlogPost } from "./types";
 
 export type { BlogPost, BlogGeoInput } from "./types";
 
+export const blogInfo = {
+  title: "Drawsy AI Blog",
+  searchTitle: "Drawsy AI Blog | Coding Agents and Software Architecture",
+  description: "Learn how to connect local coding agents, choose project context and turn architecture diagrams into code with a shared AI canvas.",
+};
+
 /** Only production-ready published posts. */
 export const blogPosts: BlogPost[] = [
   fromArchitectureDiagramToRunningSoftwarePost,

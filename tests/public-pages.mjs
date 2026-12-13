@@ -20,8 +20,27 @@ assert.match(companionGuide, /Cloud Workspace.*Grok Build.*Cursor/);
 const paths = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => new URL(match[1]).pathname);
 assert.equal(paths.length, new Set(paths).size);
 const posts = paths.filter(path => path.startsWith("/blog/"));
+const modified = new Map([...sitemap.matchAll(/<url>(.*?)<\/url>/gs)].map(([, block]) => [
+  new URL(block.match(/<loc>(.*?)<\/loc>/)[1]).pathname,
+  block.match(/<lastmod>(.*?)<\/lastmod>/)?.[1],
+]));
+const latest = Math.max(...posts.map(path => Date.parse(modified.get(path))));
+assert.ok(Number.isFinite(latest) && latest <= Date.now());
+assert.equal(Date.parse(modified.get("/blog")), latest);
+for (const page of pages) {
+  if (page.lastModified) assert.equal(modified.get(page.path), page.lastModified);
+}
+// These are published permalinks. Renaming a headline must never rename a route.
+for (const slug of [
+  "from-architecture-diagram-to-running-software", "why-we-built-draw-md",
+  "ai-workspace-context-canvas-agents", "local-ai-coding-agent-ai-canvas",
+  "context-engineering-for-ai-agents",
+]) assert.ok(posts.includes("/blog/" + slug), slug);
+const blogTitles = new Set();
+const blogDescriptions = new Set();
 assert.ok(posts.length >= 5);
 const rss = await read("/blog/rss.xml");
+assert.equal(Date.parse(rss.match(/<lastBuildDate>(.*?)<\/lastBuildDate>/)[1]), Math.floor(latest / 1000) * 1000);
 const llms = await read("/llms.txt");
 assert.equal((rss.match(/<item>/g) || []).length, posts.length);
 for (const path of ["/", "/pricing", "/companion", "/blog", ...pages.map(page => page.path)]) {
@@ -43,13 +62,29 @@ for (const path of paths) {
   assert.equal(new URL(canonical).pathname, path);
   const md = (path === "/" ? "/index" : path) + ".md";
   assert.ok(llms.includes(md), md);
-  assert.match(await read(md), /^# /, path);
+  const markdown = await read(md);
+  assert.match(markdown, /^# /, path);
+  if (path === "/blog" || posts.includes(path)) {
+    const title = html.match(/<title>(.*?)<\/title>/)[1];
+    const description = html.match(/name="description" content="([^"]+)"/)[1];
+    assert.ok(!blogTitles.has(title) && !blogDescriptions.has(description), path);
+    blogTitles.add(title);
+    blogDescriptions.add(description);
+    assert.equal(canonical, "https://app.drawsyai.com" + path);
+  }
   if (path === "/blog") {
     const archive = html.split('id="archive"')[1]?.split("</section>")[0];
     for (const post of posts) assert.ok(archive?.includes('href="' + post + '"'), post);
     assert.equal((archive.match(/<img [^>]*alt="[^"]+"/g) || []).length, posts.length);
   }
   if (posts.includes(path)) {
+    const article = schemas.flatMap(([,value]) => JSON.parse(value)["@graph"] ?? [])
+      .find(item => item["@type"] === "BlogPosting");
+    assert.equal(article.mainEntityOfPage, canonical);
+    assert.equal(Date.parse(article.dateModified), Date.parse(modified.get(path)), path);
+    assert.ok(Date.parse(article.datePublished) <= Date.parse(article.dateModified), path);
+    assert.ok(markdown.startsWith("# " + article.headline + "\n\n> "), path);
+    assert.ok(rss.includes(article.headline), path);
     assert.ok(rss.includes(canonical), path);
     assert.ok(html.includes("BlogPosting"), path);
   }

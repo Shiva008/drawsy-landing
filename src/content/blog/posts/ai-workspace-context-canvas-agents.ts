@@ -6,316 +6,228 @@ import {
 import type { BlogPost } from "../types";
 
 const slug = "ai-workspace-context-canvas-agents";
-const title = "The AI Workspace Is Changing: From Chatbots to Context, Canvases, and Agents";
+const title = "AI Workspace vs. Chat: When to Use a Shared Canvas";
 const description =
-  "AI is moving beyond chat. Explore how AI workspaces combine context, visual canvases, connected tools, and agents to turn scattered ideas into real work.";
+  "Compare chat and a shared AI canvas for software projects. See how teams keep requirements, diagrams and decisions together when handing work to an agent.";
 
 const tldr =
-  "Chat is useful, but real work is not a conversation — it is context, decisions, tools, and action. AI workspaces combine visual canvases, connected context, and agents so AI can understand the work instead of only answering prompts. Drawsy AI is that layer: one canvas for thinking, connectors for context, agents for execution, and Companion for local coding workflows. Chat does not disappear — it becomes one interface inside the workspace.";
+  "Use chat for a question you can answer in one conversation. Use a shared canvas when a project spans several sessions or people. For example, put the architecture diagram, the requirement and the decision behind it together so the next developer can see why the team chose that design.";
 
 const sections: ContentSection[] = [
   {
     id: "intro",
-    heading: "Real work is not a conversation",
+    heading: "When does a chat thread stop helping?",
     body: [
-      "For the last few years, the default AI interface has been simple: a text chat box. You type. It answers. You ask again.",
-      "That loop is useful. It is also incomplete.",
-      "A software project is not a conversation. Neither is a product launch, a research program, a design system, or building a company. Real work is a pile of **context, decisions, files, people, tools, relationships, plans, and actions**.",
-      "That is why the next wave of AI products looks less like chatbots and more like **workspaces** — places where context stays visible, canvases show structure, and agents can act without forcing every idea through another thread.",
-    ],
+      "Ask “Why did this order appear twice?” in chat if you have the relevant log. If support, engineering and product each hold a different clue, start a shared investigation on a canvas."
+    ]
   },
   {
     id: "chat-problem",
-    heading: "The problem with the AI chat interface",
+    heading: "What gets lost in a handoff?",
+    level: 3,
     body: [
-      "Picture a new product. You might have customer interviews, requirements, screenshots, competitor research, Figma files, architecture diagrams, GitHub repos, Slack threads, docs, spreadsheets, analytics, roadmap items, code, tasks — and a stack of AI chats.",
-      "All of that matters. Your assistant usually sees only what you paste in.",
-      "So the workflow becomes a human integration layer:",
+      "A chat transcript records the order of the conversation. A developer taking over the duplicate order investigation needs the current theory, the evidence for it and the test that could disprove it."
     ],
-    diagram: "fragmented-chat-copy",
-    bullets: [
-      "The model may be strong.",
-      "The workspace around it is still fragmented.",
-      "That fragmentation is the productivity tax.",
-    ],
+    diagram: "fragmented-chat-copy"
   },
   {
     id: "answers-to-action",
-    heading: "AI is moving from answers to action",
+    heading: "When should you bring in a coding agent?",
+    level: 3,
     body: [
-      "Early generative AI mostly produced answers: write this, explain that, summarize this, generate some code.",
-      "The next phase is different. Systems increasingly work with tools, files, apps, and external context.",
-      "Instead of “tell me how to fix this,” you can ask: “understand the project, find the problem, plan the fix, implement it, and test it.”",
-      "That is the shift from an **AI assistant** toward an **AI agent** — systems that can inspect repositories, call tools, run tests, debug, and patch. Coding agents are becoming a primary development interface, not only autocomplete.",
-      "See also: [what AI coding agents are](/ai-coding-agents) and [how local agents meet an AI canvas](/blog/local-ai-coding-agent-ai-canvas).",
-    ],
+      "Bring in an [AI coding agent](/ai-coding-agents) when you need someone to trace the request through the repository. Keep the discussion in chat if you only need an explanation of a log entry."
+    ]
   },
   {
     id: "context-problem",
-    heading: "Agents create a new problem: context",
+    heading: "Which facts does the agent need?",
+    level: 3,
     body: [
-      "More capability does not automatically mean better work.",
-      "An agent still needs to know what you are building, why, what was already decided, which constraints matter, which files count, which tools to use, what to change, and what to leave alone.",
-      "That is why **context** — and [context engineering](/blog/context-engineering-for-ai-agents) — matters more than ever. The prompt is one piece. The **workspace** is the larger design.",
-    ],
+      "Give the agent a sample request with customer details removed, the order creation code and the rule for retries. Leave unrelated tickets out so the agent can focus on the second request."
+    ]
   },
   {
     id: "prompt-to-context",
-    heading: "From prompt engineering to context engineering",
+    heading: "How do you turn the question into a task?",
+    level: 3,
     body: [
-      "Compare two requests.",
-      "**Request A:** “Build authentication.” That is a prompt.",
-      "**Request B:** requirements + architecture + schema + user flows + design + existing auth code + constraints + tests → then build authentication. That is context.",
-      "The second system does not always need a smarter model. It needs **better information around the task**.",
-      "So the useful product question is not only “how smart is the model?” It is also: **how well does the workspace help the model understand the work?**",
+      "Replace “Fix duplicate orders” with “Trace two attempts to submit the same cart. Show where each order is saved and identify the test that covers retries. Wait for review before editing.” This is [context engineering](/blog/context-engineering-for-ai-agents) in practice."
     ],
-    diagram: "prompt-vs-context",
+    diagram: "prompt-vs-context"
   },
   {
     id: "why-canvas",
-    heading: "This is where the canvas becomes important",
+    heading: "What does a canvas add to chat?",
     body: [
-      "Chat is linear. A canvas is spatial. That sounds small. It is not.",
-      "A conversation forces sequence: message → response → message → response.",
-      "A canvas can hold relationships: research feeding requirements, architecture branching into design and APIs, implementation connecting back to the project.",
-      "You can see structure, move pieces, connect them, group them, compare them, and ask AI to work with what is already on the board — the core idea of an [AI canvas](/ai-canvas).",
+      "An [AI canvas](/ai-canvas) lets you put two request timelines side by side. Draw a line from each request to the order it created. Two lines ending at different orders make the suspected duplicate easy to spot."
     ],
-    diagram: "chat-vs-canvas",
+    diagram: "chat-vs-canvas"
   },
   {
     id: "canvases-real",
-    heading: "AI canvases are becoming a real interface",
+    heading: "How do other tools use a canvas?",
+    level: 3,
     body: [
-      "This is not only a Drawsy AI thesis.",
-      "[Google’s Canvas in AI Mode](https://blog.google/products-and-platforms/products/search/ai-mode-canvas-writing-coding/) is positioned as a space for longer projects and plans, including coding and interactive tools. [Sheets Canvas](https://workspaceupdates.googleblog.com/2026/08/use-google-sheets-canvas-to-visualize-data.html) turns spreadsheet data into interactive visual apps.",
-      "[GitHub has described canvases](https://github.blog/ai-and-ml/github-copilot/how-to-build-interactive-experiences-with-canvases/) as useful when work does not fit a linear conversation — when people need to visualize, combine sources, and act.",
-      "Other products are putting coding agents onto visual agent canvases for local workflows. The direction is consistent: **AI is moving from a place you talk to into a place where you work.**",
-    ],
+      "[Google’s Canvas in AI Mode](https://blog.google/products-and-platforms/products/search/ai-mode-canvas-writing-coding/) gives people a place to develop plans and code. [GitHub’s canvas guide](https://github.blog/ai-and-ml/github-copilot/how-to-build-interactive-experiences-with-canvases/) describes interactive views for work that spans several sources.",
+      "We build Drawsy AI. We chose these published examples to illustrate two uses of a canvas. We haven’t benchmarked the products against each other."
+    ]
   },
   {
     id: "what-is-workspace",
     heading: "What is an AI workspace?",
     body: [
-      "A useful definition:",
-      "> **An AI workspace is the environment where your context, tools, AI agents, and work come together.**",
-      "In practice it usually includes:",
+      "An [AI workspace](/ai-workspace) brings project material and tools together so people can ask questions and act on the answers. A canvas is one way to arrange that material. Chat can still handle individual questions."
     ],
-    diagram: "ai-workspace-layers",
-    bullets: [
-      "**Context** — docs, notes, research, requirements, conversations",
-      "**Visual thinking** — diagrams, flows, maps, plans, relationships",
-      "**Connected tools** — GitHub, Notion, Slack, Drive, Jira, Gmail, and more",
-      "**AI** — models and agents that can read the workspace",
-      "**Execution** — code, prototypes, tasks, plans, outputs",
-      "**Local environment** — files, projects, terminals, developer tools",
-    ],
+    diagram: "ai-workspace-layers"
   },
   {
     id: "scattered-tools",
-    heading: "From scattered tools to one context",
+    heading: "Which sources belong on the board?",
+    level: 3,
     body: [
-      "Most companies already have useful systems. The pain is the gap between them.",
+      "Link to the current ticket and the relevant code revision. Copy only the small excerpt that explains the problem. If the ticket changes, the next developer can check the original."
     ],
-    diagram: "scattered-tools",
-    bullets: [
-      "Drawsy AI’s starting point is simple: **your work already exists**.",
-      "Bring context together instead of rebuilding it inside every AI conversation.",
-      "When the pieces connect, AI gets closer to the environment humans already work in.",
-    ],
+    diagram: "scattered-tools"
   },
   {
     id: "many-ways",
-    heading: "One canvas. Many ways to think.",
+    heading: "How should you organize the investigation?",
+    level: 3,
     body: [
-      "A canvas is not only “diagramming.” The same surface can hold different kinds of work:",
+      "Group evidence by the question it answers. For the duplicate order example, give each of these three views a specific job."
     ],
     bullets: [
-      "**Systems** — architecture, APIs, infrastructure",
-      "**Knowledge** — notes, docs, reference",
-      "**Research** — sources, findings, comparisons",
-      "**Planning** — roadmaps, tasks, priorities",
-      "**Design** — flows, wireframes, exploration",
-      "**Apps** — prototypes, code, interactive work",
-      "**Presentations** — stories, reports, communication",
-    ],
+      "Timeline — compare the first submission with the retry.",
+      "System map — identify the service that writes the order.",
+      "Decision note — explain what should happen on a retry."
+    ]
   },
   {
     id: "progress",
-    heading: "From scattered context to real work",
+    heading: "How do you know the board is useful?",
+    level: 3,
     body: [
-      "A strong AI workspace helps work move forward — not just produce longer chats.",
+      "Ask a teammate to find the next test without reading the transcript. If they have to ask which theory is current, mark discarded explanations and put the open question beside the evidence."
     ],
-    diagram: "progress-not-chat",
-    bullets: [
-      "The goal is not longer AI conversations.",
-      "The goal is **progress**: scattered → understood → structured → action → real work.",
-    ],
+    diagram: "progress-not-chat"
   },
   {
     id: "then-agent",
-    heading: "Then comes the agent",
+    heading: "Who decides what the agent can change?",
     body: [
-      "A canvas alone is not enough. You still need execution.",
-      "Humans hold direction, judgment, and creativity. Agents can explore, implement, and iterate on scoped tasks — with the board as shared context.",
-      "That is a healthier division of labor than pretending either side owns the whole job.",
+      "The team decides how retries should work. Ask the agent to propose a change only after someone confirms whether a repeated request should return the original order."
     ],
-    diagram: "visual-dev-workflow",
+    diagram: "visual-dev-workflow"
   },
   {
     id: "local-agents",
-    heading: "Why local AI agents matter",
+    heading: "When do you need a local agent?",
+    level: 3,
     body: [
-      "For developers, the workspace gets more interesting when it can reach the machine you already use: project files, Git, terminal, coding agent.",
-      "You should not need a brand-new hosted environment just to get AI help. Connect the visual workspace to the environment you already trust.",
-      "That is the idea behind [Drawsy AI Companion](/companion).",
-    ],
+      "Use a local agent when the task depends on files or tests on your machine. A discussion of the customer’s expected experience can stay on the board."
+    ]
   },
   {
     id: "companion",
-    heading: "Drawsy AI Companion: canvas meets your machine",
+    heading: "How does Drawsy AI connect to a project?",
+    level: 3,
     body: [
-      "Companion is a local runtime that connects the Drawsy AI web canvas to supported coding agents and tools on your computer.",
-      "Choose **one supported local AI harness**. Companion bridges the visual workspace to the local project.",
-      "Details and setup: [Companion download](/companion#download) and [local AI coding agent + AI canvas](/blog/local-ai-coding-agent-ai-canvas).",
+      "[Drawsy AI Companion](/companion) connects the browser canvas to a selected folder and a supported coding tool on your computer. Follow the [local agent setup guide](/blog/local-ai-coding-agent-ai-canvas) to check the connection."
     ],
-    diagram: "companion-bridge",
+    diagram: "companion-bridge"
   },
   {
     id: "files-yours",
-    heading: "Your files should remain your files",
+    heading: "What data can leave the computer?",
+    level: 3,
     body: [
-      "Local-first tooling should not force a full project upload just to get help.",
-      "A local workflow can let you choose a project on disk and let the local runtime mediate access.",
-      "Important precision: **local runtime does not automatically mean the AI model is offline.** Whether prompts or code reach an external model depends on the agent, provider, and configuration.",
-      "Good products make that data path understandable — not just a vague “private” badge. Least-privilege access and human approval for sensitive tool actions remain good practice for agent systems.",
-    ],
+      "A local tool can send prompts and code to a hosted model. Check the provider settings and your team’s sharing rules before including project data."
+    ]
   },
   {
     id: "missing-layer",
-    heading: "The workspace is the missing layer",
+    heading: "How does a team share a decision?",
     body: [
-      "Put the pieces together and the picture is not “another chatbot,” “another editor,” or “another project tool.”",
-      "It is a layer that connects **thinking → context → AI → execution.**",
+      "Write down the expected behavior next to the evidence. In the order example, a decision might read “A retry with the same request ID returns the existing order. A new purchase gets a new ID.”"
     ],
-    diagram: "missing-layer",
+    diagram: "missing-layer"
   },
   {
     id: "for-roles",
-    heading: "What this means for different people",
+    heading: "What does each teammate contribute?",
+    level: 3,
     body: [
-      "An AI workspace should not be developer-only. The same canvas can support different workflows:",
+      "For a checkout investigation, assign responsibility for each open question. These roles can overlap on a small team."
     ],
     bullets: [
-      "**Developers** — architecture → code → tests → debugging → deploy",
-      "**Product managers** — feedback → problems → opportunities → features → priorities → roadmap",
-      "**Researchers** — sources → evidence → patterns → insights → recommendations",
-      "**Designers** — brief → research → flows → wireframes → UI → prototype",
-      "**Founders** — idea → market → customer → product → technology → launch",
-    ],
+      "Support — supply a sanitized report and the time of each attempt.",
+      "Product — distinguish an accidental retry from a second purchase.",
+      "Engineering — link the test that distinguishes those two cases."
+    ]
   },
   {
     id: "next-gen",
-    heading: "The next generation of AI products won’t just answer",
+    heading: "Where should the agent stop?",
+    level: 3,
     body: [
-      "The most interesting products will not only win on context-window size or model brand.",
-      "They will answer: **what should AI be able to understand, see, access, and act on?**",
-      "That is a workspace problem — context, structure, tools, agents, and human control for decisions that matter.",
-      "Together, AI starts to feel less like a chatbot and more like a collaborator inside the work.",
-    ],
+      "Ask the agent to stop when it finds two plausible ways to identify a retry. Using a cart number could block a legitimate second order. The team needs to choose which identifier represents a single purchase."
+    ]
   },
   {
     id: "evolution",
-    heading: "From chat interface to work interface",
+    heading: "When should you switch back to chat?",
+    level: 3,
     body: [
-      "The evolution looks roughly like this:",
+      "Switch back to chat for a narrow follow-up such as “Which test covers a repeat request?” Save the answer on the board only if it changes the investigation."
     ],
-    diagram: "interface-evolution",
-    bullets: [
-      "Chat does not disappear.",
-      "Chat becomes **one interface inside the workspace**, not the whole workspace.",
-    ],
+    diagram: "interface-evolution"
   },
   {
     id: "context-design",
-    heading: "The future may be less about prompting alone",
+    heading: "What should survive the next session?",
+    level: 3,
     body: [
-      "Prompt craft still helps: clearer asks, examples, formats.",
-      "As agents take actions, another skill rises: **context design** — what the AI should know, access, remember, use, and when a human must approve.",
-      "Those questions matter once AI moves from generating text to changing real systems.",
-    ],
+      "Keep the decision, a link to its test and an owner for any unresolved question. Remove outdated instructions so a returning developer can tell which behavior to preserve."
+    ]
   },
   {
     id: "productivity",
-    heading: "The real AI productivity problem",
+    heading: "Is the extra setup worth it?",
     body: [
-      "AI can make individuals faster. If the surrounding workflow stays fragmented, the gains leak into context switching.",
-      "You can generate code quickly and still spend an hour hunting the right requirement, the latest design, the customer ask, the architecture decision, the current doc version, the agent’s diff, and the review checklist.",
-      "The next leap is not only “generate more output.” It is **reduce the distance between context and action.**",
-    ],
+      "Skip the board for a short question with a single source. For recurring work, try one handoff and ask the next developer which facts they still had to look up."
+    ]
   },
   {
     id: "drawsy-fits",
-    heading: "Where Drawsy AI fits",
+    heading: "How can you try this in Drawsy AI?",
+    level: 3,
     body: [
-      "Drawsy AI is built around one line: **one canvas, many ways to think.**",
-      "Bring work together. Connect tools. Organize context. Let AI understand it. Use agents when work needs to happen. Keep humans in charge of decisions that matter.",
-      "For developers, Companion extends that workspace to the local machine with your preferred supported AI harness. For teams, connectors pull external context onto the board. For product, research, planning, design, and systems work, the canvas is the visual layer for relationships.",
-      "The result is not only an AI that answers questions. It is a workspace designed to help turn **ideas into real work.**",
-      `Start on the canvas at ${canvasLink}, explore [how to start](/how-to), or open the [AI workspace](/ai-workspace) definition.`,
-    ],
+      "Follow the [Drawsy AI setup guide](/how-to) and put a requirement beside the diagram it affects. Add the test result under the connection it verifies."
+    ]
   },
   {
     id: "future",
-    heading: "The next interface for AI may be the workspace",
+    heading: "What should you do after the fix?",
+    level: 3,
     body: [
-      "AI can increasingly understand repos, use tools, edit files, prototype, analyze data, work with connected apps, operate coding environments, and collaborate with humans.",
-      "Interfaces are evolving from linear chat toward visual, persistent workspaces — which is why Google, GitHub, and others are investing in canvas-style experiences.",
-      "**Canvas** gives structure. **Connectors** give access. **Agents** give action. **Humans** give direction and judgment.",
-      "That combination is the foundation of the AI workspace — and where this category is heading.",
-    ],
-  },
+      "Link the reviewed change from the board and close the investigation. If the fix changed a service boundary, [update the architecture map in the repository](/blog/why-we-built-draw-md)."
+    ]
+  }
 ];
 
 const faqs = [
   {
-    question: "What is an AI workspace?",
-    answer:
-      "An AI workspace is a digital environment that combines AI with the context, information, tools, and workflows needed for real work — a persistent place to organize information and take action, not only a chat thread.",
+    question: "Can a saved chat be enough?",
+    answer: "Yes. If everyone can find the decision and its evidence in one short thread, keep using it."
   },
   {
-    question: "What is an AI canvas?",
-    answer:
-      "An AI canvas is a visual workspace where people organize information, ideas, plans, relationships, and interactive outputs while working with AI.",
+    question: "Do we have to move our tickets into Drawsy AI?",
+    answer: "No. Keep the ticket in the tool your team maintains. Link the relevant decision to it and check that reviewers can open the source."
   },
   {
-    question: "What is the difference between an AI assistant and an AI agent?",
-    answer:
-      "An AI assistant typically generates or transforms information in response to requests. An AI agent can use tools and perform multi-step actions toward a goal.",
-  },
-  {
-    question: "What is context engineering?",
-    answer:
-      "Context engineering is designing the information, tools, permissions, and environment available to an AI system so it can perform a task effectively.",
-  },
-  {
-    question: "What is a local AI coding agent?",
-    answer:
-      "A local AI coding workflow lets an agent work with a development environment and project resources on your computer. The model itself may still be hosted remotely depending on agent and configuration.",
-  },
-  {
-    question: "What is Drawsy AI Companion?",
-    answer:
-      "Drawsy AI Companion connects your web canvas to supported coding agents and project files on your computer.",
-  },
-  {
-    question: "Can Drawsy AI work with my local coding agent?",
-    answer:
-      "Yes. Drawsy AI Companion connects your canvas with supported local coding agents such as Claude Code, Codex CLI, OpenCode, and Pi.",
-  },
-  {
-    question: "Do I need more than one AI harness?",
-    answer: "No. One supported coding agent is enough.",
-  },
+    question: "What if the team disagrees about the diagram?",
+    answer: "Mark the disputed connection as a question. Ask the service owner to trace a sample request before anyone uses that connection as an instruction."
+  }
 ];
 
 const faqMarkdown = [
@@ -327,11 +239,11 @@ const faqMarkdown = [
 export const aiWorkspaceContextCanvasAgentsPost: BlogPost = {
   slug,
   title,
-  seoTitle: "AI Workspaces: From Chat to Context, Canvases & Agents",
+  seoTitle: "AI Workspace vs. Chat: When to Use a Shared Canvas",
   description,
   tldr,
   publishedAt: "2026-08-23T12:00:00.000Z",
-  updatedAt: "2026-08-23T12:40:00.000Z",
+  updatedAt: "2026-12-13T15:55:00.000Z",
   authorSlug: "shivam-nimbalkar",
   reviewedBy: "Drawsy AI engineering team",
   category: "AI Workspace",
@@ -363,12 +275,12 @@ export const aiWorkspaceContextCanvasAgentsPost: BlogPost = {
   hero: "/blog/ai-workspace-context-canvas-agents-cover.svg",
   ogImage: "/blog/ai-workspace-context-canvas-agents-cover.png",
   heroAlt: "An orange line folds into a paper plane, illustrating the move from AI chat to action.",
-  readingTimeMinutes: 12,
+  readingTimeMinutes: 6,
   featured: false,
   sections,
   faqs,
   cta: {
-    title: "Try the new way to work",
+    title: "Map your first investigation",
     description:
       "Bring ideas, context, tools, and AI together on one canvas — then connect local agents when you need execution.",
     primaryLabel: "Start building with Drawsy AI",
@@ -402,18 +314,16 @@ export const aiWorkspaceContextCanvasAgentsPost: BlogPost = {
       href: "/companion",
     },
   ],
-  markdown: sectionsToMarkdown(title, description, sections, [
-    `> **TL;DR:** ${tldr}`,
-    "",
+  markdown: sectionsToMarkdown(title, tldr, sections, [
     faqMarkdown,
     "## Related reading",
     "",
-    "- [/ai-workspace](/ai-workspace)",
-    "- [/ai-canvas](/ai-canvas)",
-    "- [/context-engineering](/context-engineering)",
-    "- [/blog/context-engineering-for-ai-agents](/blog/context-engineering-for-ai-agents)",
-    "- [/blog/local-ai-coding-agent-ai-canvas](/blog/local-ai-coding-agent-ai-canvas)",
-    "- [/companion](/companion)",
+    "- [What Is an AI Workspace?](/ai-workspace)",
+    "- [What Is an AI Canvas?](/ai-canvas)",
+    "- [What Is Context Engineering?](/context-engineering)",
+    "- [Context engineering in six steps](/blog/context-engineering-for-ai-agents)",
+    "- [Connect a local coding agent](/blog/local-ai-coding-agent-ai-canvas)",
+    "- [Drawsy AI Companion](/companion)",
     `- Start on the canvas: ${canvasLink}`,
   ].join("\n")),
 };

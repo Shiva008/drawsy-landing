@@ -2,306 +2,264 @@ import { canvasLink, sectionsToMarkdown, type ContentSection } from "@/content/u
 import type { BlogPost } from "../types";
 
 const slug = "context-engineering-for-ai-agents";
-const title = "Context Engineering for AI Agents: How to Give AI the Right Information";
+const title = "Context Engineering for AI Agents in Six Steps";
 const description =
-  "A practical guide to context engineering for AI agents — how to design instructions, knowledge, memory, tools, and feedback so agents make better decisions on real projects.";
+  "Choose the files, instructions and tools a coding agent needs. Follow six steps to scope a task, preserve decisions and check the result against tests.";
 
 const tldr =
-  "Context engineering is designing what an AI agent receives — instructions, knowledge, memory, tools, and feedback — so it has the right information, in the right form, at the right time. More context is not automatically better. Relevant, current, consistent context is. Coding agents fail often when they see files but miss decisions, conventions, and constraints that live outside the current diff.";
+  "Context engineering means choosing what an AI agent sees at each step of a task. Start with the change you want and the test that will prove it works. Give the agent the relevant files, constraints and decisions, then use test results to guide the next step.";
 
 const sections: ContentSection[] = [
   {
     id: "intro",
-    heading: "Strong models still fail with weak context",
+    heading: "What can a coding agent miss?",
     body: [
-      "Most people notice agent failures as “the model hallucinated” or “it wrote bad code.” Often the real issue is quieter:",
-      "**The agent did not have the information a careful engineer would have checked first.**",
-      "Stale docs. Wrong files. A truncated repo view. No record of why the team rejected an approach two years ago. Tool output dumped in without meaning. Any of that can push a capable model into a confident wrong turn.",
-      "[Context engineering](/context-engineering) is the craft of designing that information environment — not polishing one magic prompt.",
-      "The goal is not to feed the agent everything. The goal is to feed it **what matters for this task**.",
-    ],
+      "A coding agent can break a screen when it adds pagination, which divides a long list into pages. Imagine the project list used to return an array. The agent now returns an object containing that array and a page count. The screen that reads the array stops working."
+    ]
   },
   {
     id: "what-is-context-engineering",
     heading: "What is context engineering?",
     body: [
-      "Context engineering means deciding **what an AI agent should see, how that information should be structured, and when it should arrive**.",
-      "A toy agent can look almost trivial:",
+      "[Context engineering](/context-engineering) means selecting the information and tools available to an agent as a task unfolds. [Anthropic’s engineering guide](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) explains how to choose relevant information when the model has limited space for it."
     ],
-    diagram: "simple-agent",
+    diagram: "simple-agent"
   },
   {
     id: "agent-context-stack",
-    heading: "What a real project agent needs",
+    heading: "What does a project agent need to see?",
     level: 3,
     body: [
-      "On a real product, the model is only one part of the system. The surrounding stack — project context, memory, tools, documents, decisions, tool results — decides what the model can actually reason about.",
+      "For pagination, show the agent both ends of the request. The server decides which projects to send. The screen that displays the list determines which response shapes still work."
     ],
-    diagram: "agent-context-stack",
+    diagram: "agent-context-stack"
   },
   {
     id: "vs-prompt-engineering",
-    heading: "Context engineering vs prompt engineering",
+    heading: "When should you change the prompt or the context?",
+    level: 3,
     body: [
-      "Prompt engineering asks: **how should I phrase the instruction?** Example: “Review this function and explain the bug.”",
-      "Context engineering asks: **what should the model already know before it reviews that function?**",
-      "Often that means callers, schema, API contracts, tests, recent commits, architecture decisions, error logs, project conventions, and the user’s real goal.",
-      "Prompts still matter. For multi-step agents, the context pipeline becomes system design.",
+      "Change the prompt when the goal is unclear. Change the context when the agent understands the goal but lacks evidence about the project. For example, the instruction “keep returning an array” belongs in the prompt. A test showing which fields the screen reads belongs in the context."
     ],
     table: {
-      headers: ["Prompt engineering", "Context engineering"],
-      rows: [
-        ["How should I instruct the model?", "What should the model know?"],
-        ["Focuses on wording", "Focuses on the information environment"],
-        ["Usually one interaction", "Can span a whole workflow"],
-        ["Prompt text", "Retrieval, memory, tools, state, instructions"],
-        ['"What should I ask?"', '"What should the agent access?"'],
+      headers: [
+        "Prompt engineering",
+        "Context engineering"
       ],
-    },
+      rows: [
+        [
+          "Ask for two pages of results",
+          "Provide the ordered sample projects"
+        ],
+        [
+          "Specify the array constraint",
+          "Include the code that reads the array"
+        ],
+        [
+          "Ask for proof of correct ordering",
+          "Supply the existing test and the latest failure"
+        ]
+      ]
+    }
   },
   {
     id: "why-agents",
-    heading: "Why context matters more for AI agents",
+    heading: "Why does context change during a task?",
+    level: 3,
     body: [
-      "A chatbot can sometimes answer from general knowledge. An agent has to pursue a goal: inspect, choose a tool, act, read the result, update the plan, act again, validate.",
-      "Every step creates or consumes context.",
-      'Ask a coding agent: “Add authentication.” That sentence is not enough to do the work safely.',
-      "It needs the repo shape — frontend, backend, database, auth, routes, tests, env, deploy — plus which provider you already use, how sessions work, which routes are protected, security conventions, deploy constraints, and past architecture decisions.",
-      "Without that, you get code that looks fine and still breaks the system. That is a common failure mode for [AI coding agents](/ai-coding-agents) that only see a thin slice of the codebase.",
+      "A test failure gives [coding agents](/ai-coding-agents) new evidence. If the page renders but repeats a project, the next thing to inspect is the query’s sort order."
     ],
-    diagram: "repo-tree",
+    diagram: "repo-tree"
   },
   {
     id: "five-layers",
-    heading: "Five layers of useful agent context",
+    heading: "Five kinds of context to check",
     body: [
-      "There is no single universal architecture. These five layers are a practical map when you are designing agent systems — or when you are trying to debug why an agent went sideways.",
-    ],
+      "Use these five questions to diagnose an agent’s mistake. Each question covers a different input to the same pagination task."
+    ]
   },
   {
     id: "layer-instructions",
-    heading: "1. Instructions",
+    heading: "1. Instructions — what must stay the same?",
     level: 3,
     body: [
-      "Role, task, constraints, output shape, safety rules, project conventions.",
-      "For a coding agent, that can look like:",
+      "Specify the behavior the agent must preserve. For this example, give the agent these constraints before it proposes a change."
     ],
     pre: [
-      `Follow the existing TypeScript conventions.
-Do not introduce a new authentication library.
-Run the existing test suite after changes.
-Do not modify database migrations unless required.`,
-    ],
-    bullets: ["Instructions set boundaries. They are not the whole project truth."],
+      "Keep the project list response as an array.\nKeep the existing behavior when no page is requested.\nAdd tests for consecutive pages and the original request."
+    ]
   },
   {
     id: "layer-knowledge",
-    heading: "2. Knowledge",
+    heading: "2. Knowledge — where is the evidence?",
     level: 3,
     body: [
-      "Docs, repos, APIs, databases, files, search results, retrieved notes — anything that describes the world the agent is changing.",
-      "**Relevance beats volume.** Dumping the whole knowledge base into the window rarely helps. The system has to find what matters for this task. That is the core of [connected context](/connected-context).",
-    ],
+      "Link to the project list handler and the screen that reads its result. If the documentation describes an older version, flag the difference for the owner."
+    ]
   },
   {
     id: "layer-memory",
-    heading: "3. State and memory",
+    heading: "3. Memory — which decisions still apply?",
     level: 3,
     body: [
-      "Some facts should survive across runs. Example: the team already chose PostgreSQL because analytics depends on it.",
-      "That one decision is often more valuable than another generic explanation of PostgreSQL. Good memory keeps what stays useful — not everything that ever happened.",
+      "Record why the team kept the array response. In this example, an older client still reads that format. Include the condition for revisiting the decision, such as retiring that client."
     ],
-    diagram: "decision-memory",
+    diagram: "decision-memory"
   },
   {
     id: "layer-tools",
-    heading: "4. Tools",
+    heading: "4. Tools — what can the agent do?",
     level: 3,
     body: [
-      "GitHub, databases, APIs, filesystems, browsers, terminals, deploys, observability — tools expand what an agent can do.",
-      "They also expand what the agent must understand: when to use a tool, what inputs it accepts, what the output means, and what permissions are allowed. A powerful tool with weak context still produces weak results.",
-    ],
+      "Give the agent a way to read the relevant code and run the list tests. It doesn’t need access to a production database for a test with sample projects."
+    ]
   },
   {
     id: "layer-feedback",
-    heading: "5. Execution feedback",
+    heading: "5. Feedback — what happened?",
     level: 3,
     body: [
-      "After the agent acts, reality talks back: failing tests, error logs, lint output, diff review notes.",
-      "That feedback should enter the next step’s context. Long-running agents need this loop more than chatbots do.",
+      "Return the failed assertion and its inputs. “Page two begins with Birch, which also ends page one” gives the agent a specific overlap to investigate."
     ],
-    diagram: "feedback-loop",
+    diagram: "feedback-loop"
   },
   {
     id: "more-isnt-better",
-    heading: "More context is not always better",
+    heading: "What should you leave out?",
     body: [
-      "Suppose you ask an agent to fix a login bug and hand it the entire repo, every issue, a year of Slack, all logs, every deploy, the full docs site, and hundreds of old chats.",
-      "Technically that is **more** context. Practically it is often a worse problem: noise, stale claims, contradictions, duplicates, and cost.",
-      "A tighter pack — login service, auth middleware, related model, recent auth commit, failing test, current error — is smaller and usually stronger.",
-      "Context engineering is not “max out the window.” It is **select and structure the right context.**",
-    ],
+      "Leave out information that cannot change the implementation or the test. A meeting about the color of project cards can wait. A decision about how to sort projects with identical names matters now."
+    ]
   },
   {
     id: "coding-agents",
-    heading: "Context engineering for coding agents",
+    heading: "Where can you find a missing constraint?",
+    level: 3,
     body: [
-      "Software hides decisions. A teammate may know: “We don’t use that service here — it raced two years ago.” That fact might live in an old PR, an ADR, Slack, a comment, or someone’s head. The current file may never say it.",
-      "An agent that only reads today’s code can miss the constraint and “improve” the system in the wrong direction.",
-      "A stronger coding-agent context looks more like a pipeline than a paste dump:",
+      "Look at the change that introduced the current behavior. A reviewer may have recorded why the list sorts by creation time. Verify that the decision still applies before adding it to the task."
     ],
-    diagram: "coding-agent-pipeline",
-    bullets: [
-      "Do not expose the entire history of the project by default.",
-      "Expose the history that explains why the system looks the way it does now.",
-    ],
+    diagram: "coding-agent-pipeline"
   },
   {
     id: "workflow",
-    heading: "A practical workflow you can use today",
+    heading: "How to prepare context in six steps",
     body: [
-      "If you are building or steering an agent, start with the task — not the model brand.",
-    ],
+      "Start with a development copy of a project, access to its tests and permission to inspect the client and server. This worked example uses four fictional projects in a fixed order. Substitute your project’s actual contract before making changes."
+    ]
   },
   {
     id: "step-1",
-    heading: "Step 1 — Define the task",
+    heading: "Step 1. Define the acceptance test",
     level: 3,
     body: [
-      "Make the goal specific enough to verify.",
-      'Weak: “Improve the application.” Stronger: “Add pagination to `/api/projects` without changing the existing response shape.”',
-    ],
+      "Write the expected result first. For projects Alder, Birch, Cedar and Dune, a page size of two should return Alder and Birch, then Cedar and Dune. Both responses should be arrays."
+    ]
   },
   {
     id: "step-2",
-    heading: "Step 2 — Identify required context",
+    heading: "Step 2. Identify the files",
     level: 3,
     body: [
-      "Ask what an experienced engineer would open before editing:",
-    ],
-    pre: [
-      `API implementation
-Database query
-Existing response type
-Frontend consumer
-Tests
-Pagination conventions`,
-    ],
+      "Find the request handler, the query that orders projects, the client that reads the response and the existing tests. You should be able to trace one project from storage to the screen."
+    ]
   },
   {
     id: "step-3",
-    heading: "Step 3 — Retrieve only what is relevant",
+    heading: "Step 3. Retrieve the relevant evidence",
     level: 3,
     body: [
-      "Skip “load everything.” Prefer semantic retrieval, keyword search, metadata filters, repo structure, dependency edges, and task-specific routing.",
-    ],
+      "Read the query and the client’s list loop. Give the agent the ordering rule and the fields the client uses. If two projects can share the same sort value, check how the query breaks ties."
+    ]
   },
   {
     id: "step-4",
-    heading: "Step 4 — Separate facts from instructions",
+    heading: "Step 4. Separate facts from instructions",
     level: 3,
     body: [
-      "Agents handle mixed soup poorly. Keep facts, constraints, and the task distinct so the model can weight them correctly.",
+      "Label the observed behavior and the requested change separately. The agent should be able to tell which part of the request is negotiable."
     ],
-    diagram: "facts-constraints",
+    pre: [
+      "Fact — the client reads an array.\nConstraint — keep the array and the original unpaged request.\nTask — add optional paging and test two consecutive pages."
+    ],
+    diagram: "facts-constraints"
   },
   {
     id: "step-5",
-    heading: "Step 5 — Preserve important decisions",
+    heading: "Step 5. Preserve the decision",
     level: 3,
     body: [
-      "When a decision matters, store the decision, why it was made, what it affects, and what it replaces. Future agents should not re-litigate settled architecture every run.",
-    ],
+      "Write a note beside the test explaining why the response must stay compatible. A future reviewer should be able to identify the dependent client."
+    ]
   },
   {
     id: "step-6",
-    heading: "Step 6 — Validate, then feed the result back",
+    heading: "Step 6. Validate and report the result",
     level: 3,
     body: [
-      "Generation is not the end. For engineering work: plan → implement → test → inspect failures → update context → fix → validate. The validation result becomes context for the next move.",
-    ],
+      "Run the original request and both paged requests against the same four projects. Check that joining the two arrays reproduces the original list in order. If Birch appears twice, give the agent the two results and ask it to inspect where the next page starts."
+    ]
   },
   {
     id: "architecture",
-    heading: "Treat context as a pipeline",
+    heading: "How should you reuse context?",
     body: [
-      "A useful mental model for many AI apps:",
-      "**Context is a pipeline, not a text box.**",
+      "Save the stable instructions and retrieve fresh results on each run. [The VS Code context guide](https://code.visualstudio.com/docs/agents/guides/context-engineering-guide) shows how to organize project guidance in an editor."
     ],
-    diagram: "context-builder",
+    diagram: "context-builder"
   },
   {
     id: "evaluate",
-    heading: "How to tell if your context is good",
+    heading: "How can you review the handoff?",
+    level: 3,
     body: [
-      "Before you send a pack of context to an agent, run a fast checklist:",
+      "Ask another developer to check the task before the agent edits files. These checks cover the pagination example."
     ],
     bullets: [
-      "**Relevant?** Does this help with the current task?",
-      "**Sufficient?** Can a careful engineer decide with this information?",
-      "**Current?** Could any of it be outdated?",
-      "**Consistent?** Are sources or instructions fighting each other?",
-      "**Traceable?** Do you know where the critical facts came from?",
-    ],
+      "Relevance — does each file affect ordering or output?",
+      "Coverage — can the agent see both the server and the client?",
+      "Freshness — did the test run on the branch under review?",
+      "Consistency — does the contract match what the client reads?",
+      "Traceability — can a reviewer find the decision about older clients?"
+    ]
   },
   {
     id: "future",
-    heading: "Bigger models do not replace better context",
+    heading: "What if the model still changes the response?",
+    level: 3,
     body: [
-      "As models improve, more of the hard work moves outward — from “how smart is the model?” to “what did we give it to work with?”",
-      "A strong model with poor context still makes bad calls. A weaker model with sharp context can often outperform it on a real codebase.",
-      "That is why context engineering belongs next to model choice when you care about reliable agents.",
-    ],
+      "Ask the agent to explain the failing client test before proposing another patch. If it cannot find the consumer, supply the file path and pause edits until it can describe the expected shape."
+    ]
   },
   {
     id: "ai-workspaces",
-    heading: "Where AI workspaces help",
+    heading: "When does a shared workspace help?",
+    level: 3,
     body: [
-      "An [AI workspace](/ai-workspace) is one way to keep the right pieces next to each other: ideas, docs, code links, decisions, diagrams, and agent work — instead of scattering them across Slack, Notion, GitHub, whiteboards, and chat.",
-      "The point is not “give AI more stuff.” It is make relationships visible so both humans and agents can use them.",
-      "On Drawsy AI, that often looks like idea → architecture → documentation → code → decisions → AI → implementation on one board. If you are pairing that visual layer with local coding agents such as Codex CLI or OpenCode, read [how to use a local AI coding agent with an AI canvas](/blog/local-ai-coding-agent-ai-canvas).",
-      `Try the canvas at ${canvasLink}, skim [how to start](/how-to), or see [Drawsy AI agents](/agents) when you want AI that works with the board — not beside it.`,
+      "Use an [AI workspace](/ai-workspace) when several people need the same decision and test evidence. Put the response sample beside the client requirement and link to the current test run."
     ],
-    diagram: "workspace-flow",
+    diagram: "workspace-flow"
   },
   {
     id: "takeaway",
-    heading: "Takeaway",
+    heading: "What should you try on the next task?",
     body: [
-      "Context engineering is not the hunt for a perfect prompt. It is designing the **information environment around an AI system**.",
-      "For agents, that environment usually includes instructions, project knowledge, retrieval, memory, tools, tool results, constraints, and execution feedback.",
-      "**Give the agent what it needs, when it needs it, in a form it can use.**",
-      "As agents take on longer work, that design choice can matter as much as the model itself.",
-    ],
-  },
+      "Pick one failing test. Give the agent the assertion, the code it exercises and the rule you need to preserve. Review the proposed explanation before authorizing a change."
+    ]
+  }
 ];
 
 const faqs = [
   {
-    question: "What is context engineering?",
-    answer:
-      "Context engineering is deciding what information an AI agent should receive, how it should be structured, and when it should be provided — including instructions, knowledge, memory, tools, and execution feedback.",
+    question: "Does passing the four-project example prove pagination is correct?",
+    answer: "No. Also test empty results, a partial last page and equal sort values. If records can change between requests, agree on how the application should handle that case."
   },
   {
-    question: "How is context engineering different from prompt engineering?",
-    answer:
-      "Prompt engineering focuses on how you instruct the model. Context engineering focuses on the information environment around the model: retrieval, memory, tools, state, and constraints across a workflow.",
+    question: "What if the project has no tests yet?",
+    answer: "Save a sample request and its expected response in a development environment. Compare it with the response after the change and use the example to write a regression test."
   },
   {
-    question: "Why do coding agents need better context?",
-    answer:
-      "Software systems carry implicit decisions — old PRs, ADRs, Slack threads, conventions — that may not appear in the current file. Without that context, agents can write plausible code that is wrong for the real system.",
-  },
-  {
-    question: "Is more context always better?",
-    answer:
-      "No. Irrelevant, stale, duplicated, or contradictory information can make the task harder. Good context engineering selects and structures what matters for the current task.",
-  },
-  {
-    question: "What are the main layers of agent context?",
-    answer:
-      "A practical map is instructions, knowledge, state/memory, tools, and execution feedback. Real systems may combine these layers differently, but each answers a different failure mode.",
-  },
+    question: "Should the agent remember every test run?",
+    answer: "Keep the decision and a link to the relevant result. Refresh the output after a code change so old failures do not guide the next edit."
+  }
 ];
 
 const faqMarkdown = [
@@ -313,11 +271,11 @@ const faqMarkdown = [
 export const contextEngineeringForAiAgentsPost: BlogPost = {
   slug,
   title,
-  seoTitle: "Context Engineering for AI Agents: A Practical Guide",
+  seoTitle: "Context Engineering for AI Agents in Six Steps",
   description,
   tldr,
   publishedAt: "2026-08-13T10:00:00.000Z",
-  updatedAt: "2026-08-23T10:00:00.000Z",
+  updatedAt: "2026-12-13T15:55:00.000Z",
   authorSlug: "shivam-nimbalkar",
   reviewedBy: "Drawsy AI engineering team",
   category: "AI Agents",
@@ -346,7 +304,7 @@ export const contextEngineeringForAiAgentsPost: BlogPost = {
   hero: "/blog/context-engineering-for-ai-agents-cover.svg",
   ogImage: "/blog/context-engineering-for-ai-agents-cover.png",
   heroAlt: "A magnifying glass follows a line through a signal, illustrating context selection for AI agents.",
-  readingTimeMinutes: 10,
+  readingTimeMinutes: 6,
   featured: false,
   sections,
   faqs,
@@ -365,8 +323,8 @@ export const contextEngineeringForAiAgentsPost: BlogPost = {
   ],
   relatedPages: [
     {
-      title: "AI workspace thought leadership",
-      description: "From chatbots to context, canvases, and agents.",
+      title: "When to use a shared canvas",
+      description: "Compare chat and a canvas for a team investigation.",
       href: "/blog/ai-workspace-context-canvas-agents",
     },
     {
@@ -390,18 +348,16 @@ export const contextEngineeringForAiAgentsPost: BlogPost = {
       href: "/connected-context",
     },
   ],
-  markdown: sectionsToMarkdown(title, description, sections, [
-    `> **TL;DR:** ${tldr}`,
-    "",
+  markdown: sectionsToMarkdown(title, tldr, sections, [
     faqMarkdown,
     "## Related reading",
     "",
-    "- [/blog/ai-workspace-context-canvas-agents](/blog/ai-workspace-context-canvas-agents)",
-    "- [/context-engineering](/context-engineering)",
-    "- [/ai-coding-agents](/ai-coding-agents)",
-    "- [/blog/local-ai-coding-agent-ai-canvas](/blog/local-ai-coding-agent-ai-canvas)",
-    "- [/ai-workspace](/ai-workspace)",
-    "- [/connected-context](/connected-context)",
+    "- [When to use a shared canvas](/blog/ai-workspace-context-canvas-agents)",
+    "- [What Is Context Engineering?](/context-engineering)",
+    "- [What Are AI Coding Agents?](/ai-coding-agents)",
+    "- [Local AI coding agent + AI canvas](/blog/local-ai-coding-agent-ai-canvas)",
+    "- [AI workspace overview](/ai-workspace)",
+    "- [What Is Connected Context?](/connected-context)",
     `- Start on the canvas: ${canvasLink}`,
   ].join("\n")),
 };

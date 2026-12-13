@@ -29,9 +29,11 @@
 
 ## Guides
 
-- [From Architecture Diagram to Running Software](/blog/from-architecture-diagram-to-running-software) — Understand → map → design → contextualize → agent → build → run → live preview.
-- [Why We Built DRAW.md](/blog/why-we-built-draw-md) — Keeping architecture close to the code — repository, DRAW.md, canvas, and agents.
-- [Blog](/blog) — Longer guides on AI workspaces, context engineering, and coding agents.
+- [Compare chat and a shared canvas for ongoing projects](/blog/ai-workspace-context-canvas-agents)
+- [Apply the six-step context engineering workflow to a coding task](/blog/context-engineering-for-ai-agents)
+- [Follow a design change from architecture diagram to running software](/blog/from-architecture-diagram-to-running-software)
+- [Connect a local coding agent to your canvas with Companion](/blog/local-ai-coding-agent-ai-canvas)
+- [See how DRAW.md keeps the architecture map alongside code](/blog/why-we-built-draw-md)
 
 ## Help
 

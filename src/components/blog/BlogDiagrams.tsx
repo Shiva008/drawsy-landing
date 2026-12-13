@@ -274,14 +274,14 @@ function DecisionMemoryDiagram() {
           <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-green">
             Previous decision
           </p>
-          <p className="mt-1 text-[13px] text-text-primary">Use PostgreSQL rather than MongoDB.</p>
+          <p className="mt-1 text-[13px] text-text-primary">Keep returning an array of projects.</p>
         </div>
         <div className="squircle rounded-[12px] border-2 border-orange-100 bg-white px-4 py-3">
           <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-stone-600">
             Reason
           </p>
           <p className="mt-1 text-[13px] text-text-secondary">
-            Existing analytics infrastructure already depends on PostgreSQL.
+            Older clients still read the array directly.
           </p>
         </div>
         <div className="squircle rounded-[12px] border-2 border-orange-600/25 bg-orange-50 px-4 py-3">
@@ -289,7 +289,7 @@ function DecisionMemoryDiagram() {
             Impact
           </p>
           <p className="mt-1 text-[13px] text-text-secondary">
-            New features should use the existing database layer.
+            Keep the unpaged request working.
           </p>
         </div>
       </div>
@@ -306,9 +306,9 @@ function FactsConstraintsDiagram() {
             Facts
           </p>
           <ul className="mt-2 space-y-1.5 text-[12px] leading-[1.45] text-text-secondary">
-            <li>API returns 20 projects</li>
+            <li>The sample has four projects</li>
             <li>
-              Frontend expects <code className="text-text-primary">projects</code> array
+              The screen expects an array
             </li>
           </ul>
         </div>
@@ -318,7 +318,7 @@ function FactsConstraintsDiagram() {
           </p>
           <ul className="mt-2 space-y-1.5 text-[12px] leading-[1.45] text-text-secondary">
             <li>Do not break response shape</li>
-            <li>Use existing DB abstraction</li>
+            <li>Keep the original ordering</li>
           </ul>
         </div>
         <div className="squircle rounded-[12px] border-2 border-orange-600/25 bg-orange-50 p-3">
@@ -326,7 +326,7 @@ function FactsConstraintsDiagram() {
             Task
           </p>
           <p className="mt-2 text-[12px] leading-[1.45] text-text-secondary">
-            Add cursor-based pagination
+            Test two pages of two projects each
           </p>
         </div>
       </div>
@@ -563,7 +563,7 @@ function PromptVsContextDiagram() {
             Prompt only
           </p>
           <div className="mt-3">
-            <FlowCard label="Build authentication" tone="neutral" />
+            <FlowCard label="Trace duplicate orders" tone="neutral" />
           </div>
         </div>
         <div className="squircle rounded-[12px] border-2 border-orange-600/25 bg-orange-50 p-3">
@@ -577,7 +577,7 @@ function PromptVsContextDiagram() {
               <FlowCard label="Schema" tone="neutral" />
               <FlowCard label="Constraints" tone="neutral" />
             </div>
-            <FlowCard label="Build authentication" tone="purple" icon={Bot} />
+            <FlowCard label="Trace duplicate orders" tone="purple" icon={Bot} />
           </div>
         </div>
       </div>

@@ -39,6 +39,7 @@ export default async function Article({ params }: Props) {
     "@context": "https://schema.org",
     "@graph": [
       { "@type": "BlogPosting", headline: post.title, description: post.description, mainEntityOfPage: url,
+        url, articleSection: post.category, isPartOf: { "@type": "Blog", url: absolute("/blog") },
         datePublished: post.publishedAt, dateModified: post.updatedAt, image: absolute(post.ogImage ?? post.hero),
         author: { "@type": "Person", name: author.name, url: absolute(authorPath), sameAs: getAuthorSameAs(author.slug) },
         publisher: { "@type": "Organization", name: brand.name, url: brand.website } },
@@ -56,11 +57,14 @@ export default async function Article({ params }: Props) {
     <Link href="/blog" className="kicker"><NavArrow direction="back" /> Blog</Link> · {post.category}
     <h1>{post.title}</h1>
     <p className="byline"><Link href={authorPath}>{author.name}</Link> · <time dateTime={post.publishedAt}>
-      {new Date(post.publishedAt).toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" })}</time> · {post.readingTimeMinutes} min read</p>
+      {new Date(post.publishedAt).toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" })}</time>
+      {post.updatedAt.slice(0, 10) !== post.publishedAt.slice(0, 10) && <> · Updated <time dateTime={post.updatedAt}>
+        {new Date(post.updatedAt).toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" })}</time></>}
+      {" · "}{post.readingTimeMinutes} min read</p>
     {post.reviewedBy && <p>Reviewed by {post.reviewedBy}</p>}
-    <Image className="lead-art" loading="eager" src={post.hero} alt={post.heroAlt} width={1200} height={630} sizes="(max-width: 850px) 92vw, 780px" />
     <div className="prose">
-      <blockquote><Markdown>{post.tldr ?? post.description}</Markdown></blockquote>
+      <div className="article-answer"><Markdown>{post.tldr ?? post.description}</Markdown></div>
+      <Image className="lead-art" loading="eager" src={post.hero} alt={post.heroAlt} width={1200} height={630} sizes="(max-width: 850px) 92vw, 780px" />
       <details><summary>In this article</summary><ol>{toc.filter(item => item.level !== 3).map(item =>
         <li key={item.id}><a href={"#" + item.id}>{item.heading}</a></li>)}</ol></details>
       {toc.map(section => {

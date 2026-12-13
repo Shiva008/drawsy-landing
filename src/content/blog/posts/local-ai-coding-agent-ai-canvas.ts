@@ -6,322 +6,218 @@ import {
 import type { BlogPost } from "../types";
 
 const slug = "local-ai-coding-agent-ai-canvas";
-const title = "How to Use a Local AI Coding Agent with an AI Canvas";
+const title = "How to Connect a Local AI Coding Agent to Your Canvas";
 const description =
-  "Learn how local AI coding agents work with different AI harnesses, why local project access matters, and how an AI canvas can turn code, context, and ideas into one visual workspace.";
+  "Connect Codex CLI or OpenCode to your canvas with Drawsy AI Companion. Choose a project folder and learn when a local agent may send data to a model provider.";
 
 const tldr =
-  "An AI coding agent can work directly with a software project using tools such as file access and terminal commands. A visual AI canvas adds a persistent workspace for requirements, architecture, research, and implementation context. Drawsy AI Companion connects your web canvas to a supported coding agent running on your computer. You only need one agent. Local project access does not automatically mean the model itself runs offline.";
+  "Install Drawsy AI Companion and one supported coding tool, such as Codex CLI or OpenCode. Start Companion, open the canvas and choose the project folder and agent. The agent can work with local files, but a cloud model may still receive data from your project.";
 
 const sections: ContentSection[] = [
   {
     id: "intro",
-    heading: "The code is connected. The rest of the work usually isn’t.",
+    heading: "What do you need before connecting?",
     body: [
-      "AI coding agents changed what “asking for help” looks like. Instead of copying a snippet from chat into an editor, you can point an agent at a project and ask it to understand the codebase, plan a change, edit files, run tools, and iterate when something breaks.",
-      "That part is getting better quickly.",
-      "What still feels messy for a lot of developers is everything around the code: requirements in one doc, architecture in someone’s head, research in browser tabs, tickets in another tool, and the agent conversation somewhere else entirely.",
-      "A useful pattern is emerging: keep a **local AI coding agent** close to your files, and put the thinking work on an **AI canvas** so context stays visible instead of buried in a thread.",
-      "This guide explains that workflow — what local coding agents are, how to choose a harness, where a canvas helps, and how Drawsy AI Companion bridges the two without forcing your whole project into a hosted IDE.",
-    ],
+      "Start with a folder you’re allowed to share with your chosen model, a working coding tool and [Drawsy AI Companion](/companion). Use a small sample project for the first connection. Check any provider sign-in requirements before opening the canvas."
+    ]
   },
   {
     id: "what-is-ai-coding-agent",
-    heading: "What is an AI coding agent?",
+    heading: "What does the coding agent do?",
+    level: 3,
     body: [
-      "An AI coding assistant usually helps you write or explain code.",
-      "An **AI coding agent** goes further. It can work through a multi-step development task using tools in its environment — not just generate a reply.",
-      "Ask something like “understand this project and add authentication,” and a capable agent may need to:",
-    ],
-    bullets: [
-      "Inspect the project structure",
-      "Find the existing application architecture",
-      "Read relevant files",
-      "Decide where authentication belongs",
-      "Create a plan",
-      "Modify multiple files",
-      "Run commands or tests",
-      "Review the result and iterate on errors",
-    ],
+      "An [AI coding agent](/ai-coding-agents) uses tools to inspect files, propose edits or run tests. The actions it can take depend on the tools and permissions available in your session."
+    ]
   },
   {
     id: "assistant-vs-agent",
-    heading: "Assistant vs agent",
+    heading: "When is an assistant enough?",
     level: 3,
     body: [
-      "Terminal-based agents matter because they sit closer to where you already keep source control, builds, and local tooling.",
-      "The short distinction:",
-    ],
-    bullets: [
-      "**Assistant:** “Here is code you could write.”",
-      "**Agent:** “I can work through the project and take the steps required to make the change.”",
-    ],
+      "Use a text assistant to explain a pasted function. Choose an agent with file access when you need to trace that function across several files."
+    ]
   },
   {
     id: "what-is-local",
-    heading: "What is a local AI coding agent?",
+    heading: "Which parts run locally?",
+    level: 3,
     body: [
-      "A **local AI coding agent** is a coding agent that operates through tools and files on your computer, rather than requiring the whole development loop to live inside a hosted browser environment.",
-      "“Local” is easy to over-claim, so be precise.",
-      "It does **not** automatically mean the AI model itself runs entirely offline on your machine.",
+      "Companion and the local coding tool run on your computer. The tool may send prompts and file contents to a remote model. Check the configuration before connecting a private repository."
     ],
-    diagram: "local-agent-machine",
-    bullets: [
-      "Your project files, Git repo, terminal, and agent CLI can stay on your machine.",
-      "The agent may still call a hosted model or a local model, depending on how you configure it.",
-      "**Runs locally** and **the model runs locally** are not the same claim.",
-    ],
+    diagram: "local-agent-machine"
   },
   {
     id: "codex-and-opencode",
-    heading: "Choosing a local AI harness",
+    heading: "Which coding tool should you use?",
     body: [
-      "Two practical examples of this style of workflow are [Codex CLI](https://developers.openai.com/codex/) and [OpenCode](https://opencode.ai/).",
-      "Codex is built to operate as a coding agent in development environments. OpenCode is an open-source AI coding agent available through terminal, desktop, and IDE-style experiences, with support for multiple providers and local models — useful when you care about how the agent environment is configured.",
-      "Other supported options include Claude Code, Antigravity, DeepSeek Harness, Oh My Pi, and Pi.",
-      "For a Drawsy AI Companion setup, the relationship looks like this:",
+      "Keep the supported tool that already works in your terminal. A harness is the program that connects your model to tools such as file search. One is enough.",
+      "These are two documented command-line interface (CLI) examples. We build Companion and haven’t compared the tools’ performance. Check the [Companion installation options](/companion#download) for your setup."
     ],
-    diagram: "companion-bridge",
     bullets: [
-      "Install the Companion on your machine.",
-      "Install your preferred supported AI harness.",
-      "Connect a local project from the Drawsy AI canvas.",
-      "One supported agent is enough.",
+      "[Codex CLI](https://learn.chatgpt.com/docs/codex/cli) — use it if you already run Codex from your terminal. Confirm you can sign in first.",
+      "[OpenCode](https://opencode.ai/docs/) — use it if your project already has a working OpenCode provider configuration. Check provider access before connecting."
     ],
+    diagram: "companion-bridge"
   },
   {
     id: "why-canvas",
-    heading: "Why put an AI coding agent on a canvas?",
+    heading: "Why connect an agent to a canvas?",
     body: [
-      "A terminal is excellent for execution. An editor is excellent for writing and reviewing code. Chat is excellent for short questions.",
-      "Software projects are rarely just code. They also include architecture, product requirements, user flows, research notes, screenshots, API docs, database models, bugs, tasks, and design decisions.",
-      "Trying to hold all of that in a linear conversation gets expensive — for you and for the agent.",
-      "An [AI canvas](/ai-canvas) changes the interaction model. Instead of another prompt stacked on another reply, you can keep the structure of the work visible.",
+      "Use an [AI canvas](/ai-canvas) to keep a visual requirement beside the code it affects. A developer can then check whether the agent’s proposed change matches the design."
     ],
-    diagram: "chat-vs-canvas",
-    bullets: [
-      "The canvas holds **context and structure**.",
-      "The coding agent can **act** on that context against a real project.",
-      "This pattern is showing up beyond Drawsy AI — for example, [Google’s canvas experiences for planning and coding](https://blog.google/products-and-platforms/products/search/ai-mode-canvas-writing-coding/) and [GitHub’s guidance on canvases for work that does not fit linear chat](https://github.blog/ai-and-ml/github-copilot/how-to-build-interactive-experiences-with-canvases/).",
-    ],
+    diagram: "chat-vs-canvas"
   },
   {
     id: "fragmented-workflow",
-    heading: "The problem with the traditional AI coding workflow",
+    heading: "What can get lost between tools?",
+    level: 3,
     body: [
-      "Picture an e-commerce feature. Feedback lives in Slack. Requirements sit in Notion. Design is in Figma. Code is in GitHub. The agent runs in a terminal. The architecture discussion happened in yet another chat window.",
-      "You become the integration layer.",
-      "That creates context switching: read a requirement, open the repo, re-explain the goal to the agent, paste a diagram somewhere else, run the agent, jump back to docs, return to the project.",
-      "The agent can be strong and the surrounding workflow can still be fragmented.",
+      "A developer reading a checkout ticket might miss a note on the design that says “Keep the cart after a failed payment.” Include that rule in the task so the agent can identify the relevant test."
     ],
-    diagram: "fragmented-workflow",
+    diagram: "fragmented-workflow"
   },
   {
     id: "visual-workflow",
-    heading: "A visual AI development workflow",
+    heading: "What should go on the board?",
+    level: 3,
     body: [
-      "With a visual workspace, the same project can stay connected as one map instead of six tabs.",
+      "Place the failed payment screen beside the expected cart state. Link the test that covers a retry. Use sample data so a reviewer can repeat the example."
     ],
-    diagram: "visual-dev-workflow",
-    bullets: [
-      "You can see how requirements relate to architecture and implementation.",
-      "The canvas does not replace the coding agent.",
-      "It gives the agent — and you — a clearer workspace to operate from.",
-    ],
+    diagram: "visual-dev-workflow"
   },
   {
     id: "drawsy-companion",
-    heading: "Where Drawsy AI Companion fits",
+    heading: "What does Companion connect?",
+    level: 3,
     body: [
-      "This is the idea behind [Drawsy AI Companion](/companion).",
-      "Companion is a lightweight local runtime that connects the Drawsy AI web canvas to tools already installed on your computer. Your chosen harness handles the agent session and connects to its model provider.",
-      "In practice: Drawsy AI stays in the browser for visual work. Companion runs on your machine. A supported local coding agent works with the project folder you choose.",
-      "That combination is the product claim worth being clear about: Drawsy AI is the visual workspace around your AI coding agent. Companion is how that workspace reaches your local environment.",
+      "[Drawsy AI Companion](/companion) links your browser canvas to the local project and supported coding tool. The coding tool handles the model connection. Install and configure it separately."
     ],
-    diagram: "companion-bridge",
+    diagram: "companion-bridge"
   },
   {
     id: "setup",
-    heading: "What the local workflow looks like",
+    heading: "How to connect and verify a project",
     body: [
-      "The setup matches what we document on the Companion page:",
-    ],
-    bullets: [
-      "**1. Install Drawsy AI Companion** for Windows, macOS, or Linux — see [download](/companion#download).",
-      "**2. Choose a supported harness.** Examples include [Codex CLI](https://learn.chatgpt.com/docs/codex/cli) or [OpenCode CLI](https://opencode.ai/docs/#install). One is enough.",
-      "**3. Start Companion** so it can run in the background.",
-      "**4. Open Drawsy AI** in the browser.",
-      "**5. Connect your project** and choose the available agent.",
-      "**6. Start building** with the canvas and local tools together.",
-    ],
+      "Use a sample folder with a recognizable file and a coding tool that can already answer a simple question in your terminal. These steps follow the [Companion setup guide](/companion#after-install).",
+      "1. [Download Companion](/companion#download) for Windows, macOS or Linux. Check that the installer matches your operating system.\n2. Install and start Companion. Leave it running while you use the canvas.\n3. Open [Drawsy AI](https://drawsyai.com) on the same computer and sign in if prompted. Check that the canvas can connect to Companion.\n4. Choose the sample folder and your available coding agent. Confirm the project name matches the folder you selected.\n5. Ask the agent to list the top-level files without editing them. Compare its answer with the folder on disk.",
+      "If the file list is wrong, stop and check the selected folder. If no agent appears, confirm the tool starts in a fresh terminal and check that Companion is running. Retry the read-only request before allowing edits."
+    ]
   },
   {
     id: "canvas-in-practice",
-    heading: "What you can actually do with an AI canvas",
+    heading: "What should you ask after verifying the connection?",
     body: [
-      "The interesting part is not drawing boxes for their own sake. The canvas can represent the state of the work.",
-      "Start with a product idea — “build a marketplace for independent designers” — then grow connected context: personas, user journey, feature requirements, database model, API architecture, technical plan.",
-      "From there, a coding agent can work against the resulting context instead of treating each stage as an isolated chat.",
-      "Idea → research → architecture → plan → code becomes one continuous workspace.",
-    ],
+      "With a sample checkout project connected through Companion, ask the agent “Find the test that covers a failed payment. Tell me which file checks the cart after failure. If no test exists, say so. Leave the files unchanged.” Open the named file yourself before relying on the answer."
+    ]
   },
   {
     id: "use-cases",
-    heading: "AI canvas use cases for developers",
+    heading: "Six ways to use the connection",
     body: [
-      "A few patterns show up repeatedly:",
-    ],
+      "Choose an example that matches your immediate task. Each pairs an item on the canvas with something you can verify in the project."
+    ]
   },
   {
     id: "use-architecture",
-    heading: "1. System architecture",
+    heading: "System architecture",
     level: 3,
     body: [
-      "Map frontend, API, auth, database, and storage, then connect implementation details back to the actual project files the agent can touch.",
-    ],
+      "Trace an arrow on a service diagram to the function that makes the request. Mark an unverified connection as an open question."
+    ]
   },
   {
     id: "use-planning",
-    heading: "2. Product planning",
+    heading: "Product planning",
     level: 3,
     body: [
-      "Turn customer feedback → problems → opportunities → features → priorities into a visual board. Useful when founders and PMs need the product story sitting next to implementation.",
-    ],
+      "Match a proposed checkout rule to an existing test. Add a task for any behavior the current tests miss."
+    ]
   },
   {
     id: "use-research",
-    heading: "3. Research",
+    heading: "Research",
     level: 3,
     body: [
-      "Collect documentation, notes, links, screenshots, and alternatives into a research map instead of a bookmark pile.",
-    ],
+      "Link the library documentation and ask the agent to find the installed version. Check that the documented feature exists in that version."
+    ]
   },
   {
     id: "use-debugging",
-    heading: "4. Debugging",
+    heading: "Debugging",
     level: 3,
     body: [
-      "Keep the investigation visible as it develops, rather than trapping it inside one long chat transcript.",
+      "Place a sanitized error beside the steps that reproduce it. Ask the agent to locate the failing code path and confirm it with a test."
     ],
-    diagram: "debugging-canvas",
+    diagram: "debugging-canvas"
   },
   {
     id: "use-design",
-    heading: "5. Technical design",
+    heading: "Technical design",
     level: 3,
     body: [
-      "Requirement → architecture → components → APIs → database → implementation gives humans and agents a shared picture of the system.",
-    ],
+      "Compare a proposed response format with the screen that reads it. Identify the fields the screen still needs before changing the format."
+    ]
   },
   {
     id: "use-agents",
-    heading: "6. Working with AI agents",
+    heading: "Code review",
     level: 3,
     body: [
-      "A more advanced workflow treats the canvas as a control surface for agentic work — research, planning, implementation, tests, review — without pretending the canvas replaces developers.",
+      "Ask the agent to match each changed file to a requirement. Investigate any edit that falls outside the agreed task."
     ],
-    diagram: "agentic-control-surface",
+    diagram: "agentic-control-surface"
   },
   {
     id: "privacy",
-    heading: "Does local mean my data never leaves my computer?",
+    heading: "Does local access keep all data on the computer?",
     body: [
-      "No — not automatically. Treat that claim carefully.",
-      "A modern AI development workflow usually has several pieces: your local project, Companion, the coding agent, the AI model or provider, and any external connectors.",
-      "A local-first setup can keep project files and the local bridge on your machine. Whether prompts or source code are sent to an external model depends on the agent, the provider, your configuration, and the action being performed.",
-      "OpenCode, for example, supports hosted providers and local models, so the data path depends on setup. Do not treat “local AI” as a synonym for “offline AI.”",
-    ],
+      "No. Your harness may use a hosted model or have permissions beyond the selected folder. Check what the tool can read and what the provider receives. If your team cannot approve that data flow, stay with a sample project."
+    ]
   },
   {
     id: "subscription",
-    heading: "Do I need a Drawsy AI subscription?",
+    heading: "Does Companion require a paid plan?",
     body: [
-      "You can use Companion with a local coding agent **without a paid Drawsy AI plan**.",
-      "That is not the same as “free AI coding with no account anywhere.”",
-      "You still need a supported coding agent and whatever model or provider access that agent requires. Companion connects Drawsy AI to that agent — it does not replace model access.",
-    ],
+      "You can use [Companion](/companion) with a local agent on the free Drawsy AI plan. Your agent or model provider may charge separately. Check [Drawsy AI pricing](/pricing) if you need cloud features."
+    ]
   },
   {
     id: "canvas-vs-chat",
-    heading: "AI canvas vs AI chat",
+    heading: "When is chat enough?",
     body: [
-      "Chat is great for “explain this function.”",
-      "A canvas is better when the question is “here is the whole problem — how do these pieces connect?”",
-      "As agents take on larger workflows, the shift looks less like better prompts and more like better workspaces: conversation → workspace, prompt → task, chat history → persistent project context.",
-      "Google has described canvas as a place for plans and coding work; GitHub has made a similar point that some tasks need visualization and multi-source action rather than a long linear thread.",
-    ],
+      "Keep a quick explanation in chat. Switch to a [shared canvas](/blog/ai-workspace-context-canvas-agents) when a reviewer needs the requirement, evidence and result together."
+    ]
   },
   {
     id: "future",
-    heading: "What the workspace around an agent should look like",
+    heading: "What should stay in your editor?",
+    level: 3,
     body: [
-      "Developers will keep using terminals, IDEs, Git, browsers, docs, issue trackers, and agents. The opportunity is making those systems share context instead of forcing everything through one interface.",
-      "An AI coding agent is powerful because it can act. A canvas is powerful because it can organize complexity.",
-      "Together, you get a visual workspace where humans can understand the work and agents can help execute it.",
-      "The interesting question is no longer only “can AI write code?” It already can. The better question is: **what should the workspace around an AI coding agent look like?**",
-    ],
+      "Review the actual changes in your editor and run the project’s tests. Link the result to the decision on the board so a teammate can verify it."
+    ]
   },
   {
     id: "try-it",
-    heading: "Try the workflow",
+    heading: "How do you move to a real project?",
     body: [
-      "If you already use a supported local harness, you do not need to throw away your project, Git habits, or local tools.",
-      "Add the canvas layer. Think visually. Bring in context. Let the agent work against the project on your machine.",
-      `Open the canvas at ${canvasLink}, or [download Drawsy AI Companion](/companion#download) and follow the [setup steps](/companion#after-install). For related concepts, see [AI coding agents](/ai-coding-agents) and [context engineering for AI agents](/blog/context-engineering-for-ai-agents).`,
-    ],
-  },
+      "Choose an approved project folder and repeat the file check. Once the agent identifies the right project, give it [one scoped task](/blog/context-engineering-for-ai-agents) and ask for a plan."
+    ]
+  }
 ];
 
 const faqs = [
   {
-    question: "What is a local AI coding agent?",
-    answer:
-      "A local AI coding agent operates with a development environment and project resources available on your computer. The exact data flow still depends on the agent and model provider configuration.",
+    question: "What if the agent opens but cannot answer?",
+    answer: "Try a simple question directly in the terminal. If that fails too, check the tool’s account and provider configuration before changing Companion."
   },
   {
-    question: "What is an AI coding agent?",
-    answer:
-      "An AI coding agent can perform multi-step software tasks using tools such as file access, terminal commands, code editing, and project analysis — not only generate snippets in a chat reply.",
+    question: "Can I use a different coding tool later?",
+    answer: "Yes, if Companion supports it. Configure the new tool separately and check its permissions before repeating the sample folder test."
   },
   {
-    question: "What is Codex CLI?",
-    answer:
-      "Codex CLI is OpenAI’s command-line coding agent for working with software projects in a development environment.",
-  },
-  {
-    question: "What is OpenCode?",
-    answer:
-      "OpenCode is an open-source AI coding agent available through terminal, desktop, and IDE experiences, with support for multiple model providers and local models.",
-  },
-  {
-    question: "Can I use my preferred AI harness with an AI canvas?",
-    answer:
-      "Yes. A local bridge such as Drawsy AI Companion can connect a web-based visual workspace to a coding agent running on your computer.",
-  },
-  {
-    question: "Do I need more than one AI harness?",
-    answer: "No. One supported coding agent is enough.",
-  },
-  {
-    question: "What is an AI canvas?",
-    answer:
-      "An AI canvas is a visual workspace for organizing ideas, information, plans, diagrams, and other project context while working with AI — especially useful for tasks that do not fit neatly into linear chat.",
-  },
-  {
-    question: "Is an AI canvas the same as an IDE?",
-    answer:
-      "No. An IDE is primarily for writing, running, and debugging code. An AI canvas sits at a broader level: product thinking, research, architecture, planning, and implementation context.",
-  },
-  {
-    question: "Is Drawsy AI Companion an AI model?",
-    answer:
-      "No. Drawsy AI Companion connects your web canvas with supported local coding agents and local development resources.",
-  },
-  {
-    question: "Does Drawsy AI Companion install my coding agent?",
-    answer:
-      "No. You install your preferred coding agent separately. Companion connects Drawsy AI to the agent already on your machine.",
-  },
+    question: "Do I need Cloud Workspace for this?",
+    answer: "No. Cloud Workspace runs the agent in a separate cloud environment. Use Companion when you want to work with a folder on your own computer."
+  }
 ];
 
 const faqMarkdown = [
@@ -333,11 +229,11 @@ const faqMarkdown = [
 export const localAiCodingAgentAiCanvasPost: BlogPost = {
   slug,
   title,
-  seoTitle: "Local AI Coding Agents and AI Harnesses",
+  seoTitle: "Connect a Local AI Coding Agent to an AI Canvas",
   description,
   tldr,
   publishedAt: "2026-08-23T10:00:00.000Z",
-  updatedAt: "2026-08-23T10:00:00.000Z",
+  updatedAt: "2026-12-13T15:55:00.000Z",
   authorSlug: "shivam-nimbalkar",
   reviewedBy: "Drawsy AI engineering team",
   category: "AI Development",
@@ -370,7 +266,7 @@ export const localAiCodingAgentAiCanvasPost: BlogPost = {
   hero: "/blog/local-ai-coding-agent-ai-canvas-cover.svg",
   ogImage: "/blog/local-ai-coding-agent-ai-canvas-cover.png",
   heroAlt: "A line draws a robot with a signal running through its screen, representing a local coding agent.",
-  readingTimeMinutes: 11,
+  readingTimeMinutes: 6,
   featured: false,
   sections,
   faqs,
@@ -389,8 +285,8 @@ export const localAiCodingAgentAiCanvasPost: BlogPost = {
   ],
   relatedPages: [
     {
-      title: "AI workspace thought leadership",
-      description: "From chatbots to context, canvases, and agents.",
+      title: "When to use a shared canvas",
+      description: "Compare chat and a canvas for a team investigation.",
       href: "/blog/ai-workspace-context-canvas-agents",
     },
     {
@@ -419,20 +315,18 @@ export const localAiCodingAgentAiCanvasPost: BlogPost = {
       href: "/#use-cases",
     },
   ],
-  markdown: sectionsToMarkdown(title, description, sections, [
-    `> **TL;DR:** ${tldr}`,
-    "",
+  markdown: sectionsToMarkdown(title, tldr, sections, [
     faqMarkdown,
     "## Related reading",
     "",
-    "- [/blog/ai-workspace-context-canvas-agents](/blog/ai-workspace-context-canvas-agents)",
-    "- [/companion](/companion)",
-    "- [/companion#download](/companion#download)",
-    "- [/companion#after-install](/companion#after-install)",
-    "- [/ai-coding-agents](/ai-coding-agents)",
-    "- [/ai-canvas](/ai-canvas)",
-    "- [/#use-cases](/#use-cases)",
-    "- [/blog/context-engineering-for-ai-agents](/blog/context-engineering-for-ai-agents)",
+    "- [When to use a shared canvas](/blog/ai-workspace-context-canvas-agents)",
+    "- [Drawsy AI Companion](/companion)",
+    "- [Download Companion](/companion#download)",
+    "- [Companion setup](/companion#after-install)",
+    "- [What Are AI Coding Agents?](/ai-coding-agents)",
+    "- [What Is an AI Canvas?](/ai-canvas)",
+    "- [Use cases](/#use-cases)",
+    "- [Context engineering in six steps](/blog/context-engineering-for-ai-agents)",
     `- Start on the canvas: ${canvasLink}`,
   ].join("\n")),
 };
