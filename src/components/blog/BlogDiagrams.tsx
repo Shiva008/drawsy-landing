@@ -44,7 +44,7 @@ function FlowCard({
 
   return (
     <div
-      className={`mx-auto flex w-full max-w-[280px] items-center justify-center gap-2 rounded-[12px] border-2 px-4 py-2.5 text-[13px] font-medium ${tones[tone]}`}
+      className={`mx-auto flex w-full max-w-[280px] items-center justify-center gap-2 squircle rounded-[12px] border-2 px-4 py-2.5 text-[13px] font-medium ${tones[tone]}`}
     >
       {Icon ? <Icon className="size-3.5 shrink-0 opacity-80" strokeWidth={1.7} /> : null}
       {label}
@@ -61,7 +61,7 @@ function DiagramShell({
 }) {
   return (
     <figure
-      className="mt-5 overflow-hidden rounded-[16px] border-2 border-orange-100 bg-orange-50/50 p-4 sm:p-5"
+      className="mt-5 overflow-hidden squircle rounded-[16px] border-2 border-orange-100 bg-orange-50/50 p-4 sm:p-5"
       aria-label={title}
     >
       {children}
@@ -136,7 +136,7 @@ function RepoTreeDiagram() {
         {items.map((item) => (
           <div
             key={item}
-            className="rounded-[10px] border-2 border-orange-100 bg-white px-3 py-2 text-[12px] text-text-secondary"
+            className="squircle rounded-[10px] border-2 border-orange-100 bg-white px-3 py-2 text-[12px] text-text-secondary"
           >
             <span className="text-orange-600">├──</span> {item}
           </div>
@@ -191,7 +191,7 @@ function CodingAgentPipeline() {
       <div className="flex flex-wrap justify-center gap-2">
         {steps.map((step, index) => (
           <div key={step} className="flex items-center gap-2">
-            <span className="rounded-[10px] border-2 border-orange-100 bg-white px-3 py-1.5 text-[11px] font-medium text-text-secondary">
+            <span className="squircle rounded-[10px] border-2 border-orange-100 bg-white px-3 py-1.5 text-[11px] font-medium text-text-secondary">
               {step}
             </span>
             {index < steps.length - 1 ? (
@@ -246,7 +246,7 @@ function WorkspaceFlowDiagram() {
         {steps.map((step, index) => (
           <div key={step} className="flex items-center gap-2">
             <span
-              className={`rounded-[10px] border-2 px-3 py-2 text-[12px] font-medium ${
+              className={`squircle rounded-[10px] border-2 px-3 py-2 text-[12px] font-medium ${
                 step === "AI"
                   ? "border-orange-600/35 bg-orange-50 text-text-primary"
                   : "border-orange-100 bg-white text-text-secondary"
@@ -270,13 +270,13 @@ function DecisionMemoryDiagram() {
   return (
     <DiagramShell title="Decision memory example">
       <div className="space-y-3">
-        <div className="rounded-[12px] border-2 border-[#C8EBD9] bg-[#F2FBF6] px-4 py-3">
+        <div className="squircle rounded-[12px] border-2 border-[#C8EBD9] bg-[#F2FBF6] px-4 py-3">
           <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-green">
             Previous decision
           </p>
           <p className="mt-1 text-[13px] text-text-primary">Use PostgreSQL rather than MongoDB.</p>
         </div>
-        <div className="rounded-[12px] border-2 border-orange-100 bg-white px-4 py-3">
+        <div className="squircle rounded-[12px] border-2 border-orange-100 bg-white px-4 py-3">
           <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-stone-600">
             Reason
           </p>
@@ -284,7 +284,7 @@ function DecisionMemoryDiagram() {
             Existing analytics infrastructure already depends on PostgreSQL.
           </p>
         </div>
-        <div className="rounded-[12px] border-2 border-orange-600/25 bg-orange-50 px-4 py-3">
+        <div className="squircle rounded-[12px] border-2 border-orange-600/25 bg-orange-50 px-4 py-3">
           <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-orange-600">
             Impact
           </p>
@@ -301,7 +301,7 @@ function FactsConstraintsDiagram() {
   return (
     <DiagramShell title="Facts vs constraints vs task">
       <div className="grid gap-3 sm:grid-cols-3">
-        <div className="rounded-[12px] border-2 border-[#C5D9F5] bg-[#F3F7FD] p-3">
+        <div className="squircle rounded-[12px] border-2 border-[#C5D9F5] bg-[#F3F7FD] p-3">
           <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-cyan">
             Facts
           </p>
@@ -312,7 +312,7 @@ function FactsConstraintsDiagram() {
             </li>
           </ul>
         </div>
-        <div className="rounded-[12px] border-2 border-[#EBD9C4] bg-[#FBF6F0] p-3">
+        <div className="squircle rounded-[12px] border-2 border-[#EBD9C4] bg-[#FBF6F0] p-3">
           <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-orange">
             Constraints
           </p>
@@ -321,7 +321,7 @@ function FactsConstraintsDiagram() {
             <li>Use existing DB abstraction</li>
           </ul>
         </div>
-        <div className="rounded-[12px] border-2 border-orange-600/25 bg-orange-50 p-3">
+        <div className="squircle rounded-[12px] border-2 border-orange-600/25 bg-orange-50 p-3">
           <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-orange-600">
             Task
           </p>
@@ -379,7 +379,7 @@ function ChatVsCanvasDiagram() {
   return (
     <DiagramShell title="Chat thread vs AI canvas">
       <div className="grid gap-4 sm:grid-cols-2">
-        <div className="rounded-[12px] border-2 border-orange-100 bg-white p-3">
+        <div className="squircle rounded-[12px] border-2 border-orange-100 bg-white p-3">
           <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-stone-600">
             Linear chat
           </p>
@@ -392,7 +392,7 @@ function ChatVsCanvasDiagram() {
             ))}
           </div>
         </div>
-        <div className="rounded-[12px] border-2 border-orange-600/25 bg-orange-50 p-3">
+        <div className="squircle rounded-[12px] border-2 border-orange-600/25 bg-orange-50 p-3">
           <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-orange-600">
             Visual canvas
           </p>
@@ -426,7 +426,7 @@ function FragmentedWorkflowDiagram() {
         {tools.map((tool) => (
           <div
             key={tool.label}
-            className="rounded-[12px] border-2 border-orange-100 bg-white px-3 py-2.5"
+            className="squircle rounded-[12px] border-2 border-orange-100 bg-white px-3 py-2.5"
           >
             <p className="text-[13px] font-medium text-text-primary">{tool.label}</p>
             <p className="mt-0.5 text-[11px] text-stone-600">{tool.detail}</p>
@@ -558,7 +558,7 @@ function PromptVsContextDiagram() {
   return (
     <DiagramShell title="Prompt vs context around a task">
       <div className="grid gap-4 sm:grid-cols-2">
-        <div className="rounded-[12px] border-2 border-orange-100 bg-white p-3">
+        <div className="squircle rounded-[12px] border-2 border-orange-100 bg-white p-3">
           <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-stone-600">
             Prompt only
           </p>
@@ -566,7 +566,7 @@ function PromptVsContextDiagram() {
             <FlowCard label="Build authentication" tone="neutral" />
           </div>
         </div>
-        <div className="rounded-[12px] border-2 border-orange-600/25 bg-orange-50 p-3">
+        <div className="squircle rounded-[12px] border-2 border-orange-600/25 bg-orange-50 p-3">
           <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-orange-600">
             Context + task
           </p>
@@ -622,7 +622,7 @@ function ScatteredToolsDiagram() {
         {tools.map((tool) => (
           <div
             key={tool}
-            className="rounded-[10px] border-2 border-orange-100 bg-white px-3 py-2 text-[12px] text-text-secondary"
+            className="squircle rounded-[10px] border-2 border-orange-100 bg-white px-3 py-2 text-[12px] text-text-secondary"
           >
             {tool}
           </div>
@@ -639,7 +639,7 @@ function ProgressNotChatDiagram() {
   return (
     <DiagramShell title="Progression vs prompt loop">
       <div className="grid gap-4 sm:grid-cols-2">
-        <div className="rounded-[12px] border-2 border-orange-100 bg-white p-3">
+        <div className="squircle rounded-[12px] border-2 border-orange-100 bg-white p-3">
           <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-stone-600">
             Prompt loop
           </p>
@@ -652,7 +652,7 @@ function ProgressNotChatDiagram() {
             ))}
           </div>
         </div>
-        <div className="rounded-[12px] border-2 border-orange-600/25 bg-orange-50 p-3">
+        <div className="squircle rounded-[12px] border-2 border-orange-600/25 bg-orange-50 p-3">
           <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-orange-600">
             Workspace progression
           </p>
@@ -689,7 +689,7 @@ function InterfaceEvolutionDiagram() {
         {steps.map((step, index) => (
           <div key={step} className="flex items-center gap-2">
             <span
-              className={`rounded-[10px] border-2 px-3 py-2 text-[12px] font-medium ${
+              className={`squircle rounded-[10px] border-2 px-3 py-2 text-[12px] font-medium ${
                 index === steps.length - 1
                   ? "border-orange-600/35 bg-orange-50 text-text-primary"
                   : "border-orange-100 bg-white text-text-secondary"

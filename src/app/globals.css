@@ -61,10 +61,25 @@
   --font-hand: var(--font-excalifont), "Excalifont", system-ui, sans-serif;
   --radius: 24px;
 
+  /* Rounded fallback for browsers without native continuous corners. */
+  --corner-scale: 1;
+
   /* Compatibility aliases */
   --purple: var(--theme-primary);
   --purple-deep: var(--brand-deep);
   --purple-bright: var(--theme-accent);
+}
+
+/* A squircle needs a longer curve to keep the same apparent softness.
+   Only rectangular surfaces opt in. Pills and circles retain their radii. */
+@supports (corner-shape: squircle) {
+  :root {
+    --corner-scale: 1.5;
+  }
+}
+
+@utility squircle {
+  corner-shape: squircle;
 }
 
 @theme inline {
@@ -565,7 +580,8 @@ html.is-site-intro .site-intro {
   flex-direction: column;
   gap: 8px;
   padding: 14px;
-  border-radius: 24px;
+  border-radius: calc(24px * var(--corner-scale));
+  corner-shape: squircle;
   background: rgba(255, 255, 255, 0.88);
   border: 1px solid rgba(255, 255, 255, 0.7);
   box-shadow:
@@ -588,7 +604,8 @@ html.is-site-intro .site-intro {
 .auth-nav-drawer-link {
   display: block;
   padding: 12px 14px;
-  border-radius: 14px;
+  border-radius: calc(14px * var(--corner-scale));
+  corner-shape: squircle;
   font-family: var(--font-body);
   font-weight: 600;
   font-size: 15px;
@@ -660,7 +677,8 @@ html.is-site-intro .site-intro {
   width: 100%;
   padding: 6px;
   border: 1px solid var(--border-accent);
-  border-radius: 26px;
+  border-radius: calc(26px * var(--corner-scale));
+  corner-shape: squircle;
   background: linear-gradient(145deg, #ffe1c6, #fff6ee);
   box-shadow: 0 12px 38px #913b0010;
 }
@@ -673,7 +691,8 @@ html.is-site-intro .site-intro {
 
 .auth-card-surface {
   background: linear-gradient(165deg, #fffaf5, #fff 48%, #fffaf6);
-  border-radius: 20px;
+  border-radius: calc(20px * var(--corner-scale));
+  corner-shape: squircle;
   padding: clamp(20px, 3svh, 28px) 26px 20px;
 }
 
@@ -683,7 +702,8 @@ html.is-site-intro .site-intro {
     width: 100%;
     height: 100%;
     aspect-ratio: auto;
-    border-radius: 24px;
+    border-radius: calc(24px * var(--corner-scale));
+    corner-shape: squircle;
     top: 0;
     left: 0;
     translate: none;
@@ -1384,7 +1404,8 @@ html.is-site-intro .site-intro {
   flex-direction: column;
   gap: 4px;
   padding: 14px;
-  border-radius: 24px;
+  border-radius: calc(24px * var(--corner-scale));
+  corner-shape: squircle;
   background: rgba(255, 255, 255, 0.88);
   border: 1px solid rgba(255, 255, 255, 0.7);
   box-shadow:
@@ -1404,7 +1425,8 @@ html.is-site-intro .site-intro {
 
 .landing-nav-drawer-link {
   padding: 12px 14px;
-  border-radius: 14px;
+  border-radius: calc(14px * var(--corner-scale));
+  corner-shape: squircle;
   font-family: var(--font-body);
   font-weight: 600;
   font-size: 15px;
@@ -1955,7 +1977,8 @@ html:has(.hero-diagram-preview[open]) {
   max-height: 96dvh;
   padding: 8px;
   border: 1px solid #ffffffcf;
-  border-radius: 26px;
+  border-radius: calc(26px * var(--corner-scale));
+  corner-shape: squircle;
   background: linear-gradient(140deg, #ffffffdb, #fff2e894 55%, #ffffffb8);
   backdrop-filter: blur(22px) saturate(150%);
   box-shadow: inset 0 1px 6px white, 0 22px 80px #48220738;
@@ -2001,7 +2024,8 @@ html:has(.hero-diagram-preview[open]) {
 .hero-diagram-paper {
   overflow: hidden;
   background: white;
-  border-radius: 18px;
+  border-radius: calc(18px * var(--corner-scale));
+  corner-shape: squircle;
   padding: 8px;
 }
 
@@ -2203,7 +2227,8 @@ html:has(.hero-diagram-preview[open]) {
   box-sizing: border-box;
   width: 100%;
   padding: 2px; /* animated border thickness */
-  border-radius: 24px;
+  border-radius: calc(24px * var(--corner-scale));
+  corner-shape: squircle;
   background: transparent;
   box-shadow: var(--card-shadow);
   isolation: isolate;
@@ -2231,7 +2256,8 @@ html:has(.hero-diagram-preview[open]) {
   box-sizing: border-box;
   width: 100%;
   aspect-ratio: 1130 / 688;
-  border-radius: 22px;
+  border-radius: calc(22px * var(--corner-scale));
+  corner-shape: squircle;
   background: #2a2d33;
   overflow: hidden;
 }
@@ -2255,6 +2281,7 @@ html:has(.hero-diagram-preview[open]) {
   width: 22px;
   height: 22px;
   border-radius: 6px;
+  corner-shape: squircle;
   background: rgba(255, 255, 255, 0.12);
 }
 
@@ -2318,7 +2345,8 @@ html:has(.hero-diagram-preview[open]) {
   right: 48px;
   bottom: 36px;
   padding: 8px 14px;
-  border-radius: 12px;
+  border-radius: calc(12px * var(--corner-scale));
+  corner-shape: squircle;
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.12);
   font-weight: 700;
@@ -2502,7 +2530,8 @@ html:has(.hero-diagram-preview[open]) {
   box-sizing: border-box;
   width: 555px;
   padding: 20px;
-  border-radius: 24px;
+  border-radius: calc(24px * var(--corner-scale));
+  corner-shape: squircle;
   box-shadow: none;
   overflow: hidden;
 }
@@ -2782,7 +2811,7 @@ html:has(.hero-diagram-preview[open]) {
     calc(100cqi - (var(--landing-card-pad) * 2))
   );
   --audience-pad: calc(var(--audience-card-w) * 32 / 555);
-  --audience-radius: calc(var(--audience-card-w) * 24 / 555);
+  --audience-radius: calc(var(--audience-card-w) * 24 / 555 * var(--corner-scale));
   --audience-type: calc(var(--audience-card-w) * 32 / 555);
   --audience-lh: calc(var(--audience-card-w) * 45 / 555);
   --audience-type-gap: calc(var(--audience-card-w) * 16 / 555);
@@ -2790,6 +2819,7 @@ html:has(.hero-diagram-preview[open]) {
   height: calc(var(--audience-card-w) * 609 / 555);
   padding: var(--audience-pad);
   border-radius: var(--audience-radius);
+  corner-shape: squircle;
   overflow: hidden;
   scroll-snap-align: start;
   box-shadow: inset 0px 0px 20px 5px rgba(255, 255, 255, 0.5);
@@ -3073,7 +3103,8 @@ html:has(.hero-diagram-preview[open]) {
   height: var(--together-card-h);
   background: var(--surface);
   border: 2px solid #ff7c25;
-  border-radius: 24px;
+  border-radius: calc(24px * var(--corner-scale));
+  corner-shape: squircle;
   overflow: hidden;
 }
 
@@ -3131,7 +3162,8 @@ html:has(.hero-diagram-preview[open]) {
   top: 98px;
   width: 418px;
   height: 300px;
-  border-radius: 24px 0 0 0;
+  border-radius: calc(24px * var(--corner-scale)) 0 0 0;
+  corner-shape: squircle;
   overflow: hidden;
 }
 
@@ -3183,6 +3215,7 @@ html:has(.hero-diagram-preview[open]) {
   padding: 4px;
   border: 1px solid #dedede;
   border-radius: 8px;
+  corner-shape: squircle;
   background: var(--surface);
 }
 
@@ -3377,7 +3410,8 @@ html:has(.hero-diagram-preview[open]) {
   position: relative;
   width: min(555px, 42vw);
   aspect-ratio: 555 / 609;
-  border-radius: 24px;
+  border-radius: calc(24px * var(--corner-scale));
+  corner-shape: squircle;
   overflow: hidden;
   background: #ffffff;
   border: 1px solid var(--border);
@@ -3505,7 +3539,7 @@ html:has(.hero-diagram-preview[open]) {
     width: min(280px, 72vw);
     max-width: 280px;
     aspect-ratio: 555 / 609;
-    border-radius: 18px;
+    border-radius: calc(18px * var(--corner-scale));
   }
 
   .landing-info-sources {
@@ -3543,7 +3577,7 @@ html:has(.hero-diagram-preview[open]) {
   .landing-info-media {
     width: min(180px, 48vw);
     max-width: 180px;
-    border-radius: 14px;
+    border-radius: calc(14px * var(--corner-scale));
   }
 
   .landing-info-row {
@@ -3960,7 +3994,8 @@ h2.landing-connectors-eyebrow {
   box-sizing: border-box;
   width: 100%;
   height: 100%;
-  border-radius: 12px;
+  border-radius: calc(12px * var(--corner-scale));
+  corner-shape: squircle;
   background: #ffffff;
   border: 2px solid var(--landing-cando-orange);
   box-shadow: 0 4px 30px rgba(255, 102, 0, 0.2);
@@ -4016,7 +4051,8 @@ h2.landing-connectors-eyebrow {
   background: #ffffff;
   border: 2px solid var(--landing-cando-orange);
   box-shadow: 0 4px 30px rgba(255, 102, 0, 0.2);
-  border-radius: 12px;
+  border-radius: calc(12px * var(--corner-scale));
+  corner-shape: squircle;
   transform: none;
   transform-origin: center center;
 }
@@ -4706,7 +4742,8 @@ h2.landing-connectors-eyebrow {
   width: 498px;
   height: 380px;
   overflow: visible;
-  border-radius: 24px;
+  border-radius: calc(24px * var(--corner-scale));
+  corner-shape: squircle;
   pointer-events: none;
 }
 
@@ -4736,7 +4773,8 @@ h2.landing-connectors-eyebrow {
   z-index: 1;
   box-sizing: border-box;
   border: none;
-  border-radius: 24px;
+  border-radius: calc(24px * var(--corner-scale));
+  corner-shape: squircle;
   background: linear-gradient(
     180deg,
     rgba(248, 248, 248, 0.2) 0%,
@@ -4750,6 +4788,7 @@ h2.landing-connectors-eyebrow {
   position: absolute;
   inset: 0;
   border-radius: inherit;
+  corner-shape: inherit;
   padding: 5px;
   background: linear-gradient(
     180deg,
@@ -4852,7 +4891,8 @@ h2.landing-connectors-eyebrow {
   object-fit: cover;
   object-position: center;
   border: 1px solid var(--border);
-  border-radius: 24px;
+  border-radius: calc(24px * var(--corner-scale));
+  corner-shape: squircle;
   background: #ffffff;
 }
 
@@ -4866,7 +4906,8 @@ h2.landing-connectors-eyebrow {
   width: 1294px;
   height: 560px;
   overflow: hidden;
-  border-radius: 24px;
+  border-radius: calc(24px * var(--corner-scale));
+  corner-shape: squircle;
   background: linear-gradient(180deg, #f8f8f8 0%, #ffffff 100%);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
 }
@@ -4921,7 +4962,8 @@ h2.landing-connectors-eyebrow {
   object-fit: cover;
   object-position: left top;
   border: 1px solid rgba(0, 0, 0, 0.2);
-  border-radius: 24px;
+  border-radius: calc(24px * var(--corner-scale));
+  corner-shape: squircle;
   background: #ffffff;
 }
 
@@ -4993,7 +5035,7 @@ h2.landing-connectors-eyebrow {
     min-height: 560px;
     padding: 48px 16px 16px;
     overflow: hidden;
-    border-radius: 24px;
+    border-radius: calc(24px * var(--corner-scale));
   }
 
   .landing-love-preview-label {
@@ -5012,7 +5054,7 @@ h2.landing-connectors-eyebrow {
     margin-top: 66px;
     aspect-ratio: 1019 / 554;
     border: 1px solid rgba(0, 0, 0, 0.2);
-    border-radius: 24px;
+    border-radius: calc(24px * var(--corner-scale));
   }
 }
 
@@ -5176,7 +5218,8 @@ h2.landing-connectors-eyebrow {
   height: calc(624 / 1360 * 100cqi);
   background: #ffffff;
   border: 1px solid var(--border);
-  border-radius: calc(24 / 1360 * 100cqi);
+  border-radius: calc(24 / 1360 * 100cqi * var(--corner-scale));
+  corner-shape: squircle;
   overflow: hidden;
   container-type: inline-size;
   container-name: magic-demo;
@@ -5193,7 +5236,8 @@ h2.landing-connectors-eyebrow {
   height: 100%;
   background: var(--theme-primary);
   box-shadow: inset 0 0 10px 8px rgba(255, 255, 255, 0.8);
-  border-radius: calc(24 / 1360 * 100cqi);
+  border-radius: calc(24 / 1360 * 100cqi * var(--corner-scale));
+  corner-shape: squircle;
   overflow: hidden;
 }
 
@@ -5208,7 +5252,8 @@ h2.landing-connectors-eyebrow {
   height: calc(554 / 624 * 100%);
   object-fit: cover;
   object-position: left top;
-  border-radius: calc(24 / 1360 * 100cqi);
+  border-radius: calc(24 / 1360 * 100cqi * var(--corner-scale));
+  corner-shape: squircle;
   pointer-events: none;
 }
 
@@ -5343,7 +5388,8 @@ h2.landing-connectors-eyebrow {
   margin: 0;
   background: var(--surface);
   border: 1px solid var(--border-subtle);
-  border-radius: calc(24 / 1440 * 100cqi);
+  border-radius: calc(24 / 1440 * 100cqi * var(--corner-scale));
+  corner-shape: squircle;
   box-shadow:
     0 4px 20px rgba(0, 0, 0, 0.08),
     inset 0 0 20px 5px rgba(255, 255, 255, 0.5);
@@ -5404,7 +5450,7 @@ h2.landing-connectors-eyebrow {
     width: 100%;
     aspect-ratio: 1;
     height: auto;
-    border-radius: clamp(10px, 3vw, 18px);
+    border-radius: calc(clamp(10px, 3vw, 18px) * var(--corner-scale));
   }
 }
 
@@ -5642,7 +5688,8 @@ h2.landing-connectors-eyebrow {
   height: calc(146 / 1440 * 100cqi);
   margin: 0;
   border: none;
-  border-radius: calc(24 / 1440 * 100cqi);
+  border-radius: calc(24 / 1440 * 100cqi * var(--corner-scale));
+  corner-shape: squircle;
   transform-origin: center center;
   will-change: transform, opacity, left, top;
   background: linear-gradient(
@@ -5660,6 +5707,7 @@ h2.landing-connectors-eyebrow {
   inset: 0;
   z-index: 1;
   border-radius: inherit;
+  corner-shape: inherit;
   padding: 5px;
   background: linear-gradient(
     180deg,
@@ -5811,7 +5859,7 @@ h2.landing-connectors-eyebrow {
     place-items: center;
     width: 88px;
     height: 88px;
-    border-radius: 18px;
+    border-radius: calc(18px * var(--corner-scale));
     border: none;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
   }
@@ -6182,7 +6230,8 @@ h2.landing-connectors-eyebrow {
   width: 100%;
   aspect-ratio: var(--alone-shot-w) / var(--alone-shot-h);
   overflow: hidden;
-  border-radius: calc(24 / 1440 * 100cqi);
+  border-radius: calc(24 / 1440 * 100cqi * var(--corner-scale));
+  corner-shape: squircle;
   background: #ffffff;
 }
 
@@ -6236,6 +6285,7 @@ h2.landing-connectors-eyebrow {
   min-width: 10.4cqi;
   padding: .36em .55em;
   border-radius: .65em;
+  corner-shape: squircle;
   font: 400 clamp(10px, 2.55cqi, 26px) / 1.1 var(--font-hand);
   text-align: center;
   white-space: nowrap;
@@ -6338,7 +6388,7 @@ h2.landing-connectors-eyebrow {
   }
 
   .landing-alone-shot {
-    border-radius: 16px;
+    border-radius: calc(16px * var(--corner-scale));
   }
 
 }
@@ -6453,7 +6503,8 @@ h2.landing-connectors-eyebrow {
   margin: calc(48 / 1440 * 100cqi) 0 0;
   padding: calc(12 / 1440 * 100cqi);
   border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: calc(12 / 1440 * 100cqi);
+  border-radius: calc(12 / 1440 * 100cqi * var(--corner-scale));
+  corner-shape: squircle;
   background: rgba(255, 255, 255, 0.05);
   display: flex;
   flex-direction: column;
@@ -6498,7 +6549,8 @@ h2.landing-connectors-eyebrow {
   height: calc(56 / 1440 * 100cqi);
   max-width: 56px;
   max-height: 56px;
-  border-radius: calc(12 / 1440 * 100cqi);
+  border-radius: calc(12 / 1440 * 100cqi * var(--corner-scale));
+  corner-shape: squircle;
   background: rgba(255, 255, 255, 0.2);
 }
 
@@ -6905,7 +6957,8 @@ h2.landing-connectors-eyebrow {
   padding: var(--plan-inset) var(--plan-inset) clamp(24px, 2.22cqi, 32px);
   background: linear-gradient(180deg, #ffe4cc 0%, #fff 100%);
   border: 1px solid rgba(22, 22, 22, 0.1);
-  border-radius: 24px;
+  border-radius: calc(24px * var(--corner-scale));
+  corner-shape: squircle;
 }
 
 .landing-plans-panel {
@@ -6914,7 +6967,8 @@ h2.landing-connectors-eyebrow {
   min-height: clamp(225px, 18.4cqi, 265px);
   padding: var(--plan-inset);
   background: #fff;
-  border-radius: clamp(16px, 1.67cqi, 24px);
+  border-radius: calc(clamp(16px, 1.67cqi, 24px) * var(--corner-scale));
+  corner-shape: squircle;
 }
 
 .landing-plans-name {
@@ -7189,7 +7243,8 @@ h2.landing-connectors-eyebrow {
     inset 0 1px 0 rgba(255, 255, 255, 0.85),
     0 2px 6px rgba(0, 0, 0, 0.04),
     0 10px 28px rgba(0, 0, 0, 0.1);
-  border-radius: calc(24 / 1360 * 100cqw);
+  border-radius: calc(24 / 1360 * 100cqw * var(--corner-scale));
+  corner-shape: squircle;
 }
 
 .landing-localai-tile-label {
@@ -7256,7 +7311,8 @@ h2.landing-connectors-eyebrow {
   width: calc(640 / 1360 * 100%);
   height: 100%;
   overflow: hidden;
-  border-radius: calc(24 / 1360 * 100cqw);
+  border-radius: calc(24 / 1360 * 100cqw * var(--corner-scale));
+  corner-shape: squircle;
   background-color: var(--surface-subtle);
   background-image: url("/localai_canvas.png");
   background-repeat: no-repeat;
@@ -7445,7 +7501,7 @@ h2.landing-connectors-eyebrow {
     aspect-ratio: 1;
     min-width: 0;
     min-height: 0;
-    border-radius: clamp(14px, 2.2vw, 20px);
+    border-radius: calc(clamp(14px, 2.2vw, 20px) * var(--corner-scale));
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.85),
       0 2px 8px rgba(0, 0, 0, 0.08);
@@ -7602,7 +7658,7 @@ h2.landing-connectors-eyebrow {
     height: auto;
     min-height: 160px;
     aspect-ratio: 16 / 10;
-    border-radius: clamp(14px, 2.2vw, 20px);
+    border-radius: calc(clamp(14px, 2.2vw, 20px) * var(--corner-scale));
   }
 }
 
@@ -7980,13 +8036,15 @@ h2.landing-connectors-eyebrow {
   margin-top: 1.75rem;
   padding: clamp(1.15rem, 2vw, 1.5rem);
   border: 1px solid var(--border-subtle);
-  border-radius: 20px;
+  border-radius: calc(20px * var(--corner-scale));
+  corner-shape: squircle;
   background: #ffffff;
 }
 
 .landing-companion-value-callout {
   padding: 1.1rem 1.15rem 1.15rem;
-  border-radius: 16px;
+  border-radius: calc(16px * var(--corner-scale));
+  corner-shape: squircle;
   border: 1px solid var(--border-accent);
   background: var(--surface-tint);
 }
@@ -8040,7 +8098,8 @@ h2.landing-connectors-eyebrow {
 
 .landing-companion-help-item {
   border: 1px solid color-mix(in srgb, var(--foreground) 8%, transparent);
-  border-radius: 14px;
+  border-radius: calc(14px * var(--corner-scale));
+  corner-shape: squircle;
   background: var(--surface-subtle);
   overflow: hidden;
 }
@@ -8184,7 +8243,8 @@ h2.landing-connectors-eyebrow {
   min-height: 100%;
   padding: 1.35rem 1.35rem 1.45rem;
   border: 1px solid var(--border-subtle);
-  border-radius: 20px;
+  border-radius: calc(20px * var(--corner-scale));
+  corner-shape: squircle;
   background: var(--surface-subtle);
   overflow: hidden;
 }
@@ -8403,7 +8463,8 @@ h2.landing-connectors-eyebrow {
 
 .landing-companion-cli-optional {
   border: 1px solid var(--border-subtle);
-  border-radius: 20px;
+  border-radius: calc(20px * var(--corner-scale));
+  corner-shape: squircle;
   background: var(--surface-subtle);
   overflow: hidden;
 }
@@ -8550,7 +8611,8 @@ h2.landing-connectors-eyebrow {
   height: 100%;
   padding: 1.15rem 1.2rem 1.25rem;
   border: 1px solid var(--border-subtle);
-  border-radius: 20px;
+  border-radius: calc(20px * var(--corner-scale));
+  corner-shape: squircle;
   background: var(--surface-subtle);
 }
 
@@ -8593,7 +8655,8 @@ h2.landing-connectors-eyebrow {
   gap: 0.15rem;
   min-height: 3.55rem;
   padding: 0.75rem 0.9rem;
-  border-radius: 12px;
+  border-radius: calc(12px * var(--corner-scale));
+  corner-shape: squircle;
   border: 1px solid color-mix(in srgb, var(--foreground) 8%, transparent);
   background: #ffffff;
   text-decoration: none;
@@ -8720,7 +8783,8 @@ h2.landing-connectors-eyebrow {
   width: 100%;
   padding: clamp(1.35rem, 2.4vw, 1.85rem);
   border: 1px solid var(--border-subtle);
-  border-radius: 22px;
+  border-radius: calc(22px * var(--corner-scale));
+  corner-shape: squircle;
   background: #ffffff;
   box-shadow: 0 12px 36px rgba(31, 24, 67, 0.06);
 }
@@ -8756,7 +8820,8 @@ h2.landing-connectors-eyebrow {
 .landing-companion-terminal {
   margin-top: 0.85rem;
   overflow: hidden;
-  border-radius: 12px;
+  border-radius: calc(12px * var(--corner-scale));
+  corner-shape: squircle;
   border: 1px solid #34313d;
   background: #19171f;
 }
@@ -8787,6 +8852,7 @@ h2.landing-connectors-eyebrow {
   cursor: pointer;
   padding: 0.2rem 0.35rem;
   border-radius: 6px;
+  corner-shape: squircle;
 }
 
 .landing-companion-copy:hover {
@@ -8806,7 +8872,8 @@ h2.landing-connectors-eyebrow {
 .landing-companion-setup-hint {
   margin: 0.85rem 0 0;
   padding: 1rem;
-  border-radius: 12px;
+  border-radius: calc(12px * var(--corner-scale));
+  corner-shape: squircle;
   border: 1px solid var(--border-subtle);
   background: var(--surface-subtle);
   text-align: center;
@@ -8839,7 +8906,8 @@ h2.landing-connectors-eyebrow {
   min-height: 3.25rem;
   padding: 0.95rem 1.1rem;
   border: 1px solid var(--border-subtle);
-  border-radius: 14px;
+  border-radius: calc(14px * var(--corner-scale));
+  corner-shape: squircle;
   background: var(--surface-subtle);
   cursor: pointer;
   list-style: none;
@@ -8909,7 +8977,8 @@ h2.landing-connectors-eyebrow {
   margin-top: var(--companion-connect-gap);
   padding: clamp(1rem, 2vw, 1.35rem) clamp(1rem, 2vw, 1.5rem);
   border: 1px solid var(--border-subtle);
-  border-radius: 20px;
+  border-radius: calc(20px * var(--corner-scale));
+  corner-shape: squircle;
   background: #ffffff;
 }
 
@@ -9270,7 +9339,8 @@ h2.landing-connectors-eyebrow {
 .landing-cta-card {
   position: relative;
   overflow: hidden;
-  border-radius: 24px;
+  border-radius: calc(24px * var(--corner-scale));
+  corner-shape: squircle;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -9550,7 +9620,7 @@ h2.landing-connectors-eyebrow {
     width: auto;
     height: 220px;
     margin: 12px 16px 16px;
-    border-radius: 16px;
+    border-radius: calc(16px * var(--corner-scale));
   }
 
   .landing-together-media.is-idea,
@@ -9686,7 +9756,7 @@ h2.landing-connectors-eyebrow {
     min-height: 280px;
     height: auto;
     aspect-ratio: 1 / 1.05;
-    border-radius: 20px;
+    border-radius: calc(20px * var(--corner-scale));
   }
 
   .landing-magic-demo-panel {
@@ -9695,7 +9765,7 @@ h2.landing-connectors-eyebrow {
     top: 42%;
     width: 100%;
     height: 58%;
-    border-radius: 0 0 20px 20px;
+    border-radius: 0 0 calc(20px * var(--corner-scale)) calc(20px * var(--corner-scale));
   }
 
   .landing-magic-demo-shot {
@@ -9704,7 +9774,7 @@ h2.landing-connectors-eyebrow {
     top: 12px;
     width: auto;
     height: auto;
-    border-radius: 16px;
+    border-radius: calc(16px * var(--corner-scale));
   }
 
   .landing-magic-demo-eyebrow,
@@ -9766,7 +9836,8 @@ h2.landing-connectors-eyebrow {
     order: 3;
     aspect-ratio: 920 / 568;
     min-height: 180px;
-    border-radius: 20px;
+    border-radius: calc(20px * var(--corner-scale));
+    corner-shape: squircle;
     margin-top: 0.5rem;
   }
 
@@ -9795,7 +9866,8 @@ h2.landing-connectors-eyebrow {
   .landing-visualise-card {
     aspect-ratio: auto;
     min-height: 0;
-    border-radius: 20px;
+    border-radius: calc(20px * var(--corner-scale));
+    corner-shape: squircle;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -10009,7 +10081,8 @@ h2.landing-connectors-eyebrow {
     width: auto;
     height: auto;
     border: 1px solid var(--border-accent-strong);
-    border-radius: clamp(8px, 2vw, 14px);
+    border-radius: calc(clamp(8px, 2vw, 14px) * var(--corner-scale));
+    corner-shape: squircle;
     box-shadow: 0 6px 16px rgb(104 55 21 / 9%);
   }
   .landing-hero-shot:nth-child(3n+1) { rotate: -5deg; }
@@ -10469,7 +10542,8 @@ h2.landing-connectors-eyebrow {
   box-sizing: border-box;
   background: #fff;
   border: 1px solid rgba(22, 22, 22, 0.2);
-  border-radius: 24px;
+  border-radius: calc(24px * var(--corner-scale));
+  corner-shape: squircle;
 }
 .ci-copy {
   position: relative;
@@ -10574,7 +10648,8 @@ h2.landing-connectors-eyebrow {
   position: relative;
   overflow: hidden;
   margin: -1px -1px -1px 0;
-  border-radius: 24px;
+  border-radius: calc(24px * var(--corner-scale));
+  corner-shape: squircle;
   background: #ff7c25;
   box-shadow: inset 0 0 10px 8px rgba(255, 255, 255, 0.8);
 }
@@ -10585,7 +10660,8 @@ h2.landing-connectors-eyebrow {
   width: 152%;
   height: auto;
   max-width: none;
-  border-radius: 24px;
+  border-radius: calc(24px * var(--corner-scale));
+  corner-shape: squircle;
   box-shadow: 0 20px 50px rgba(120, 40, 0, 0.25);
 }
 /* Each reveal uses the shared viewport observer. A slow scroll can pause
@@ -10663,7 +10739,7 @@ h2.landing-connectors-eyebrow {
     top: 10%;
     left: 5%;
     width: 90%;
-    border-radius: 12px;
+    border-radius: calc(12px * var(--corner-scale));
   }
   .ci-section {
     padding-top: calc(17.778vw + 28px);
@@ -11003,7 +11079,8 @@ h2.landing-connectors-eyebrow {
   overflow: hidden;
   background: radial-gradient(circle at 50% min(50%, 284 * var(--u)), #fff 12%, #fff3e9 72%) padding-box;
   border: 10px solid rgba(255, 255, 255, 0.2);
-  border-radius: 24px;
+  border-radius: calc(24px * var(--corner-scale));
+  corner-shape: squircle;
   box-shadow: 0 30px 80px rgba(140, 50, 0, 0.18);
 }
 @media (prefers-reduced-motion: reduce) {
@@ -11259,7 +11336,8 @@ h2.landing-connectors-eyebrow {
   height: calc(624 * var(--u));
   transform: translateX(-50%);
   overflow: hidden;
-  border-radius: 24px;
+  border-radius: calc(24px * var(--corner-scale));
+  corner-shape: squircle;
   background: #f1f3fa;
   isolation: isolate;
 }
@@ -11275,6 +11353,7 @@ h2.landing-connectors-eyebrow {
   position: absolute;
   inset: 0;
   border-radius: inherit;
+  corner-shape: inherit;
   box-shadow: inset 0 0 10px 8px rgba(255, 255, 255, 0.8);
   pointer-events: none;
 }
@@ -11289,7 +11368,8 @@ h2.landing-connectors-eyebrow {
   gap: 10px;
   padding: 20px;
   background: #fff;
-  border-radius: 24px;
+  border-radius: calc(24px * var(--corner-scale));
+  corner-shape: squircle;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
 }
 /* Frame 178 at x 55 / +48; Frame 179 at x 1020 / +242 (frame left padding of 40 removed). */
@@ -11417,7 +11497,8 @@ h2.landing-connectors-eyebrow {
   min-width: min(100%, 280px);
   margin: calc(32 * var(--u)) 0 0;
   padding: 20px;
-  border-radius: 24px;
+  border-radius: calc(24px * var(--corner-scale));
+  corner-shape: squircle;
   background: #ff7c25;
   font-family: var(--font-body);
   font-weight: 500;
@@ -11593,7 +11674,8 @@ h2.landing-connectors-eyebrow {
   .ci-os-btn {
     min-width: 72px;
     padding-inline: 12px;
-    border-radius: 16px;
+    border-radius: calc(16px * var(--corner-scale));
+    corner-shape: squircle;
     text-decoration: none;
     background: #fff;
     border: 1px solid #ff660030;

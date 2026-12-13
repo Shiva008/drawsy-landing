@@ -48,7 +48,8 @@
   min-block-size: max(198px, 260 * var(--figma-unit));
   margin-inline: auto;
   padding: max(18px, 24 * var(--figma-unit)) max(20px, 32 * var(--figma-unit));
-  border-radius: max(18px, 24 * var(--figma-unit));
+  border-radius: calc(max(18px, 24 * var(--figma-unit)) * var(--corner-scale));
+  corner-shape: squircle;
   background: #fff;
   box-shadow: 0 0 0 max(6px, 10 * var(--figma-unit)) rgb(255 255 255 / 20%);
   font-family: var(--font-body);
@@ -93,6 +94,7 @@
   padding: 6px max(4px, 6 * var(--figma-unit));
   border: 1px solid #dedede;
   border-radius: 8px;
+  corner-shape: squircle;
   color: #666;
   font-family: var(--font-display);
   font-size: 10px;

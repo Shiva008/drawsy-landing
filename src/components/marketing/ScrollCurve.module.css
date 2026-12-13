@@ -137,7 +137,8 @@
   aspect-ratio: 1;
   overflow: hidden;
   border: 0.695cqi solid var(--curve-orange);
-  border-radius: 1.67cqi;
+  border-radius: calc(1.67cqi * var(--corner-scale));
+  corner-shape: squircle;
   background: #fff;
   transform: translate(-50%, -50%) rotate(var(--card-tilt));
 }
@@ -152,6 +153,7 @@
   object-fit: cover;
   object-position: center;
   border-radius: inherit;
+  corner-shape: inherit;
 }
 
 .secondCard {
@@ -363,7 +365,7 @@
     width: clamp(136px, 40cqi, 208px);
     margin: 40px 16% 68px auto;
     border-width: clamp(5px, 1.4cqi, 9px);
-    border-radius: clamp(12px, 3cqi, 20px);
+    border-radius: calc(clamp(12px, 3cqi, 20px) * var(--corner-scale));
     transform: none;
     rotate: var(--card-tilt);
   }

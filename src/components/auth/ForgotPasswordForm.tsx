@@ -62,7 +62,7 @@ export function ForgotPasswordForm({
     });
     return (
       <div className="auth-form" style={{ marginTop: 40 }} aria-live="polite">
-        <p className="rounded-[24px] border border-[rgba(22,22,22,0.2)] px-6 py-4 text-base font-medium text-[rgba(22,22,22,0.6)]">
+        <p className="squircle rounded-[24px] border border-[rgba(22,22,22,0.2)] px-6 py-4 text-base font-medium text-[rgba(22,22,22,0.6)]">
           {authMessages.forgotPasswordSent}
           {sentEmail ? (
             <>

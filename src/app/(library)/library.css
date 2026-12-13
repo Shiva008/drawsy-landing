@@ -19,11 +19,12 @@
 .topics button[aria-pressed="true"] { color: #9e3700; background: white; box-shadow: inset 0 0 0 1.5px var(--theme-primary); }
 .stories { display: grid; grid-template-columns: 1fr 1fr; gap: 52px 36px; }
 .story { display: flex; flex-direction: column; gap: 22px; min-width: 0; align-items: start; }
-.story .cover { width: 100%; position: relative; aspect-ratio: 16/9; overflow: hidden; border-radius: 18px; background: white; border: 1px solid var(--border-subtle); }
+.story .cover { width: 100%; position: relative; aspect-ratio: 16/9; overflow: hidden; border-radius: calc(18px * var(--corner-scale)); corner-shape: squircle; background: white; border: 1px solid var(--border-subtle); }
 .story .cover img { object-fit: cover; }
 .story:first-child {
   grid-column: 1/-1; display: grid; gap: clamp(22px,3.5vw,58px); grid-template-columns: 1.14fr 1fr;
-  padding: clamp(18px,3vw,40px); border-radius: 26px; align-items: center;
+  padding: clamp(18px,3vw,40px); border-radius: calc(26px * var(--corner-scale));
+  corner-shape: squircle; align-items: center;
   background: linear-gradient(120deg,#ffdec1,#fff0e4); border: 1px solid var(--border-accent);
 }
 .story:first-child h2 { font-size: clamp(30px,3vw,44px); }
@@ -36,7 +37,7 @@
 .reading { margin: auto; width: min(780px,90%); overflow-wrap: anywhere; font-size: clamp(17px,1.4vw,19px); line-height: 1.72; }
 .reading h1 { font-size: clamp(32px,4.4vw,56px); margin: 18px 0 24px; }
 .byline { font-size: 16px; }
-.reading img { width: 100%; height: auto; margin: 32px 0; border-radius: 18px; }
+.reading img { width: 100%; height: auto; margin: 32px 0; border-radius: calc(18px * var(--corner-scale)); corner-shape: squircle; }
 .library .prose :is(h2,h3) { margin: 2em 0 .65em; scroll-margin-top: 96px; }
 .library .prose h2 { font-size: clamp(26px,2.4vw,35px); }
 .library .prose h3 { font-size: clamp(21px,2vw,26px); }
@@ -47,14 +48,14 @@
 .library .prose ol { list-style: decimal; }
 .library .prose li + li { margin-top: .45em; }
 .library .prose blockquote { padding: 18px 22px; border-left: 3px solid var(--theme-primary); background: var(--surface-tint); }
-.library .prose pre { padding: 20px; background: #302823; color: white; border-radius: 14px; font-size: .8em; overflow-x: auto; }
-.library .table-scroll { overflow-x: auto; border-radius: 14px; border: 1px solid var(--border-subtle); }
+.library .prose pre { padding: 20px; background: #302823; color: white; border-radius: calc(14px * var(--corner-scale)); corner-shape: squircle; font-size: .8em; overflow-x: auto; }
+.library .table-scroll { overflow-x: auto; border-radius: calc(14px * var(--corner-scale)); corner-shape: squircle; border: 1px solid var(--border-subtle); }
 .library table { background: white; width: 100%; font-size: .9em; }
 .library :is(th, td) { min-width: 145px; text-align: left; vertical-align: top; padding: 14px; border-bottom: 1px solid var(--border-subtle); }
 .library th { background: var(--surface-soft); }
 .library details { border-bottom: 1px solid var(--border); padding-block: 14px; }
 .library summary { font-weight: 700; cursor: pointer; }
-.library .prose aside { margin: 44px 0; padding: clamp(22px,3vw,38px); border-radius: 20px; background: var(--surface-soft); }
+.library .prose aside { margin: 44px 0; padding: clamp(22px,3vw,38px); border-radius: calc(20px * var(--corner-scale)); corner-shape: squircle; background: var(--surface-soft); }
 .library .prose aside h2 { margin-top: 0; }
 .library .prose aside a { display: inline-block; margin-right: 22px; font-weight: 700; }
 .library footer { border-top: 1px solid var(--border-subtle); display: flex; flex-wrap: wrap; gap: 16px 30px; justify-content: center; padding: 36px 18px; }
