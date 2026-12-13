@@ -289,8 +289,11 @@ const TechText = ({
         return { text: item, measured, x: start + measured.actualBoundingBoxLeft };
       });
       const ascent = probe.measureText('H').actualBoundingBoxAscent;
-      const block = rows.length * lineHeight;
-      const originY = s.align === 'center' ? Math.max(0, (height - block) / 2) : 0;
+      // Center the actual ink, including ascenders that extend above the cap height.
+      const firstAscent = rows[0].measured.actualBoundingBoxAscent;
+      const lastDescent = rows[rows.length - 1].measured.actualBoundingBoxDescent;
+      const block = (rows.length - 1) * lineHeight + firstAscent + lastDescent;
+      const originY = s.align === 'center' ? Math.max(1, (height - block) / 2) + firstAscent - ascent : 0;
       rows.forEach((item, index) => {
         item.baseline = originY + ascent + index * lineHeight;
       });

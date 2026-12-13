@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { Download, Sparkles, SquareTerminal } from "lucide-react";
 import { useState } from "react";
 import {
   allInstallOs,
@@ -24,9 +23,9 @@ import { CompanionNodeCliOptional } from "./CompanionNodeCliOptional";
 /** Desktop-43 "3 ways to Install" section: tabs + card, buttons follow the visitor's OS. */
 
 const tabs = [
-  { id: "direct", label: "Download", icon: Download, method: "Direct Download Method" },
-  { id: "terminal", label: "Terminal", icon: SquareTerminal, method: "Terminal Method" },
-  { id: "agent", label: "AI agent", icon: Sparkles, method: "AI Agent Method" },
+  { id: "direct", label: "Download", method: "Direct Download Method" },
+  { id: "terminal", label: "Terminal", method: "Terminal Method" },
+  { id: "agent", label: "AI agent", method: "AI Agent Method" },
 ] as const;
 type TabId = (typeof tabs)[number]["id"];
 
@@ -155,8 +154,7 @@ export function CompanionInstallTabs() {
               className={`ci-tab${tab === t.id ? " is-active" : ""}`}
               onClick={() => setTab(t.id)}
             >
-              <span className="ci-marble" aria-hidden="true"><t.icon size={19} /></span>
-              <span className="ci-tab-label">{t.label}</span>
+              {t.label}
             </button>
           ))}
         </div>

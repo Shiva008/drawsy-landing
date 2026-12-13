@@ -57,7 +57,7 @@ export const pricingPlans: PricingPlan[] = [
     featured: true,
     cta: "Start Pro",
     ctaHref: (period) => checkoutHref("pro", period),
-    ctaVariant: "primary",
+    ctaVariant: "outline",
     features: [
       "Everything in Free",
       { previous: "5 GB", label: "10 GB cloud media storage" },

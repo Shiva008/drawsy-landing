@@ -54,8 +54,6 @@ export const companionDownload = {
   choosePlatformHint: "Select Windows, macOS, or Linux to see install options.",
   cliOptionalSummary:
     "Optional: Node CLI for a windowless service (Node 22+)",
-  cliOptionalDescription:
-    "For a background service on your computer, use Node.js 22+ and an existing package manager. Choose either the desktop app or the CLI. They share the same local connection.",
   agentPromptEyebrow: "AI agent",
   agentPromptHeading: "Copy a setup prompt",
   agentPromptLead:

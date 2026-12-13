@@ -1,9 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronDown } from "lucide-react";
 import { companionDownload } from "@/lib/companion/content";
-import { companionOsLabels, type InstallOs } from "@/lib/companion/downloads";
+import type { InstallOs } from "@/lib/companion/downloads";
 import { useCompanionOsSelection } from "@/lib/companion/CompanionOsProvider";
 import { CompanionTerminalBlock } from "@/components/companion/CompanionTerminalBlock";
 
@@ -47,17 +46,11 @@ export function CompanionNodeCliOptional() {
   }
 
   return (
-    <details className="landing-companion-cli-optional">
-      <summary className="landing-companion-cli-optional-summary">
-        <span>{companionDownload.cliOptionalSummary}</span>
-        <span className="landing-companion-cli-optional-chevron" aria-hidden>
-          <ChevronDown size={20} strokeWidth={2.5} />
-        </span>
-      </summary>
+    <div className="landing-companion-cli-optional">
+      <h4 className="landing-companion-cli-optional-summary">
+        {companionDownload.cliOptionalSummary}
+      </h4>
       <div className="landing-companion-cli-optional-body">
-        <p className="landing-companion-surface-desc">
-          {companionDownload.cliOptionalDescription}
-        </p>
         {needsPlatformPick ? (
           <p className="landing-companion-setup-hint">
             {companionDownload.choosePlatformHint}
@@ -96,12 +89,6 @@ export function CompanionNodeCliOptional() {
                 onCopy={(key, value) => void copy(key, value)}
               />
             ) : null}
-            {selectedOs ? (
-              <p className="landing-companion-cli-os-note">
-                On {companionOsLabels[selectedOs]}, check the service with{" "}
-                <code>{selectedOs === "windows" ? "drawsy-companion.cmd" : "drawsy-companion"} status</code>.
-              </p>
-            ) : null}
           </>
         )}
       </div>
@@ -112,6 +99,6 @@ export function CompanionNodeCliOptional() {
             ? "Could not copy command"
             : ""}
       </p>
-    </details>
+    </div>
   );
 }
