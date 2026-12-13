@@ -6,7 +6,7 @@ import { companionHelp } from "@/lib/companion/content";
 
 /**
  * "New Here? Check this before you install" (Figma Frame 162 / 64 / 178 / 179):
- * the mascot in a soft frame with a Summary card overlapping its top-left and a Benefits card
+ * the mascot with a Summary card overlapping its top-left and a Benefits card
  * overlapping its bottom-right, then the FAQ list.
  */
 export function CompanionHelpSection() {
@@ -45,6 +45,25 @@ export function CompanionHelpSection() {
 
         <div ref={stageRef} className={`nh-stage${popped ? " is-popped" : ""}`}>
           <div className="nh-art">
+            {/* Trace the original 1024px square, including the full tabletop. */}
+            <svg width="0" height="0" aria-hidden="true" style={{ position: "absolute" }}>
+              <defs>
+                <clipPath id="companion-desk" clipPathUnits="objectBoundingBox">
+                  <path transform="scale(0.0009765625)" d="
+                    M0 850 L50 844
+                    C10 643 69 468 167 342
+                    Q166 301 198 263 Q211 228 263 184
+                    C313 25 514 -13 563 182
+                    Q579 185 586 207 Q605 209 619 223
+                    C675 161 756 227 749 296
+                    C748 342 708 387 660 384
+                    C696 466 679 562 649 630
+                    L663 641 L687 562 Q691 548 704 546
+                    L1024 527 L1024 566 L968 765 L1024 759
+                    V1024 H0 Z" />
+                </clipPath>
+              </defs>
+            </svg>
             <Image
               src="/companion/companion-teddy.webp"
               alt="Drawsy mascot in a knit hat, typing on a laptop"
