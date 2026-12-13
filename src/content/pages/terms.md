@@ -58,7 +58,7 @@ As between you and Doable Works, you own the output generated from your inputs, 
 
 ## Paid plans, billing, and cancellation
 
-The Free plan is free. The [Pricing page](/pricing) shows current monthly and yearly prices for Drawsy AI Pro and Drawsy AI Pro 2 in USD. Checkout shows the total in your billing currency before payment. Applicable taxes may apply under Indian tax law.
+The Free plan is free. The [Pricing page](/pricing) shows current monthly and yearly prices for Drawsy AI Pro and Drawsy AI Pro Cloud in USD. Checkout shows the total in your billing currency before payment. Applicable taxes may apply under Indian tax law.
 
 When you subscribe, you authorize Razorpay to charge the amount shown at checkout for the selected monthly or yearly billing period. Your subscription renews at that interval until cancelled or ended. Previous one-time payments keep their original end date. They convert to recurring billing only if you set up a subscription.
 

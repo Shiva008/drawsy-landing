@@ -1,5 +1,6 @@
 "use client";
 
+import { NavArrow } from "@/components/NavArrow";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState, type FormEvent } from "react";
@@ -76,7 +77,7 @@ function ResetPasswordFormInner() {
       <div className="auth-form">
         <p role="status">{authMessages.resetSuccess}</p>
         <Link className="btn-drawsy-cta" href={loginWithEmailHref(email, authConfig.routes.login, { returnTo })}>
-          Back to Login
+          <NavArrow direction="back" /> Back to Login
         </Link>
       </div>
     );

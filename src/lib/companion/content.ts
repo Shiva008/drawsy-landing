@@ -50,8 +50,6 @@ export const companionDownload = {
     "One copy-paste command — if you are comfortable in PowerShell or Terminal.",
   terminalSkipHint:
     "Skip this if you used the Store or download button above.",
-  windowsDirectHint:
-    "Direct EXE is unsigned — Windows SmartScreen may warn. Microsoft Store is recommended for most people.",
   otherPlatformPrompt: "Not on this system?",
   choosePlatformHint: "Select Windows, macOS, or Linux to see install options.",
   cliOptionalSummary:
@@ -62,8 +60,6 @@ export const companionDownload = {
   agentPromptHeading: "Copy a setup prompt",
   agentPromptLead:
     "Paste the prompt into an agent that can run terminal commands on this computer. It will install Companion and verify the setup.",
-  agentPromptCompat:
-    "Needs an agent that can run terminal commands locally (not a remote or CI machine).",
   agentPromptBarLabel: "System prompt",
   agentPromptCopy: "Copy prompt",
   agentPromptCopied: "Copied",

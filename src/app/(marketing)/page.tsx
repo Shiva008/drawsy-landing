@@ -19,7 +19,6 @@ import { AloneSection } from "@/components/marketing/AloneSection";
 import { PlansSection } from "@/components/marketing/PlansSection";
 import { CtaSection } from "@/components/marketing/CtaSection";
 import { FooterSection } from "@/components/marketing/FooterSection";
-import { SmoothScroll } from "@/components/motion/SmoothScroll";
 
 const preview = {
   title: seoConfig.defaultTitle,
@@ -56,7 +55,6 @@ export default function MarketingHomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
       />
-      <SmoothScroll />
       <main className="landing-page">
       <LandingNav />
 

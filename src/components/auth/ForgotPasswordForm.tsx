@@ -1,5 +1,6 @@
 "use client";
 
+import { NavArrow } from "@/components/NavArrow";
 import { FormEvent, useState } from "react";
 import Link from "next/link";
 import { authConfig } from "@/config/auth";
@@ -75,7 +76,7 @@ export function ForgotPasswordForm({
         </p>
         <div className="auth-cta-wrap" style={{ display: "grid", gap: 12 }}>
           <Link href={loginHref} className="btn-drawsy-cta">
-            Back to Login
+            <NavArrow direction="back" /> Back to Login
           </Link>
           <button
             type="button"

@@ -43,7 +43,7 @@ export default function Preview() {
           setClicked(false);
         }}>
           <option value="pro">Pro</option>
-          <option value="pro2">Pro 2</option>
+          <option value="pro2">Pro Cloud</option>
         </select>
         <small role="status">{clicked ? "Canvas redirect paused for preview" : "Preview only · No payment made"}</small>
       </aside>

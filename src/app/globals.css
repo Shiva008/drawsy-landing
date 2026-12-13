@@ -418,10 +418,9 @@ html.is-site-intro .site-intro {
 
 .auth-nav-logo-mark {
   display: block;
-  width: 44px;
+  width: 28px;
   height: 28px;
   flex: none;
-  border-radius: 24px;
   object-fit: contain;
 }
 
@@ -1478,7 +1477,8 @@ html.is-site-intro .site-intro {
 .landing-hero-artboard {
   position: absolute;
   top: 0;
-  left: 0;
+  /* Center the scaled board even when its minimum scale exceeds the viewport. */
+  left: calc((100% - var(--hero-board-w) * var(--hero-fit)) / 2);
   width: var(--hero-board-w);
   height: var(--hero-board-h);
   transform: scale(var(--hero-fit));
@@ -2114,7 +2114,7 @@ html:has(.hero-diagram-preview[open]) {
 .landing-hero-actions {
   position: absolute;
   z-index: 3;
-  left: calc(50% - 416px / 2);
+  inset-inline: 0;
   top: 588px;
   display: flex;
   flex-direction: row;
@@ -2123,17 +2123,17 @@ html:has(.hero-diagram-preview[open]) {
   justify-content: center;
   gap: 24px;
   box-sizing: border-box;
-  width: 416px;
+  width: max-content;
   min-height: 51px;
-  margin: 0;
+  margin: 0 auto;
   padding: 0;
+  white-space: nowrap;
 }
 
 .landing-hero .landing-hero-actions .landing-btn-primary {
   flex: none;
-  width: 210px;
-  min-width: 210px;
-  max-width: 210px;
+  width: max-content;
+  min-width: 230px;
   height: 51px;
   padding: 12px 24px;
   border: none;
@@ -2147,9 +2147,8 @@ html:has(.hero-diagram-preview[open]) {
 
 .landing-hero .landing-hero-actions .landing-btn-secondary {
   flex: none;
-  width: 182px;
+  width: max-content;
   min-width: 182px;
-  max-width: 182px;
   height: 51px;
   padding: 12px 24px;
   border-radius: 24px;
@@ -7023,13 +7022,6 @@ h2.landing-connectors-eyebrow {
 }
 
 
-.plans-currency {
-  margin-top: calc(-1 * clamp(22px, 3.33cqi, 48px));
-  color: #65594f;
-  font: 500 15px/1.5 var(--font-body);
-  text-align: center;
-}
-
 .landing-plans-cta.is-primary {
   border: 0;
   color: #fff;
@@ -8404,13 +8396,6 @@ h2.landing-connectors-eyebrow {
   text-decoration: underline;
 }
 
-.landing-companion-install-more {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(1rem, 2.5vw, 1.35rem);
-  margin-top: clamp(1rem, 2.5vw, 1.35rem);
-}
-
 .landing-companion-surface-card--agent {
   border-color: var(--border-accent);
   background: var(--surface-subtle);
@@ -8469,9 +8454,12 @@ h2.landing-connectors-eyebrow {
   overflow: hidden;
 }
 
-.ci-inner .landing-companion-cli-optional {
+.ci-copy .landing-companion-cli-optional {
+  width: 100%;
+  max-width: 560px;
   margin-top: clamp(16px, 2vw, 28px);
 }
+.ci-copy .landing-companion-cli-optional .landing-companion-terminal { margin-top: 0; }
 .ci-inner .landing-companion-cli-optional .landing-companion-terminal-code {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -8485,12 +8473,12 @@ h2.landing-connectors-eyebrow {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  padding: 0.95rem 1.15rem;
+  gap: 12px;
+  padding: 12px 14px 12px 18px;
   font-family: var(--font-body);
   font-weight: 600;
   font-size: 0.92rem;
-  color: color-mix(in srgb, var(--foreground) 72%, transparent);
+  color: #392b24;
   cursor: pointer;
   list-style: none;
 }
@@ -8499,13 +8487,31 @@ h2.landing-connectors-eyebrow {
   display: none;
 }
 
+.landing-companion-cli-optional-summary:focus-visible {
+  outline: 2px solid #9d3900;
+  outline-offset: -3px;
+  border-radius: calc(19px * var(--corner-scale));
+  corner-shape: squircle;
+}
 .landing-companion-cli-optional-chevron {
-  flex-shrink: 0;
-  color: color-mix(in srgb, var(--foreground) 40%, transparent);
-  transition: transform 0.15s ease;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  color: white;
+  background: var(--ci-gloss);
+  box-shadow: var(--ci-marble-shadow);
+}
+.landing-companion-cli-optional-chevron svg {
+  filter: drop-shadow(0 1px 1px #96300080);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .landing-companion-cli-optional-chevron svg { transition: transform 180ms ease-out; }
 }
 
-.landing-companion-cli-optional[open] .landing-companion-cli-optional-chevron {
+.landing-companion-cli-optional[open] .landing-companion-cli-optional-chevron svg {
   transform: rotate(-180deg);
 }
 
@@ -10055,6 +10061,7 @@ h2.landing-connectors-eyebrow {
   }
 
   .landing-hero-artboard {
+    left: auto;
     padding: calc(92px + var(--hero-gallery-row) + 32px) 0 calc(var(--hero-gallery-row) + 72px);
   }
 
@@ -10153,9 +10160,10 @@ h2.landing-connectors-eyebrow {
   .landing-hero-actions {
     position: relative;
     top: auto;
-    left: auto;
+    inset-inline: auto;
     transform: none;
-    width: min(452px, 100%);
+    width: fit-content;
+    max-width: 100%;
     height: auto;
     margin: 24px auto 0;
     padding-inline: 16px;
@@ -10166,12 +10174,19 @@ h2.landing-connectors-eyebrow {
 
 }
 
-@media (max-width: 460px) {
+@media (max-width: 480px) {
+  .landing-hero-actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+  }
+
   .landing-hero .landing-hero-actions .landing-btn-primary,
   .landing-hero .landing-hero-actions .landing-btn-secondary {
     width: min(100%, 246px);
     min-width: 0;
     max-width: none;
+    padding-inline: 12px;
   }
 }
 
@@ -10234,7 +10249,6 @@ h2.landing-connectors-eyebrow {
   .pricing-page .landing-plans-name { font-size: min(1.67vw, 32px); }
   .pricing-page .landing-plans-price { font-size: clamp(38px, 2.65vw, 50px); }
   .pricing-page .landing-plans-panel { min-height: min(18.5vw, 350px); }
-  .pricing-page .pricing-trust-desc { font-size: clamp(14px, 1vw, 18px); }
 }
 @media (max-width: 640px) {
   .pricing-page .landing-plans-cloud-left { top: -18px; }
@@ -10254,15 +10268,23 @@ h2.landing-connectors-eyebrow {
 }
 .pricing-trust {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 32px 20px;
-  padding: clamp(28px, 3.4vw, 48px) 0;
-  border-block: 1px solid #ff660050;
+  grid-template-columns: repeat(4, max-content);
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: clamp(18px, 2vw, 30px);
+  border-block: 1px solid #ff660035;
 }
-.pricing-trust-item { display: flex; align-items: center; gap: 14px; }
-.pricing-trust-item svg { flex: none; }
+.pricing-trust-item { display: flex; align-items: center; gap: 10px; }
+.pricing-trust-item svg {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  padding: 8px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #fff2e4, #ffe0c7);
+  color: #c94a04;
+}
 .pricing-trust-title { font-size: 16px; font-weight: 700; }
-.pricing-trust-desc { margin-top: 5px; font-size: 14px; color: var(--muted); }
 .pricing-compare {
   container: comparison / inline-size;
   margin-block: clamp(56px, 6vw, 92px) clamp(72px, 8vw, 120px);
@@ -10306,7 +10328,8 @@ h2.landing-connectors-eyebrow {
   width: min(342px, 100%);
 }
 @media (max-width: 1050px) {
-  .pricing-trust { grid-template-columns: repeat(2, 1fr); }
+  .pricing-trust { grid-template-columns: repeat(2, 1fr); justify-items: center; }
+  .pricing-trust-item { width: 210px; }
 }
 @media (max-width: 810px) {
   .pricing-table { min-width: 640px; }
@@ -10317,8 +10340,9 @@ h2.landing-connectors-eyebrow {
   .pricing-table-wrap { margin-top: 8px; }
 }
 @media (max-width: 560px) {
-  .pricing-trust { grid-template-columns: 1fr; gap: 24px; }
-  .pricing-trust-item { gap: 18px; }
+  .pricing-trust { gap: 16px 6px; }
+  .pricing-trust-item { width: auto; flex-direction: column; gap: 6px; text-align: center; }
+  .pricing-trust-title { font-size: clamp(13px, 3.6vw, 15px); }
   .pricing-table th:first-child { width: 124px; }
 }
 
@@ -10394,11 +10418,13 @@ h2.landing-connectors-eyebrow {
   .ci-inner, .landing-cta-inner, .landing-plans-frame {
     zoom: clamp(.9, 100vw / 2133px, 1.55);
   }
-  .ci-curve { height: clamp(640px, 33.33vw, 1100px); }
 }
 
 /* ---------- Companion: "3 ways to Install" (Figma Desktop-43, 1440 frame) ---------- */
 .ci-section {
+  --ci-orange: #ff7c25;
+  --ci-gloss: radial-gradient(ellipse at 39% 9%, #ffdbaf, #ff974e 19%, #ff6919 47%, #e74700 81%, #ff9c56);
+  --ci-marble-shadow: inset 0 1px 2px white, inset 0 -2px 3px #bf430680, 0 4px 8px #fe690f47;
   position: relative;
   overflow-x: clip;
   padding: clamp(48px, 7vw, 96px) 0 clamp(56px, 7vw, 96px);
@@ -10409,7 +10435,7 @@ h2.landing-connectors-eyebrow {
   left: -58px;
   top: 70px;
   width: calc(100% + 116px);
-  height: 640px;
+  height: clamp(640px, 33.33vw, 1100px);
   transform: scaleX(-1);
   z-index: 0;
   pointer-events: none;
@@ -10418,7 +10444,7 @@ h2.landing-connectors-eyebrow {
 .ci-curve-compact { display: none; }
 .ci-curve path {
   fill: none;
-  stroke: #ff7c25;
+  stroke: var(--ci-orange);
   stroke-width: 50px;
   stroke-linecap: round;
 }
@@ -10457,72 +10483,102 @@ h2.landing-connectors-eyebrow {
   line-height: 1.4;
   color: rgba(22, 22, 22, 0.6);
 }
-.ci-os {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 10px;
-  font-family: var(--font-body);
-  font-size: 0.85rem;
-  font-weight: 500;
-  color: rgba(22, 22, 22, 0.55);
-}
-.ci-os-btn {
-  padding: 0;
-  border: 0;
-  background: none;
-  font: inherit;
-  font-weight: 700;
-  color: rgba(22, 22, 22, 0.6);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
-}
-.ci-os-btn.is-active {
-  color: #ff6600;
-  text-decoration: none;
-}
-.ci-tabs {
-  --inset: 7px;
+.ci-os, .ci-tabs {
   position: relative;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  width: min(100%, 540px);
-  margin-top: 32px;
   padding: var(--inset);
-  background: #fff;
-  border: 1px solid rgba(255, 102, 0, 0.2);
-  border-radius: 32px;
+  border-radius: 999px;
 }
-.ci-tabs::before {
+.ci-os {
+  --inset: 3px;
+  width: min(100%, 355px);
+  margin-top: 6px;
+  background: #f4e9df;
+  box-shadow: inset 0 1px 3px #8742120a;
+}
+.ci-tabs {
+  --inset: 5px;
+  --marble: 34px;
+  --label: 80px;
+  width: min(100%, 634px);
+  margin-top: 24px;
+  background: linear-gradient(115deg, #fffaf5, #ffe7d1 50%, #fff4e9);
+  box-shadow: inset 0 2px 5px #c3682d26, 0 1px white, 0 0 0 1px #f3d6bf;
+}
+.ci-os::before, .ci-tabs::before {
   content: "";
   position: absolute;
   inset: var(--inset) auto var(--inset) var(--inset);
   width: calc((100% - 2 * var(--inset)) / 3);
   transform: translateX(calc(var(--tab-index) * 100%));
-  border: 2px solid #ff6600;
-  border-radius: 24px;
-  background: #fff8f2;
+  border-radius: inherit;
+  background: white;
+  box-shadow: 0 2px 5px #763b1720, 0 1px 1px #763b171a;
   pointer-events: none;
 }
-.ci-tab {
+.ci-os:not(:has(.is-active))::before { visibility: hidden; }
+.ci-tabs::before {
+  background: linear-gradient(170deg, white 35%, #fff8ef 80%, white);
+  box-shadow: inset 0 0 0 2px #ffffffe8, 0 1px 2px #80350f25, 0 6px 13px #9b491320;
+}
+.ci-os-btn, .ci-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+.ci-os-btn, .ci-tab {
   position: relative;
-  padding: 12px 4px;
-  border: 2px solid transparent;
-  border-radius: 24px;
-  background: none;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
   font-family: var(--font-body);
-  font-weight: 700;
-  font-size: 16px;
-  line-height: 23px;
-  color: rgba(22, 22, 22, 0.6);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.25;
+  color: #645950;
   cursor: pointer;
 }
-.ci-tab:hover {
-  color: #161616;
+.ci-os-btn img { width: 18px; height: 18px; object-fit: contain; flex: none; }
+.ci-tab {
+  min-height: 54px;
+  font-size: 16px;
+  font-weight: 700;
 }
-.ci-tab.is-active {
-  color: #161616;
+:is(.ci-os-btn, .ci-tab):is(:hover, .is-active) { color: #21150c; }
+.ci-tab-label {
+  width: var(--label);
+  text-align: left;
+}
+.ci-marble {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--marble);
+  height: var(--marble);
+  border-radius: 50%;
+}
+.ci-tab.is-active .ci-marble { color: white; }
+.ci-marble::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  transform: scale(0);
+  opacity: 0;
+  background: var(--ci-gloss);
+  box-shadow: var(--ci-marble-shadow);
+}
+.ci-tab.is-active .ci-marble::before {
+  transform: scale(1);
+  opacity: 1;
 }
 .ci-tab:focus-visible {
   outline: 2px solid #422716;
@@ -10542,7 +10598,9 @@ h2.landing-connectors-eyebrow {
   margin-top: 62px;
   box-sizing: border-box;
   background: #fff;
-  border: 1px solid rgba(22, 22, 22, 0.2);
+  /* Keep the outline behind the panel, even when page zoom rounds borders. */
+  box-shadow: inset 0 0 0 1px rgba(22, 22, 22, 0.2);
+  padding: 1px;
   border-radius: calc(24px * var(--corner-scale));
   corner-shape: squircle;
 }
@@ -10644,15 +10702,17 @@ h2.landing-connectors-eyebrow {
   width: 48px;
   background: #ff6600;
 }
-/* Frame 64: orange panel with the inner white glow; screenshot bleeds off it. */
+/* Paint the rim on the panel itself so the corners share one contour. */
 .ci-panel {
   position: relative;
   overflow: hidden;
   margin: -1px -1px -1px 0;
   border-radius: calc(24px * var(--corner-scale));
   corner-shape: squircle;
-  background: #ff7c25;
-  box-shadow: inset 0 0 10px 8px rgba(255, 255, 255, 0.8);
+  background: var(--ci-orange);
+  box-shadow:
+    inset 0 0 3px 2px #ffe1bc9c,
+    inset 0 0 10px 5px #fff1dd82;
 }
 .ci-shot {
   position: absolute;
@@ -10669,8 +10729,20 @@ h2.landing-connectors-eyebrow {
    between the heading, tabs and preview without missing the next cue. */
 @media (prefers-reduced-motion: no-preference) {
   .ci-section { --ci-ease: cubic-bezier(.2, .78, .25, 1); }
-  .ci-tabs::before { transition: transform 300ms var(--ci-ease); }
-  .ci-tab { transition: color 160ms ease; }
+  .ci-tabs { --slide-time: 250ms; }
+  .ci-os::before, .ci-tabs::before {
+    transition: transform var(--slide-time, 300ms) cubic-bezier(.22, .76, .25, 1);
+  }
+  .ci-tab, .ci-os-btn { transition: color 160ms ease; }
+  .ci-marble { transition: color 70ms ease; }
+  /* Only the incoming bubble waits for the slide. A new selection
+     cancels the pending pop without a JS timer. */
+  .ci-marble::before { transition: transform 90ms ease-in, opacity 70ms ease; }
+  .ci-tab.is-active .ci-marble::before {
+    transition: transform 220ms cubic-bezier(.22, 1.55, .45, 1) var(--slide-time),
+                opacity 80ms ease var(--slide-time);
+  }
+  .ci-tab.is-active .ci-marble { transition: color 80ms ease var(--slide-time); }
   .ci-heading-os {
     display: inline-block;
     animation: companion-arrive 300ms var(--ci-ease);
@@ -10716,7 +10788,7 @@ h2.landing-connectors-eyebrow {
   .ci-sub { max-width: 34rem; }
 }
 @media (forced-colors: active) {
-  .ci-tab.is-active { border-color: Highlight; }
+  :is(.ci-tab, .ci-os-btn).is-active { outline: 2px solid Highlight; }
 }
 @media (max-width: 960px) {
   .ci-card {
@@ -10755,20 +10827,25 @@ h2.landing-connectors-eyebrow {
   }
   .ci-curve-compact path { stroke-width: 14px; }
 }
+@media (max-width: 460px) {
+  /* Keep the selectors stationary when switching to a shorter OS name. */
+  .ci-heading-os { display: block; }
+}
 @media (max-width: 560px) {
-  .ci-tabs {
-    --inset: 4px;
-    border-radius: 22px;
-  }
-  .ci-tabs::before { border-radius: 18px; }
+  .ci-tabs { --inset: 4px; --marble: 30px; }
   .ci-tab {
-    min-height: 52px;
-    padding: 6px 2px;
-    font-size: 14px;
-    line-height: 1.25;
-    border-radius: 18px;
-    text-wrap: balance;
+    flex-direction: column;
+    gap: 3px;
+    min-height: 72px;
+    font-size: clamp(12px, 3.4vw, 13px);
   }
+  .ci-tab-label {
+    width: auto;
+    height: 1.25em;
+    text-align: center;
+  }
+  .ci-os-btn { gap: 4px; font-size: clamp(12px, 3.4vw, 13px); }
+  .ci-os-btn img { width: 16px; height: 16px; }
   .ci-btn {
     width: 100%;
   }
@@ -11632,8 +11709,7 @@ h2.landing-connectors-eyebrow {
 /* Companion interaction and small-screen spacing */
 .landing-companion-sakura #sakura-rig .badge { touch-action: pan-y pinch-zoom; }
 .ci-content { width: 100%; min-width: 0; }
-.ci-os-btn, .ci-copy .landing-companion-copy { min-height: 44px; }
-.ci-os-btn { padding-inline: 8px; }
+.ci-copy .landing-companion-copy { min-height: 44px; }
 .ci-copy .landing-companion-terminal-code {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -11667,23 +11743,10 @@ h2.landing-connectors-eyebrow {
 @media (max-width: 1100px) {
   .ci-tabs { margin-top: 20px; }
   .ci-card { margin-top: 24px; }
-  .ci-os { gap: 4px; }
-  .ci-os-btn {
-    min-width: 72px;
-    padding-inline: 12px;
-    border-radius: calc(16px * var(--corner-scale));
-    corner-shape: squircle;
-    text-decoration: none;
-    background: #fff;
-    border: 1px solid #ff660030;
-  }
-  .ci-os-btn.is-active { background: #ffe6d4; color: #923800; border-color: #ff8737; }
   .ci-copy .landing-companion-terminal { margin-top: 22px; }
   .nh-card-text, .nh-card-list { font-size: 16px; }
 }
 @media (max-width: 600px) {
-  .ci-os > span { width: 100%; margin-bottom: 4px; }
-  .ci-os-btn { flex: 1; }
   .ci-heading, .cs-title { font-size: clamp(26px, 7vw, 32px); line-height: 1.22; }
   .ci-copy { padding: 24px 16px 52px; }
   .ci-method { font-size: 17px; color: #b34700; }

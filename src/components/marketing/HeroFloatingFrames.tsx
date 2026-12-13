@@ -2,10 +2,17 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import pepro from "./hero-thumbs/pepro.webp";
+import orders from "./hero-thumbs/order-visibility.webp";
+import sketch from "./hero-thumbs/drawsy_sketch.webp";
+import workflow from "./hero-thumbs/watchit_all_together.webp";
+import edited from "./hero-thumbs/make_it_yours.webp";
+import shared from "./hero-thumbs/colaboration.webp";
 
 const DIAGRAMS = {
   g9: {
     title: "Pepro",
+    thumb: pepro,
     label: "Pepro sequence diagram",
     src: "/assets/pepro.svg",
     width: 1585, height: 1115,
@@ -13,6 +20,7 @@ const DIAGRAMS = {
   },
   g11: {
     title: "Order Visibility",
+    thumb: orders,
     label: "Order visibility workflow",
     src: "/assets/order-visibility.svg",
     width: 1363, height: 1827,
@@ -23,11 +31,11 @@ const DIAGRAMS = {
 /** Figma hero viewfinders with interactive depth-of-field focus pull. */
 const SHOTS = [
   { id: "g9", className: "is-g9", ...DIAGRAMS.g9 },
-  { id: "g12", className: "is-g12", label: "Canvas sketch", src: "/drawsy_sketch.png" },
-  { id: "g7", className: "is-g7", label: "Generated workflow", src: "/watchit_all_together.png" },
+  { id: "g12", className: "is-g12", label: "Canvas sketch", thumb: sketch, src: "/drawsy_sketch.png" },
+  { id: "g7", className: "is-g7", label: "Generated workflow", thumb: workflow, src: "/watchit_all_together.png" },
   { id: "g11", className: "is-g11", ...DIAGRAMS.g11 },
-  { id: "g13", className: "is-g13", label: "Edited diagram", src: "/make_it_yours.png" },
-  { id: "g8", className: "is-g8", label: "Shared canvas", src: "/colaboration.png" },
+  { id: "g13", className: "is-g13", label: "Edited diagram", thumb: edited, src: "/make_it_yours.png" },
+  { id: "g8", className: "is-g8", label: "Shared canvas", thumb: shared, src: "/colaboration.png" },
 ] as const;
 
 type ShotId = (typeof SHOTS)[number]["id"];
@@ -41,12 +49,15 @@ export function HeroFloatingFrames() {
     if (diagram) preview.current?.showModal();
   }, [diagram]);
   const [focusedShot, setFocusedShot] = useState<ShotId | null>(null);
+  const [failedThumbs, setFailedThumbs] = useState<Partial<Record<ShotId, boolean>>>({});
   const [interactive, setInteractive] = useState(false);
 
   useEffect(() => {
     if (interactive) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const delay = reduce ? 0 : 1400;
+    // Only stagger the frames on a fresh home load. On internal navigation
+    // the intro is absent and the frames can be visible immediately.
+    const delay = reduce || !document.querySelector(".site-intro[data-pending]") ? 0 : 1400;
     const id = window.setTimeout(() => setInteractive(true), delay);
     return () => window.clearTimeout(id);
   }, [interactive]);
@@ -138,14 +149,29 @@ export function HeroFloatingFrames() {
             }}
           >
             <span className="landing-hero-shot-photo" aria-hidden="true">
-              <Image
-                src={shot.src}
-                alt={shot.label}
-                fill
-                loading={shot.id === "g9" ? "eager" : "lazy"}
-                fetchPriority={shot.id === "g9" ? "high" : "auto"}
-                sizes={shot.id === "g12" || shot.id === "g13" ? "(max-width: 1099px) min(30vw, 210px), 136px" : "(max-width: 1099px) min(30vw, 210px), 256px"}
-              />
+              {!failedThumbs[shot.id] && (
+                <Image
+                  src={shot.thumb}
+                  alt={shot.label}
+                  fill
+                  unoptimized
+                  loading="eager"
+                  placeholder="blur"
+                  onError={() => setFailedThumbs(prev => ({ ...prev, [shot.id]: true }))}
+                />
+              )}
+              {/* Keep the thumbnail painted until the requested detail is ready. */}
+              {(isFocused || failedThumbs[shot.id]) && (
+                <Image
+                  src={shot.src}
+                  alt=""
+                  fill
+                  loading="eager"
+                  quality={90}
+                  sizes={shot.id === "g12" || shot.id === "g13" ? "340px" : "480px"}
+                  onError={event => { event.currentTarget.hidden = true; }}
+                />
+              )}
             </span>
             {EDGES.map((edge) => (
               <span
@@ -178,7 +204,15 @@ export function HeroFloatingFrames() {
         </div>
         <div className="hero-diagram-paper">
           {diagram && (
-            <Image src={diagram.src} width={diagram.width} height={diagram.height} unoptimized alt={diagram.alt} />
+            <Image
+              src={diagram.src}
+              width={diagram.width}
+              height={diagram.height}
+              unoptimized
+              loading="eager"
+              alt={diagram.alt}
+              style={{ background: `center / contain no-repeat url("${diagram.thumb.src}")` }}
+            />
           )}
         </div>
       </dialog>

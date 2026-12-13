@@ -1,6 +1,7 @@
 "use client";
 
 import Lenis from "lenis";
+import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { createIntroScrollGate } from "./introScrollGate";
 
@@ -12,13 +13,17 @@ export function getSmoothScroller() {
 
 /** Shared smooth scrolling with a deliberate entrance to the reading section. */
 export function SmoothScroll() {
+  const pathname = usePathname();
+
+  // Reset inertia and the homepage gate when the shared layout changes routes.
   useEffect(() => {
     const coarsePointer = window.matchMedia("(pointer: coarse)").matches;
     const gate = createIntroScrollGate();
-    const intro = document.querySelector<HTMLElement>(".landing-audience-intro-section");
+    let intro: HTMLElement | null = null;
     const lenis = new Lenis({
       autoRaf: true,
       autoResize: true,
+      allowNestedScroll: true,
       smoothWheel: true,
       syncTouch: false,
       duration: coarsePointer ? 1.1 : 1.7,
@@ -37,6 +42,10 @@ export function SmoothScroll() {
         if (target instanceof Element && target.closest(
           '[data-lenis-prevent], textarea, select, input, [contenteditable="true"]',
         )) return true;
+        if (pathname !== "/") return true;
+        if (!intro?.isConnected) {
+          intro = document.querySelector<HTMLElement>(".landing-audience-intro-section");
+        }
         const time = performance.now();
         const scene = intro?.querySelector<HTMLElement>(".landing-audience-intro-scene");
         const pinTop = parseFloat(intro?.style.getPropertyValue("--intro-pin-top") ?? "");
@@ -70,7 +79,7 @@ export function SmoothScroll() {
       if (scroller === lenis) scroller = null;
       lenis.destroy();
     };
-  }, []);
+  }, [pathname]);
 
   return null;
 }

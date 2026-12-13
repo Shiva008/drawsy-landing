@@ -1,3 +1,4 @@
+import { NavArrow } from "@/components/NavArrow";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -52,12 +53,12 @@ export default async function Article({ params }: Props) {
   const toc = post.sections.map((section, i) => ({ ...section, id: section.id ?? "section-" + (i + 1) }));
   return <article className="reading">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g,"\\u003c") }} />
-    <Link href="/blog" className="kicker">← Blog</Link> · {post.category}
+    <Link href="/blog" className="kicker"><NavArrow direction="back" /> Blog</Link> · {post.category}
     <h1>{post.title}</h1>
     <p className="byline"><Link href={authorPath}>{author.name}</Link> · <time dateTime={post.publishedAt}>
       {new Date(post.publishedAt).toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" })}</time> · {post.readingTimeMinutes} min read</p>
     {post.reviewedBy && <p>Reviewed by {post.reviewedBy}</p>}
-    <Image className="lead-art" priority src={post.hero} alt={post.heroAlt} width={1280} height={720} sizes="(max-width: 850px) 92vw, 780px" />
+    <Image className="lead-art" loading="eager" src={post.hero} alt={post.heroAlt} width={1200} height={630} sizes="(max-width: 850px) 92vw, 780px" />
     <div className="prose">
       <blockquote><Markdown>{post.tldr ?? post.description}</Markdown></blockquote>
       <details><summary>In this article</summary><ol>{toc.filter(item => item.level !== 3).map(item =>
@@ -80,12 +81,12 @@ export default async function Article({ params }: Props) {
       {!!post.faqs?.length && <h2 id="faq">Frequently asked questions</h2>}
       {post.faqs?.map(item => <details key={item.question}><summary>{item.question}</summary><Markdown>{item.answer}</Markdown></details>)}
       {post.cta && <aside><h2>{post.cta.title}</h2><p>{post.cta.description}</p>
-        <a href={post.cta.primaryHref}>{post.cta.primaryLabel} →</a>
+        <a href={post.cta.primaryHref}>{post.cta.primaryLabel} <NavArrow inline /></a>
         {post.cta.secondaryHref && <a href={post.cta.secondaryHref}>{post.cta.secondaryLabel}</a>}</aside>}
       {!!post.relatedPages?.length && <h2>Explore further</h2>}
       {post.relatedPages?.map(page => <p key={page.href}><Link href={page.href}>{page.title}</Link> · {page.description}</p>)}
       <h2>More from Drawsy AI</h2>
-      {getRelatedPosts(post.slug).map(item => <p key={item.slug}><Link href={"/blog/" + item.slug}>{item.title} →</Link></p>)}
+      {getRelatedPosts(post.slug).map(item => <p key={item.slug}><Link href={"/blog/" + item.slug}>{item.title} <NavArrow inline /></Link></p>)}
     </div>
   </article>;
 }

@@ -44,6 +44,11 @@ for (const path of paths) {
   const md = (path === "/" ? "/index" : path) + ".md";
   assert.ok(llms.includes(md), md);
   assert.match(await read(md), /^# /, path);
+  if (path === "/blog") {
+    const archive = html.split('id="archive"')[1]?.split("</section>")[0];
+    for (const post of posts) assert.ok(archive?.includes('href="' + post + '"'), post);
+    assert.equal((archive.match(/<img [^>]*alt="[^"]+"/g) || []).length, posts.length);
+  }
   if (posts.includes(path)) {
     assert.ok(rss.includes(canonical), path);
     assert.ok(html.includes("BlogPosting"), path);

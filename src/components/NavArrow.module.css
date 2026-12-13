@@ -1,0 +1,12 @@
+.arrow {
+  display: inline-block;
+  vertical-align: middle;
+  flex: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .arrow { transition: transform .2s ease; }
+  .arrow[data-direction="back"] { --travel: -3px; }
+  :global(:is(a,button):is(:hover,:focus-visible)) .arrow {
+    transform: translateX(var(--travel, 3px));
+  }
+}

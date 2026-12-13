@@ -4,6 +4,7 @@ import { useBillingEntitlement } from "@/lib/billing/useBillingEntitlement";
 import { CanvasLink } from "@/components/auth/CanvasLink";
 import { EnterpriseContact } from "./EnterpriseContact";
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 import { pricingIntro, pricingPlans, type BillingPeriod } from "@/lib/pricing";
 
@@ -123,9 +124,11 @@ export function PlanPicker({ period, setPeriod, pricingPage }: PlanPickerProps) 
                     {paid && <noscript>{plan.price.yearly} per year</noscript>}
                     {plan.id === "enterprise" ? (
                       <EnterpriseContact href={plan.ctaHref(period)} label={plan.cta} />
-                    ) : current || plan.id === "free" ? (
-                      <CanvasLink className="landing-plans-cta" href={current ? "/login" : plan.ctaHref(period)}>
-                        {current ? "Open Drawsy AI" : plan.cta}
+                    ) : current ? (
+                      <Link className="landing-plans-cta" href="/billing">Manage billing</Link>
+                    ) : plan.id === "free" ? (
+                      <CanvasLink className="landing-plans-cta" href={plan.ctaHref(period)}>
+                        {plan.cta}
                       </CanvasLink>
                     ) : <a
                       href={checking || failed ? undefined : plan.ctaHref(period)}
@@ -149,7 +152,6 @@ export function PlanPicker({ period, setPeriod, pricingPage }: PlanPickerProps) 
               );
             })}
           </div>
-          <p className="plans-currency">Prices shown in USD. Customers in India are billed in INR. Review your total before subscribing.</p>
         </div>
       </div>
     </section>

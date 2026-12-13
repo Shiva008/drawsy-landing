@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fustat, Geist } from "next/font/google";
 import localFont from "next/font/local";
 import { HashScrollRoot } from "@/components/motion/HashScrollRoot";
+import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { SiteIntro } from "@/components/marketing/SiteIntro";
 import { RevealRoot } from "@/components/motion/RevealRoot";
 import { seoConfig } from "@/config/seo";
@@ -60,6 +61,7 @@ export default function RootLayout({
     >
       <body className="flex h-full min-h-full flex-col font-sans">
         <RevealRoot />
+        <SmoothScroll />
         <HashScrollRoot />
         {children}
         <SiteIntro />

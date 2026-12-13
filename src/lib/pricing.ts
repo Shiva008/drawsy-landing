@@ -74,10 +74,9 @@ export const pricingPlans: PricingPlan[] = [
   },
   {
     id: "pro2",
-    name: "Pro 2",
-    badge: "Cloud Workspace",
+    name: "Pro Cloud",
     subtitle: "For people who build with AI agents.",
-    cta: "Start Pro 2",
+    cta: "Start Pro Cloud",
     ctaHref: (period) => checkoutHref("pro2", period),
     ctaVariant: "primary",
     features: [
@@ -99,7 +98,7 @@ export const pricingPlans: PricingPlan[] = [
     ctaHref: () => "mailto:" + siteConfig.salesEmail + "?subject=Drawsy%20AI%20Enterprise%20inquiry",
     ctaVariant: "outline",
     features: [
-      "Everything in Pro 2",
+      "Everything in Pro Cloud",
       "SAML SSO / SCIM",
       "Advanced security & compliance",
       "Audit logs",
@@ -115,25 +114,6 @@ export const pricingPlans: PricingPlan[] = [
     },
   },
 ];
-
-export const pricingTrust = [
-  {
-    title: "No credit card required",
-    description: "Start creating for free.",
-  },
-  {
-    title: "Cancel anytime",
-    description: "Upgrade when you need more.",
-  },
-  {
-    title: "Your data stays yours",
-    description: "Work with confidence in your workspace.",
-  },
-  {
-    title: "Built for collaboration",
-    description: "Move from individual work to team workflows.",
-  },
-] as const;
 
 export const compareRows = [
   { feature: "Media storage", free: "This device", pro: "10 GB cloud", pro2: "10 GB cloud", enterprise: "Custom" },

@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { Download, Sparkles, SquareTerminal } from "lucide-react";
 import { useState } from "react";
 import {
   allInstallOs,
@@ -8,6 +9,7 @@ import {
   companionOsLabels,
   companionRelease,
   desktopCommand,
+  getCompanionPlatform,
   type InstallOs,
 } from "@/lib/companion/downloads";
 import { companionDownload } from "@/lib/companion/content";
@@ -22,9 +24,9 @@ import { CompanionNodeCliOptional } from "./CompanionNodeCliOptional";
 /** Desktop-43 "3 ways to Install" section: tabs + card, buttons follow the visitor's OS. */
 
 const tabs = [
-  { id: "direct", label: "Direct Download", method: "Direct Download Method" },
-  { id: "terminal", label: "Terminal Method", method: "Terminal Method" },
-  { id: "agent", label: "AI Agent", method: "AI Agent Method" },
+  { id: "direct", label: "Download", icon: Download, method: "Direct Download Method" },
+  { id: "terminal", label: "Terminal", icon: SquareTerminal, method: "Terminal Method" },
+  { id: "agent", label: "AI agent", icon: Sparkles, method: "AI Agent Method" },
 ] as const;
 type TabId = (typeof tabs)[number]["id"];
 
@@ -48,8 +50,6 @@ function DirectDownload({ os, build }: { os: InstallOs; build?: PlatformBuild | 
           {alternate}
         </a>}
       </div>
-      {windows && <p className="ci-note">{build ? companionDownload.windowsDirectHint :
-        "Use Microsoft Store while direct downloads are unavailable."}</p>}
     </>
   );
 }
@@ -96,14 +96,18 @@ export function CompanionInstallTabs() {
       <div className="ci-inner">
         <div className="ci-head" data-reveal>
           <h2 id="companion-download-title" className="ci-heading">
-            3 ways to Install{osName ? " on " : ""}
+            3 ways to install{osName ? " on " : ""}
             {osName ? <span className="ci-heading-os" key={osName}>{osName}</span> : null}
           </h2>
           <p className="ci-sub">
             Choose the desktop app, run one terminal command, or give your AI agent a prompt.
           </p>
-          <div className="ci-os" role="group" aria-label="Choose your computer">
-            <span>{selectedOs ? (isAutoDetected ? "Detected your computer. Not on it?" : "Showing:") : "Pick your computer:"}</span>
+          <div
+            className="ci-os"
+            role="group"
+            aria-label={isAutoDetected ? `Choose your computer, detected ${osName}` : "Choose your computer"}
+            style={{ "--tab-index": selectedOs ? allInstallOs.indexOf(selectedOs) : 0 } as React.CSSProperties}
+          >
             {allInstallOs.map((os) => (
               <button
                 key={os}
@@ -112,6 +116,7 @@ export function CompanionInstallTabs() {
                 className={`ci-os-btn${selectedOs === os ? " is-active" : ""}`}
                 onClick={() => selectOs(os)}
               >
+                <Image src={getCompanionPlatform(os)!.logo} width={18} height={18} alt="" />
                 {companionOsLabels[os]}
               </button>
             ))}
@@ -150,7 +155,8 @@ export function CompanionInstallTabs() {
               className={`ci-tab${tab === t.id ? " is-active" : ""}`}
               onClick={() => setTab(t.id)}
             >
-              {t.label}
+              <span className="ci-marble" aria-hidden="true"><t.icon size={19} /></span>
+              <span className="ci-tab-label">{t.label}</span>
             </button>
           ))}
         </div>
@@ -198,7 +204,6 @@ export function CompanionInstallTabs() {
                     copyStatus={copyStatus}
                     onCopy={(k, v) => void copy(k, v)}
                   />
-                  <p className="ci-note">Skip this if you already installed with Direct Download.</p>
                 </>
               ) : (
                 <>
@@ -216,10 +221,10 @@ export function CompanionInstallTabs() {
                     }}
                     codeLayout="scroll"
                   />
-                  <p className="ci-note">{companionDownload.agentPromptCompat}</p>
                 </>
               )}
             </div>
+            {tab === "terminal" && <CompanionNodeCliOptional />}
             <div className="ci-dots" aria-hidden>
               {tabs.map((t) => (
                 <span key={t.id} className={tab === t.id ? "is-active" : undefined} />
@@ -240,9 +245,6 @@ export function CompanionInstallTabs() {
           </div>
         </div>
 
-        <div className="landing-companion-install-more">
-          <CompanionNodeCliOptional />
-        </div>
         <p className="sr-only" aria-live="polite">
           {copyStatus?.endsWith("-ok") ? "Copied to clipboard" : copyStatus?.endsWith("-fail") ? "Could not copy" : ""}
         </p>

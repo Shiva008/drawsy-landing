@@ -1,3 +1,4 @@
+import { NavArrow } from "@/components/NavArrow";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { periodUnits, type BillingPeriod, type PaidPlanId } from "@/lib/billing/plans";
@@ -16,7 +17,7 @@ export default function CheckoutReview({ plan, period, price, priceFailed, fromC
   const selected = pricingPlans.find(item => item.id === plan)!;
   const unit = periodUnits[period];
   return <div className="checkout-wrap">
-    <a className="back" href={"/pricing?period=" + period}>← Back to plans</a>
+    <a className="back" href={"/pricing?period=" + period}><NavArrow direction="back" /> Back to plans</a>
     <section className="checkout-panel review">
       <div className="summary">
         <p>Your plan</p>

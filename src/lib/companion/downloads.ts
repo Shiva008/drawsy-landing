@@ -49,7 +49,7 @@ export const companionDesktopSurface: Record<
 > = {
   windows: {
     description:
-      "Microsoft Store (recommended) or direct download — no terminal required.",
+      "Microsoft Store (recommended) or direct download.",
     primaryCta: "Install from Microsoft Store",
     primaryHref: companionRelease.storeUrl,
   },

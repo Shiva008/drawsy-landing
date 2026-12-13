@@ -1,0 +1,74 @@
+.checkout.billing {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+  background: radial-gradient(ellipse at center, #ffe4d0, transparent 65%), var(--theme-canvas);
+}
+.billing-card {
+  width: min(100%, 510px);
+  background: linear-gradient(135deg, #fffffff7, #fffaf5ce);
+  border: 1px solid white;
+  backdrop-filter: blur(18px) saturate(130%);
+  padding: clamp(18px, 4vw, 36px);
+  text-align: center;
+  box-shadow: 0 16px 52px #a94b101a, inset 0 -4px 12px #ffede080;
+}
+.billing-card h1 { font-size: clamp(32px, 6vw, 40px); margin-bottom: 24px; }
+.billing-plan {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 12px;
+  padding: 16px;
+  background: linear-gradient(115deg, #ffe4ce, #fff2e6);
+  border-radius: calc(18px * var(--corner-scale));
+  corner-shape: squircle;
+}
+.billing-plan svg { color: #be4708; flex: none; }
+.billing-plan p { font-size: 14px; }
+.billing-plan h2 { line-height: 1.2; }
+.billing-plan a {
+  margin-left: auto;
+  padding: 10px 14px;
+  font-weight: 700;
+  font-size: 14px;
+  background: white;
+  border-radius: 999px;
+  box-shadow: 0 2px 3px #7c2d101c;
+}
+.billing-details { padding-block: 12px; }
+.billing-details div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  justify-content: space-between;
+  padding-block: 12px;
+}
+.billing-details div + div { border-top: 1px solid #ebdfd6; }
+.billing-details dt { display: flex; gap: 8px; align-items: center; color: #625950; }
+.billing-details svg { height: 18px; width: 18px; }
+.billing-details dd { font-weight: 750; }
+.billing-card .pay { gap: 10px; margin: 18px 0 24px; }
+.billing-secondary {
+  cursor: pointer;
+  display: block;
+  margin-top: 14px;
+  width: 100%;
+  border: 1px solid #dec5b4;
+  background: white;
+  border-radius: 999px;
+  font-weight: 700;
+  min-height: 46px;
+}
+.billing-secondary:hover, .billing-plan a:hover { color: #ad4000; background: #fff6ee; }
+.billing-secondary:disabled { opacity: .65; cursor: wait; }
+.billing-confirm { margin-bottom: 20px; }
+.billing-confirm h2 { font-size: 21px; margin-bottom: 6px; text-wrap: balance; }
+.billing-card p { text-wrap: pretty; }
+.billing-confirm button:first-of-type { color: #a3320b; }
+.billing-card footer { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 22px; }
+.billing-card footer a { font-size: 14px; color: #674536; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 420px) {
+  .billing-plan { padding: 12px; gap: 8px; }
+  .billing-plan a { padding-inline: 10px; }
+  .billing-details { font-size: 14px; }
+}

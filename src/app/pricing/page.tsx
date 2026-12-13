@@ -8,7 +8,7 @@ import { siteConfig } from "@/config/site";
 
 const title = "Pricing and Plans";
 const description =
-  "Compare Drawsy AI Free, Pro at $6.90/month, Pro 2 at $11.99/month and custom Enterprise plans. See annual pricing, cloud storage and collaboration features.";
+  "Compare Drawsy AI Free, Pro at $6.90/month, Pro Cloud at $11.99/month and custom Enterprise plans. See annual pricing, cloud storage and collaboration features.";
 const preview = {
   title: `${siteConfig.name} ${title}`,
   description,

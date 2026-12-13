@@ -9,6 +9,7 @@ import {
 } from "@/lib/billing/backend";
 import { billingPeriod, paidPlan } from "@/lib/billing/plans";
 import { billingAccount } from "@/lib/billing/client";
+import { canCancel, renewalKey } from "@/lib/billing/renewal";
 
 const session = async () => (await cookies()).get(billingSessionCookie)?.value;
 
@@ -47,10 +48,12 @@ export async function DELETE(request: Request) {
   if (!current.ok) return proxyResponse(current);
   const data = billingAccount.safeParse(await current.json().catch(() => null));
   const recurring = data.data?.recurring;
-  if (!recurring || recurring.cancelAtCycleEnd ||
-      ["cancelled", "completed", "expired"].includes(recurring.providerStatus) ||
-      recurring.subscriptionId !== request.headers.get("x-subscription-id")) return changed();
-  return proxyResponse(await billingBackend("/v1/billing/subscription/cancel", { method: "POST", headers }));
+  if (!recurring || !canCancel(recurring) ||
+      renewalKey(recurring) !== request.headers.get("x-reviewed-renewal")) return changed();
+  const cancelled = await billingBackend("/v1/billing/subscription/cancel", { method: "POST", headers });
+  if (!cancelled.ok) return proxyResponse(cancelled);
+  // Read back the authoritative record, even if the mutation returned only an acknowledgement.
+  return proxyResponse(await billingBackend("/v1/billing/subscription", { headers }));
 }
 
 export async function POST(request: Request) {

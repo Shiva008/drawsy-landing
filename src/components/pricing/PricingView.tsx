@@ -1,5 +1,6 @@
 "use client";
 
+import { CalendarCheck, CreditCard, ShieldCheck, UsersRound } from "lucide-react";
 import { CanvasLink } from "@/components/auth/CanvasLink";
 import { PlanPicker } from "@/components/marketing/PlansSection";
 import { useSearchParams } from "next/navigation";
@@ -8,15 +9,14 @@ import { siteConfig } from "@/config/site";
 import {
   compareRows,
   pricingPlans,
-  pricingTrust,
   type BillingPeriod,
 } from "@/lib/pricing";
 
-const trustIcons = [
-  "M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM2 10h20M6 15h4",
-  "M21 12a9 9 0 1 1-9-9 9 9 0 0 1 9 9ZM12 7v5l3 2",
-  "M12 2 4 5v6c0 5 4 9 8 11 4-2 8-6 8-11V5ZM8.5 12l2.5 2.5 5-5",
-  "M15 21v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M12 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0ZM16 4a3.5 3.5 0 0 1 0 7M18 14a5 5 0 0 1 4 5v2",
+const pricingTrust = [
+  { title: "No card required", icon: CreditCard },
+  { title: "Cancel anytime", icon: CalendarCheck },
+  { title: "Your data stays yours", icon: ShieldCheck },
+  { title: "Built for teams", icon: UsersRound },
 ];
 
 // Preserve bookmarks from earlier pricing checkouts.
@@ -48,15 +48,10 @@ export function PricingView() {
         data-reveal
         data-reveal-stagger
       >
-        {pricingTrust.map((item, index) => (
-          <div key={item.title} className="pricing-trust-item" data-reveal-child>
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
-              <path d={trustIcons[index]} />
-            </svg>
-            <div>
-              <p className="pricing-trust-title">{item.title}</p>
-              <p className="pricing-trust-desc">{item.description}</p>
-            </div>
+        {pricingTrust.map(({ title, icon: Icon }) => (
+          <div key={title} className="pricing-trust-item" data-reveal-child>
+            <Icon aria-hidden="true" size={20} strokeWidth={1.8} />
+            <span className="pricing-trust-title">{title}</span>
           </div>
         ))}
       </section>
@@ -65,7 +60,7 @@ export function PricingView() {
         <div className="pricing-compare-head">
           <h2 className="pricing-compare-title"><span>Choose</span> what fits how you work</h2>
           <p className="pricing-lead">
-            A quick look at what changes as you move from Free to Pro, Pro 2 and Enterprise.
+            Compare Free, Pro, Pro Cloud and Enterprise.
           </p>
         </div>
 

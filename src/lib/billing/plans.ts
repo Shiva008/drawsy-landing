@@ -6,7 +6,7 @@ export const billingPeriod = z.enum(["monthly", "yearly"]);
 export type PaidPlanId = z.infer<typeof paidPlan>;
 export type BillingPeriod = z.infer<typeof billingPeriod>;
 
-export const planNames = { pro: "Pro", pro2: "Pro 2" } as const;
+export const planNames = { pro: "Pro", pro2: "Pro Cloud" } as const;
 export const periodUnits = { monthly: "month", yearly: "year" } as const;
 
 export function billingSelection(params: Pick<URLSearchParams, "get">) {

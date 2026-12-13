@@ -9,7 +9,7 @@ import { siteConfig } from "@/config/site";
 
 const main = [
   { path: "/", title: brand.name, summary: brand.definition },
-  { path: "/pricing", title: "Pricing", summary: "Compare Free, Pro, Pro 2 and Enterprise." },
+  { path: "/pricing", title: "Pricing", summary: "Compare Free, Pro, Pro Cloud and Enterprise." },
   { path: "/companion", title: "Drawsy AI Companion", summary: companionPageMeta.description },
   { path: "/blog", title: "Drawsy AI Blog", summary: "Articles about visual thinking, software architecture and AI agents." },
 ];

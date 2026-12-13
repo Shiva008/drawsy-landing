@@ -59,7 +59,7 @@ See [Agents](/agents) for examples of tasks you can run on your canvas.
 
 Free ($0): local canvases, presentations, and Kanban remain on this device.
 
-Pro adds cloud sync, comments and Kanban invitations. Pro 2 adds a Cloud Workspace. Compare monthly and yearly prices on [Pricing](/pricing). Checkout shows the total in your billing currency.
+Pro adds cloud sync, comments and Kanban invitations. Pro Cloud adds a Cloud Workspace. Compare monthly and yearly prices on [Pricing](/pricing). Checkout shows the total in your billing currency.
 
 Choose Contact sales on the Enterprise card to discuss custom pricing.
 
@@ -67,7 +67,7 @@ Enterprise options include SSO, audit logs and dedicated support.
 
 ### Collaboration
 
-Share exports on Free. Pro and Pro 2 include cloud comments and Kanban invitations.
+Share exports on Free. Pro and Pro Cloud include cloud comments and Kanban invitations.
 
 For collaboration questions or enterprise needs, contact shivam@drawsyai.com.
 

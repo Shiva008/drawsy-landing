@@ -10,7 +10,7 @@ Drawsy AI is owned and operated by Doable Works ("Doable Works", "we", "us", or 
 
 Drawsy AI is a software-as-a-service product. Paid plans unlock account features such as cloud sync, cloud media storage, presentation and Kanban sync, Kanban invitations, and cloud comments, as described on our [Pricing page](/pricing). The Free plan costs nothing and does not require a card.
 
-Drawsy AI Pro and Drawsy AI Pro 2 offer monthly and yearly subscriptions. The [Pricing page](/pricing) lists prices in USD. Checkout shows the total in your billing currency. The price shown at checkout applies. Applicable taxes may apply under Indian tax law.
+Drawsy AI Pro and Drawsy AI Pro Cloud offer monthly and yearly subscriptions. The [Pricing page](/pricing) lists prices in USD. Checkout shows the total in your billing currency. The price shown at checkout applies. Applicable taxes may apply under Indian tax law.
 
 Enterprise plans are not sold self-serve. Any Enterprise agreement follows the refund terms in that signed agreement.
 
@@ -65,7 +65,7 @@ If money is debited but the payment fails or is not confirmed, the amount is nor
 
 ## How to request a refund and how it is paid
 
-Email [shivam@drawsyai.com](mailto:shivam@drawsyai.com) from your Drawsy AI account email with the subject "Refund request", your transaction reference (shown in Razorpay's receipt or on the Billing page), and the reason.
+Email [shivam@drawsyai.com](mailto:shivam@drawsyai.com) from your Drawsy AI account email with the subject "Refund request", your transaction reference from Razorpay's receipt, and the reason.
 
 We will reply within 2 business days.
 

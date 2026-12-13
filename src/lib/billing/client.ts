@@ -63,6 +63,7 @@ export const billingAccount = z.object({
   entitlement: z.object({
     plan: z.enum(["free", "pro", "pro2"]),
     paidThrough: paidPeriodEnd,
+    graceUntil: paidPeriodEnd.optional(),
   }),
 });
 

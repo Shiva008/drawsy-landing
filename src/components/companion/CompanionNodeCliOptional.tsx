@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { ChevronDown } from "lucide-react";
 import { companionDownload } from "@/lib/companion/content";
 import { companionOsLabels, type InstallOs } from "@/lib/companion/downloads";
 import { useCompanionOsSelection } from "@/lib/companion/CompanionOsProvider";
@@ -23,7 +24,7 @@ function getCliInstallCommand(os: InstallOs, manager: PackageManager) {
   return `${manager} ${install} && drawsy-companion setup`;
 }
 
-/** Third install path — tucked under Download so Setup is not another install zone. */
+/** Alternative to the desktop command in the Terminal panel. */
 export function CompanionNodeCliOptional() {
   const { selectedOs, needsPlatformPick } = useCompanionOsSelection();
   const [packageManager, setPackageManager] =
@@ -46,11 +47,11 @@ export function CompanionNodeCliOptional() {
   }
 
   return (
-    <details className="landing-companion-cli-optional" data-reveal="soft">
+    <details className="landing-companion-cli-optional">
       <summary className="landing-companion-cli-optional-summary">
         <span>{companionDownload.cliOptionalSummary}</span>
         <span className="landing-companion-cli-optional-chevron" aria-hidden>
-          ▾
+          <ChevronDown size={20} strokeWidth={2.5} />
         </span>
       </summary>
       <div className="landing-companion-cli-optional-body">

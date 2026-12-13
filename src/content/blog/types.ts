@@ -36,7 +36,7 @@ export type BlogPost = {
   category: string;
   tags: string[];
   keywords: string[];
-  /** Optimized hero for page (prefer .webp) */
+  coverTitle: string;
   hero: string;
   heroAlt: string;
   /** Optional larger/social asset (jpg/png) */

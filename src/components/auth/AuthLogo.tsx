@@ -14,12 +14,12 @@ export function AuthLogo({
   return (
     <Link href="/" className={className} aria-label={brand.name}>
       <Image
-        src="/drawsy_logo.png"
+        src="/assets/drawsy-mark.svg"
         alt=""
-        width={44}
+        width={28}
         height={28}
         className="auth-nav-logo-mark"
-        priority
+        loading="eager"
       />
       {showWordmark ? (
         <span className="auth-nav-logo-text">{brand.name}</span>
