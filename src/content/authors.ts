@@ -12,7 +12,7 @@ export const authors: Author[] = [
     slug: "shivam-nimbalkar",
     name: "Shivam Nimbalkar",
     role: "Founder, Drawsy AI",
-    bio: "Founder of Drawsy AI. Building the visual workspace around AI coding agents — local-first development, connected context, and canvas-native workflows for software teams.",
+    bio: "Founder of Drawsy AI. Building the visual workspace around AI coding agents with local-first development, connected context, and canvas-native workflows for software teams.",
     expertise: [
       "AI coding agents",
       "AI canvas",
@@ -29,7 +29,7 @@ export const authors: Author[] = [
     slug: "drawsy-team",
     name: "Drawsy AI Team",
     role: "Product",
-    bio: "We build Drawsy AI — a canvas that thinks with you. Visual thinking, connected context, and AI agents in one workspace.",
+    bio: "We build Drawsy AI, a canvas that thinks with you. Visual thinking, connected context, and AI agents in one workspace.",
     expertise: ["AI workspaces", "visual thinking", "connected context", "developer workflows"],
     social: [
       { label: "X", href: "https://x.com/DrawsyAI" },

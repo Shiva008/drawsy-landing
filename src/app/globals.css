@@ -10635,7 +10635,9 @@ h2.landing-connectors-eyebrow {
 .ci-actions {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  width: fit-content;
+  max-width: 100%;
+  align-items: center;
   gap: 20px;
   margin-top: 64px;
 }
@@ -11835,7 +11837,7 @@ h2.landing-connectors-eyebrow {
 :is(
   .landing-btn-secondary, .landing-plans-cta:not(.is-primary), .btn-drawsy-google,
   .landing-cta-btn, .landing-desktop-card-download, .landing-connected-magenta-library-cta,
-  .ci-btn--outline, .cs-done-btn--primary
+  .ci-btn--outline, .cs-done-btn--primary, .drawsy-action-light
 ) {
   --button-edge: #d8c4b8;
   --button-inset: #8d51321a;
@@ -11852,7 +11854,7 @@ h2.landing-connectors-eyebrow {
   .ci-btn--primary, .checkout .pay, .drawsy-action,
   .landing-btn-secondary, .landing-plans-cta:not(.is-primary), .btn-drawsy-google,
   .landing-cta-btn, .landing-desktop-card-download, .landing-connected-magenta-library-cta,
-  .ci-btn--outline, .cs-done-btn--primary
+  .ci-btn--outline, .cs-done-btn--primary, .drawsy-action-light
 ) {
   border-radius: 999px;
   font-weight: 700;

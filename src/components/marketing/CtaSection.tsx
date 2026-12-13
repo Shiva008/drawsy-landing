@@ -28,7 +28,7 @@ export function CtaSection() {
           </h2>
           <p className="landing-cta-subtitle">
             Bring your ideas, information, and complexity to{" "}
-            {brand.name}—and turn them into something you can see,
+            {brand.name} and turn them into something you can see,
             understand, and explore.
           </p>
           <CanvasLink href={authConfig.routes.signup} className="landing-cta-btn">

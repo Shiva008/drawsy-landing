@@ -2,7 +2,7 @@
 
 > Founder, Drawsy AI
 
-Founder of Drawsy AI. Building the visual workspace around AI coding agents — local-first development, connected context, and canvas-native workflows for software teams.
+Founder of Drawsy AI. Building the visual workspace around AI coding agents with local-first development, connected context, and canvas-native workflows for software teams.
 
 Expertise: AI coding agents, AI canvas, local-first development, developer workflows, context engineering
 

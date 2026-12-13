@@ -4,7 +4,7 @@
 
 ## Definition
 
-An AI canvas is a live visual board for thinking work: system diagrams, product maps, research boards, and planning sketches. Unlike a static image or a one-off whiteboard photo, the canvas stays editable — objects can be linked, grouped, framed, and connected to external sources so AI can reason about the layout and content together.
+An AI canvas is a live visual board for thinking work: system diagrams, product maps, research boards, and planning sketches. Unlike a static image or a one-off whiteboard photo, the canvas stays editable. Objects can be linked, grouped, framed, and connected to external sources so AI can reason about the layout and content together.
 
 The canvas can function as the visual surface of a broader [AI workspace](/ai-workspace), where connected sources and AI workflows persist around the work. The AI part is not a separate window: questions and agents can reference selected regions, linked cards, and connector-backed documents on the same board.
 
@@ -16,7 +16,7 @@ Drawsy AI treats the canvas as more than a place to draw. It becomes a working s
 
 ## AI canvas vs traditional whiteboard
 
-A traditional whiteboard is excellent for workshops and sketching. An AI canvas starts from that visual foundation, then adds structured objects, connected project context, and AI that can work from the board — not only a chat sidebar bolted onto a drawing tool.
+A traditional whiteboard is excellent for workshops and sketching. An AI canvas starts from that visual foundation, then adds structured objects, connected project context, and AI that can work from the board.
 
 Drawsy AI is not positioned merely as a whiteboard with an AI chat panel. The canvas is the surface; connected context and agents are part of how work continues on that surface.
 
@@ -54,7 +54,7 @@ Expand / modify / reason
 Build from the result
 ```
 
-- Sketch first — get structure on the board before asking AI to invent it
+- Sketch first: get structure on the board before asking AI to invent it
 - Connect sources when answers need code, docs, or conversations
 - Keep follow-up edits on the same canvas so context does not reset
 
@@ -93,7 +93,7 @@ Workshop output: instead of photographing a physical whiteboard, facilitators bu
 
 Drawsy AI's canvas is the entry point for the workspace. Open https://drawsyai.com without logging in, sketch architecture or plans, then connect GitHub, Notion, Slack, Drive, Gmail, Figma, PostgreSQL, or HydraDB when you need richer answers.
 
-Ask questions scoped to frames and links on the board. Agents can expand diagrams, summarize decisions, and propose next steps while staying on the canvas — not in a detached chat tab.
+Ask questions scoped to frames and links on the board. Agents can expand diagrams, summarize decisions, and propose next steps while staying on the canvas.
 
 Limits matter: connector access depends on plan tier, agent runs are metered, and AI can misread complex boards if selection is unclear. Verify important outputs against your sources.
 
@@ -120,11 +120,11 @@ An AI canvas is an infinite visual surface where diagrams, notes, and other proj
 
 ### How is an AI canvas different from a whiteboard?
 
-A whiteboard focuses on drawing and collaboration. An AI canvas keeps that visual work and adds structured objects, connected project sources, and AI that can work from the board — not only a chat window beside a sketch.
+A whiteboard focuses on drawing and collaboration. An AI canvas keeps that visual work and adds structured objects, connected project sources, and AI that can work from the board.
 
 ### Can AI understand what's on an AI canvas?
 
-In Drawsy AI, AI can work from selected regions, frames, linked objects, and authorized connected sources — not from every pixel of an unbounded board by default. Clear selection and curated context produce better answers than dumping the entire canvas into a prompt.
+In Drawsy AI, AI can work from selected regions, frames, linked objects, and authorized connected sources, not from every pixel of an unbounded board by default. Clear selection and curated context produce better answers than dumping the entire canvas into a prompt.
 
 ### What can you use an AI canvas for?
 

@@ -173,7 +173,7 @@ export function CompanionInstallTabs() {
                     {allInstallOs.map((os) => (
                       <p key={os} className="ci-note">
                         <a className="ci-link" href={companionDesktopSurface[os].primaryHref}>
-                          {companionOsLabels[os]} — {companionDesktopSurface[os].primaryCta}
+                          {companionOsLabels[os]}: {companionDesktopSurface[os].primaryCta}
                         </a>
                       </p>
                     ))}

@@ -32,7 +32,7 @@ export async function markdown(path: string) {
   if (!entry) throw new Error("Unknown page");
   const content = {
     "/": [brand.tagline, brand.supportingCopy, "[Open the canvas](" + siteConfig.appUrl + ")"],
-    "/blog": blogPosts.map(post => "- [" + post.title + "](" + absolute("/blog/" + post.slug) + ") — " + post.description),
+    "/blog": blogPosts.map(post => "- [" + post.title + "](" + absolute("/blog/" + post.slug) + "): " + post.description),
     "/pricing": pricingPlans.map(plan => "## " + plan.name + "\n\n" + (plan.id === "enterprise" ? "Custom pricing" : plan.price.monthly + " monthly, " + plan.price.yearly + " yearly") + "\n\n" + plan.features.map(f => "- " + (typeof f === "string" ? f : f.label)).join("\n")),
     "/companion": [
       "[Installation options](" + absolute("/companion#download") + ")",

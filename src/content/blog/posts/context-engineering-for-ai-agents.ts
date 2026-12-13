@@ -80,7 +80,7 @@ const sections: ContentSection[] = [
   },
   {
     id: "layer-instructions",
-    heading: "1. Instructions — what must stay the same?",
+    heading: "1. Instructions: what must stay the same?",
     level: 3,
     body: [
       "Specify the behavior the agent must preserve. For this example, give the agent these constraints before it proposes a change."
@@ -91,7 +91,7 @@ const sections: ContentSection[] = [
   },
   {
     id: "layer-knowledge",
-    heading: "2. Knowledge — where is the evidence?",
+    heading: "2. Knowledge: where is the evidence?",
     level: 3,
     body: [
       "Link to the project list handler and the screen that reads its result. If the documentation describes an older version, flag the difference for the owner."
@@ -99,7 +99,7 @@ const sections: ContentSection[] = [
   },
   {
     id: "layer-memory",
-    heading: "3. Memory — which decisions still apply?",
+    heading: "3. Memory: which decisions still apply?",
     level: 3,
     body: [
       "Record why the team kept the array response. In this example, an older client still reads that format. Include the condition for revisiting the decision, such as retiring that client."
@@ -108,7 +108,7 @@ const sections: ContentSection[] = [
   },
   {
     id: "layer-tools",
-    heading: "4. Tools — what can the agent do?",
+    heading: "4. Tools: what can the agent do?",
     level: 3,
     body: [
       "Give the agent a way to read the relevant code and run the list tests. It doesn’t need access to a production database for a test with sample projects."
@@ -116,7 +116,7 @@ const sections: ContentSection[] = [
   },
   {
     id: "layer-feedback",
-    heading: "5. Feedback — what happened?",
+    heading: "5. Feedback: what happened?",
     level: 3,
     body: [
       "Return the failed assertion and its inputs. “Page two begins with Birch, which also ends page one” gives the agent a specific overlap to investigate."
@@ -178,7 +178,7 @@ const sections: ContentSection[] = [
       "Label the observed behavior and the requested change separately. The agent should be able to tell which part of the request is negotiable."
     ],
     pre: [
-      "Fact — the client reads an array.\nConstraint — keep the array and the original unpaged request.\nTask — add optional paging and test two consecutive pages."
+      "Fact: the client reads an array.\nConstraint: keep the array and the original unpaged request.\nTask: add optional paging and test two consecutive pages."
     ],
     diagram: "facts-constraints"
   },
@@ -214,11 +214,11 @@ const sections: ContentSection[] = [
       "Ask another developer to check the task before the agent edits files. These checks cover the pagination example."
     ],
     bullets: [
-      "Relevance — does each file affect ordering or output?",
-      "Coverage — can the agent see both the server and the client?",
-      "Freshness — did the test run on the branch under review?",
-      "Consistency — does the contract match what the client reads?",
-      "Traceability — can a reviewer find the decision about older clients?"
+      "Relevance: does each file affect ordering or output?",
+      "Coverage: can the agent see both the server and the client?",
+      "Freshness: did the test run on the branch under review?",
+      "Consistency: does the contract match what the client reads?",
+      "Traceability: can a reviewer find the decision about older clients?"
     ]
   },
   {
@@ -311,10 +311,10 @@ export const contextEngineeringForAiAgentsPost: BlogPost = {
   cta: {
     title: "See context on a visual workspace",
     description:
-      "Keep requirements, architecture, and decisions next to the work — then connect agents when you are ready.",
+      "Keep requirements, architecture, and decisions next to the work and then connect agents when you are ready.",
     primaryLabel: "Start building free",
     primaryHref: canvasLink,
-    secondaryLabel: "Read the local agent + canvas guide",
+    secondaryLabel: "Read the local agent guide",
     secondaryHref: "/blog/local-ai-coding-agent-ai-canvas",
   },
   relatedSlugs: [

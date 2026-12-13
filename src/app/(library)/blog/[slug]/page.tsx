@@ -54,7 +54,7 @@ export default async function Article({ params }: Props) {
   const toc = post.sections.map((section, i) => ({ ...section, id: section.id ?? "section-" + (i + 1) }));
   return <article className="reading">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g,"\\u003c") }} />
-    <Link href="/blog" className="kicker"><NavArrow direction="back" /> Blog</Link> · {post.category}
+    <div className="article-nav"><Link href="/blog" className="drawsy-action-light"><NavArrow direction="back" /> Blog</Link>{post.category}</div>
     <h1>{post.title}</h1>
     <p className="byline"><Link href={authorPath}>{author.name}</Link> · <time dateTime={post.publishedAt}>
       {new Date(post.publishedAt).toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" })}</time>
@@ -85,8 +85,11 @@ export default async function Article({ params }: Props) {
       {!!post.faqs?.length && <h2 id="faq">Frequently asked questions</h2>}
       {post.faqs?.map(item => <details key={item.question}><summary>{item.question}</summary><Markdown>{item.answer}</Markdown></details>)}
       {post.cta && <aside><h2>{post.cta.title}</h2><p>{post.cta.description}</p>
-        <a href={post.cta.primaryHref}>{post.cta.primaryLabel} <NavArrow inline /></a>
-        {post.cta.secondaryHref && <a href={post.cta.secondaryHref}>{post.cta.secondaryLabel}</a>}</aside>}
+        <div className="article-actions">
+          <a className="drawsy-action" href={post.cta.primaryHref}>{post.cta.primaryLabel} <NavArrow inline /></a>
+          {post.cta.secondaryHref && <a className="drawsy-action-light" href={post.cta.secondaryHref}>{post.cta.secondaryLabel} <NavArrow inline /></a>}
+        </div>
+      </aside>}
       {!!post.relatedPages?.length && <h2>Explore further</h2>}
       {post.relatedPages?.map(page => <p key={page.href}><Link href={page.href}>{page.title}</Link> · {page.description}</p>)}
       <h2>More from Drawsy AI</h2>

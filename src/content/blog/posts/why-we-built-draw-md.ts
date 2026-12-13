@@ -55,7 +55,7 @@ const sections: ContentSection[] = [
     ],
     image: {
       src: "/assets/use-cases/system-architecture.jpg",
-      alt: "System architecture on a Drawsy AI canvas — the visual side of a DRAW.md-connected workflow"
+      alt: "System architecture on a Drawsy AI canvas, the visual side of a DRAW.md-connected workflow"
     }
   },
   {

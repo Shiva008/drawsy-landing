@@ -15,19 +15,19 @@
 
 ### What is Drawsy AI?
 
-Drawsy AI is an AI-native visual workspace — a canvas that thinks with you. Think, build, and ship visually with AI agents that understand your context. You draw on an infinite canvas, connect tools and project context (Notion, Drive, GitHub, Slack, Gmail, Calendar, HydraDB, AWS), collaborate with your team, and ask AI questions grounded in your work.
+Drawsy AI is an AI-native visual workspace, a canvas that thinks with you. Think, build, and ship visually with AI agents that understand your context. You draw on an infinite canvas, connect tools and project context (Notion, Drive, GitHub, Slack, Gmail, Calendar, HydraDB, AWS), collaborate with your team, and ask AI questions grounded in your work.
 
 It is not merely a whiteboard and not merely a chatbot. The core flow is Draw → Connect → Understand → Create. Learn more on About and in the AI workspace definition at /ai-workspace.
 
 ### How do I start?
 
-Visit https://app.drawsyai.com and click Start building free. You land on the canvas at https://drawsyai.com in guest mode — no account required.
+Visit https://app.drawsyai.com and click Start building free. You land on the canvas at https://drawsyai.com in guest mode without an account.
 
 Draw, connect context, and ask AI. When you need to save, share, collaborate, or use account features, sign in at /login. See /how-to for the full walkthrough.
 
 ### Can I use it without an account?
 
-Yes. Guest mode lets you open https://drawsyai.com and use the canvas without signing in. This is intentional — you should experience value before authentication.
+Yes. Guest mode lets you open https://drawsyai.com and use the canvas without signing in. This is intentional. You should experience value before authentication.
 
 Sign in when you want persistence across devices, sharing, version history (Pro+), or team collaboration. Guest sessions may be ephemeral until you create an account.
 
@@ -35,7 +35,7 @@ Sign in when you want persistence across devices, sharing, version history (Pro+
 
 Drawsy AI uses Firebase Authentication. Choose Google, X, or email/password at /login; email accounts must verify their address before entering the workspace.
 
-New users get an account automatically and enter the canvas directly — there is no workspace picker. Forgot-password and verification emails are handled by Firebase. Manage your profile in [Drawsy AI](https://drawsyai.com).
+New users get an account automatically and enter the canvas directly. There is no workspace picker. Forgot-password and verification emails are handled by Firebase. Manage your profile in [Drawsy AI](https://drawsyai.com).
 
 ### Saving & sharing
 
@@ -45,9 +45,9 @@ Choose a plan on [Pricing](/pricing). After checkout, you’ll return to your ca
 
 ### Connectors
 
-Connectors bring documents, code, conversations, and data into your workspace so AI can use project context. You control what Drawsy AI can access — it reads only what you authorize.
+Connectors bring documents, code, conversations, and data into your workspace so AI can use project context. You control what Drawsy AI can access. It reads only what you authorize.
 
-Basic connectors are on Free; all connectors unlock on Pro and above. See the Connectors section on the home page (/#connectors) for the full list. Connector scope does not grant Drawsy AI unlimited memory — context is assembled from what you connect at question time.
+Basic connectors are on Free; all connectors unlock on Pro and above. See the Connectors section on the home page (/#connectors) for the full list. Connector scope does not grant Drawsy AI unlimited memory. Context is assembled from what you connect at question time.
 
 ### Agents
 

@@ -97,9 +97,9 @@ const sections: ContentSection[] = [
       "Group evidence by the question it answers. For the duplicate order example, give each of these three views a specific job."
     ],
     bullets: [
-      "Timeline — compare the first submission with the retry.",
-      "System map — identify the service that writes the order.",
-      "Decision note — explain what should happen on a retry."
+      "Timeline: compare the first submission with the retry.",
+      "System map: identify the service that writes the order.",
+      "Decision note: explain what should happen on a retry."
     ]
   },
   {
@@ -160,9 +160,9 @@ const sections: ContentSection[] = [
       "For a checkout investigation, assign responsibility for each open question. These roles can overlap on a small team."
     ],
     bullets: [
-      "Support — supply a sanitized report and the time of each attempt.",
-      "Product — distinguish an accidental retry from a second purchase.",
-      "Engineering — link the test that distinguishes those two cases."
+      "Support: supply a sanitized report and the time of each attempt.",
+      "Product: distinguish an accidental retry from a second purchase.",
+      "Engineering: link the test that distinguishes those two cases."
     ]
   },
   {
@@ -282,10 +282,10 @@ export const aiWorkspaceContextCanvasAgentsPost: BlogPost = {
   cta: {
     title: "Map your first investigation",
     description:
-      "Bring ideas, context, tools, and AI together on one canvas — then connect local agents when you need execution.",
-    primaryLabel: "Start building with Drawsy AI",
+      "Bring ideas, context, tools, and AI together on one canvas and then connect local agents when you need execution.",
+    primaryLabel: "Start building free",
     primaryHref: canvasLink,
-    secondaryLabel: "Explore Drawsy AI Companion",
+    secondaryLabel: "Explore Companion",
     secondaryHref: "/companion",
   },
   relatedSlugs: [

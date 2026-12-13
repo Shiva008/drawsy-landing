@@ -3,7 +3,7 @@ import { siteConfig } from "./site";
 export const seoConfig = {
   titleTemplate: `%s | ${siteConfig.name}`,
 
-  defaultTitle: "Drawsy AI — AI Canvas, Visual Workspace & Diagrams",
+  defaultTitle: "Drawsy AI | AI Canvas, Visual Workspace & Diagrams",
 
   description: "Turn ideas, documents and connected context into editable diagrams and visual workflows. Collaborate on an AI canvas with Drawsy AI.",
 

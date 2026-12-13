@@ -59,7 +59,7 @@ We also use limited technical information to maintain availability, prevent abus
 
 ## AI processing and model providers
 
-Drawsy AI can send your message and the context you select—such as canvas elements, rendered captures, source images, a selected local project document, or results from a connected source—to the AI runtime and model provider used for that request. Depending on your setup, this may be a local harness such as Codex or OpenCode, a hosted Drawsy AI runtime, or a provider you configure with your own API key.
+Drawsy AI can send your message and the context you select (such as canvas elements, rendered captures, source images, a selected local project document, or results from a connected source) to the AI runtime and model provider used for that request. Depending on your setup, this may be a local harness such as Codex or OpenCode, a hosted Drawsy AI runtime, or a provider you configure with your own API key.
 
 The AI feature is user-directed: the runtime receives the active surface and the sources or resources attached to the current turn. We do not use your workspace or Google Workspace data to train generalized AI models. Model providers may process prompts, context, and outputs under their own terms and privacy policies, so review those policies before sending sensitive information.
 

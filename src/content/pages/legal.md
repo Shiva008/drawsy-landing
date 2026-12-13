@@ -23,7 +23,7 @@ For legal, billing, privacy, and compliance questions: [shivam@drawsyai.com](mai
 
 Registered address: 4th Floor, Bldg No. 14 / Flat No. 13, Navjivan Cooperative Housing Society, Lamington Road, Dr Dadasaheb Bhadkamkar Marg, Mumbai Central, Mumbai, Maharashtra 400008, India
 
-Grievance Officer: Shivam Nimbalkar — [shivam@drawsyai.com](mailto:shivam@drawsyai.com).
+Grievance Officer: Shivam Nimbalkar, [shivam@drawsyai.com](mailto:shivam@drawsyai.com).
 
 ## Related policies
 

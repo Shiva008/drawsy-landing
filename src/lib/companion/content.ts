@@ -1,7 +1,7 @@
 import { siteConfig } from "@/config/site";
 
 export const companionPageMeta = {
-  title: "Drawsy AI Companion — Connect Your AI Harness",
+  title: "Drawsy AI Companion | Connect Your AI Harness",
   description:
     "Connect your preferred AI harness to your Drawsy AI canvas and local project files. Get Companion free for Windows, macOS, or Linux.",
   keywords: [
@@ -39,15 +39,15 @@ export const companionDownload = {
   title: "Install Companion",
   titleForPlatform: "Install on",
   subtitle:
-    "Desktop app, one terminal command, or a prompt for your AI agent — pick what fits you.",
+    "Choose the desktop app, run a terminal command or give your AI agent a prompt.",
   subtitleUnknown:
-    "Choose your system below — we’ll show the right installer and command.",
+    "Choose your system below and we’ll show the right installer and command.",
   desktopCardTitle: "Desktop app",
   desktopCardTitleForYou: "For your computer",
   desktopRecommendedBadge: "Recommended",
   terminalCardTitle: "Terminal install",
   terminalCardDescription:
-    "One copy-paste command — if you are comfortable in PowerShell or Terminal.",
+    "Paste one command into PowerShell or Terminal.",
   terminalSkipHint:
     "Skip this if you used the Store or download button above.",
   otherPlatformPrompt: "Not on this system?",
@@ -177,15 +177,15 @@ export const companionAfterInstallSteps = [
     step: "2",
     name: "Companion running",
     description:
-      "Companion should be open after install. If not, launch it from your apps — it stays in the background.",
+      "Companion should be open after install. If not, launch it from your apps. It stays in the background.",
     icon: "/assets/companion/steps/monitor.png",
   },
   {
     step: "3",
     name: "Open Drawsy AI",
-    description: "Sign in on Drawsy AI Web if needed, then open or create a canvas:",
+    description: "Sign in if needed, then open or create a canvas in",
     icon: "/assets/companion/steps/drawsy.png",
-    links: [{ label: "Drawsy AI Web", href: siteConfig.appUrl }],
+    links: [{ label: "Drawsy AI", href: siteConfig.appUrl }],
   },
   {
     step: "4",

@@ -1,12 +1,12 @@
 # What Is Context Engineering?
 
-> Context engineering is the practice of designing what information an AI system sees — sources, structure, scope, and freshness — so answers stay useful and grounded. Drawsy AI applies these ideas to visual project work by combining canvas content, connected sources, and AI agents in one workspace.
+> Context engineering is the practice of designing what information an AI system sees (sources, structure, scope, and freshness) so answers stay useful and grounded. Drawsy AI applies these ideas to visual project work by combining canvas content, connected sources, and AI agents in one workspace.
 
 ## What is context engineering?
 
 Context engineering focuses on designing the information available to an AI system. It sits alongside prompt writing: prompts tell the model what to do; context engineering tells it what to know.
 
-The practice asks a practical question: what information should the AI receive for this task? That usually breaks down into four design choices — sources, structure, scope, and freshness — so answers stay useful and grounded instead of generic.
+The practice asks a practical question: what information should the AI receive for this task? That usually breaks down into four design choices (sources, structure, scope, and freshness) so answers stay useful and grounded instead of generic.
 
 Context engineering is not a single algorithm. It is a set of product and workflow decisions that make AI repeatable across a project, not just clever for one pasted prompt. How the system then uses that information is the territory of [context-aware AI](/context-aware-ai).
 
@@ -24,7 +24,7 @@ Security also lives here. Connecting Gmail or a database without scoping rules i
 
 ## What counts as context?
 
-Context is anything the model is allowed to use when answering or acting — not only the text inside the latest user message.
+Context is anything the model is allowed to use when answering or acting, not only the text inside the latest user message.
 
 - Instructions and task framing
 - Selected canvas regions, diagrams, and notes
@@ -47,10 +47,10 @@ Four dimensions show up in almost every useful context design. Miss one and the 
                  Freshness
 ```
 
-- Sources — Where does the information come from? Repos, docs, canvas objects, chat, databases, or other authorized tools.
-- Structure — How is the information organized? Frames, links, metadata, chunking, and relationships that preserve meaning.
-- Scope — What should the model consider for this task? A checkout service frame and one repo — not every file in the company.
-- Freshness — How current is the information? Code may change hourly; strategy docs weekly. Stale snapshots need clear refresh rules.
+- Sources: Where does the information come from? Repos, docs, canvas objects, chat, databases, or other authorized tools.
+- Structure: How is the information organized? Frames, links, metadata, chunking, and relationships that preserve meaning.
+- Scope: What should the model consider for this task? A checkout service frame and one repo, not every file in the company.
+- Freshness: How current is the information? Code may change hourly; strategy docs weekly. Stale snapshots need clear refresh rules.
 
 ## How do you design useful context?
 
@@ -58,13 +58,13 @@ A practical pipeline usually has five stages: authorize sources, ingest or index
 
 Visual workspaces add a step: serialize selected frames, linked notes, and spatial relationships into text or structured data the model can parse. Pure document retrieval misses that layout unless you engineer for it.
 
-Then evaluate. Spot-check answers against source ground truth. If the model cites the wrong PRD section or invents a dependency, fix the retrieval and scoping rules — not only the prompt wording.
+Then evaluate. Spot-check answers against source ground truth. If the model cites the wrong PRD section or invents a dependency, fix the retrieval and scoping rules, not only the prompt wording.
 
-- Authorization — scoped tokens per source
-- Ingestion — chunking, metadata, and object linking
-- Retrieval — relevance, recency, and user selection
-- Assembly — token budgets and citation-friendly formatting
-- Evaluation — check answers against source ground truth
+- Authorization: scoped tokens per source
+- Ingestion: chunking, metadata, and object linking
+- Retrieval: relevance, recency, and user selection
+- Assembly: token budgets and citation-friendly formatting
+- Evaluation: check answers against source ground truth
 
 ## Context engineering vs prompt engineering
 
@@ -81,7 +81,7 @@ Prompt engineering designs the instruction. Context engineering designs the info
 
 Retrieval-augmented generation (RAG) is a technique for retrieving relevant information and inserting it into the model’s input. Context engineering is the broader practice of deciding what information the AI should receive, how it is structured, what is in scope, and how current it is.
 
-RAG can be one component of a context-engineering approach. It is not the whole practice. You still need source authorization, workspace structure, selection rules, freshness, and evaluation — especially when context includes a visual board, not only document chunks.
+RAG can be one component of a context-engineering approach. It is not the whole practice. You still need source authorization, workspace structure, selection rules, freshness, and evaluation, especially when context includes a visual board, not only document chunks.
 
 ```text
 RAG
@@ -137,17 +137,17 @@ Current project state
 
 Agents take actions with tools. Without curated context they guess from generic training data, call the wrong APIs, or edit the wrong files. Good context engineering reduces hallucinations and wrong tool calls by narrowing what the agent is allowed to see and act on.
 
-For software development, these principles become particularly important when working with [AI coding agents](/ai-coding-agents) — systems that plan and execute tasks best when they can see repositories, architecture, and decisions, not only isolated files.
+For software development, these principles become particularly important when working with [AI coding agents](/ai-coding-agents), systems that plan and execute tasks best when they can see repositories, architecture, and decisions, not only isolated files.
 
 ## More context is not always better
 
 Too little context means the model misses relevant information. Too much context introduces noise: similarly worded docs from different initiatives, stale notes, and unused connectors compete for attention inside a token budget.
 
-Curated context selects, structures, and scopes what matters for the task. Context boundaries matter. Connecting every source does not automatically make AI smarter — and connector sprawl often makes answers worse.
+Curated context selects, structures, and scopes what matters for the task. Context boundaries matter. Connecting every source does not automatically make AI smarter. Connector sprawl often makes answers worse.
 
-- Too little context — relevant information is missing
-- Too much context — irrelevant information introduces noise
-- Curated context — relevant information is selected, structured, and scoped
+- Too little context: relevant information is missing
+- Too much context: irrelevant information introduces noise
+- Curated context: relevant information is selected, structured, and scoped
 
 ## How Drawsy AI relates to context engineering
 
@@ -190,7 +190,7 @@ Open the canvas: https://drawsyai.com
 
 ### What is context engineering?
 
-Context engineering is the practice of designing what information an AI system sees — sources, structure, scope, and freshness — so answers stay useful and grounded.
+Context engineering is the practice of designing what information an AI system sees (sources, structure, scope, and freshness) so answers stay useful and grounded.
 
 ### How is context engineering different from prompt engineering?
 
@@ -210,4 +210,4 @@ No. Too little context misses relevant information; too much introduces noise. C
 
 ### How does Drawsy AI use project context?
 
-Drawsy AI keeps diagrams, notes, and decisions on a canvas, connects authorized sources, and lets AI agents work from that combined project context — rather than reconstructing everything inside every prompt.
+Drawsy AI keeps diagrams, notes, and decisions on a canvas, connects authorized sources, and lets AI agents work from that combined project context rather than reconstructing everything inside every prompt.

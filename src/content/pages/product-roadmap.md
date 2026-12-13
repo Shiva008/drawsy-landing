@@ -1,6 +1,6 @@
 # AI Product Roadmap Tool
 
-> Turn research, ideas, and priorities into a visual product roadmap — then keep that plan connected to evidence, tasks, and engineering. Drawsy AI helps product teams plan on an infinite canvas with AI and connected project sources.
+> Turn research, ideas, and priorities into a visual product roadmap and keep that plan connected to evidence, tasks, and engineering. Drawsy AI helps product teams plan on an infinite canvas with AI and connected project sources.
 
 ## Why product roadmaps become disconnected
 
@@ -44,7 +44,7 @@ Execution
 
 ## Plan visually
 
-A visual roadmap makes relationships obvious: what depends on what, what ships when, and which initiatives share a theme. Keep timelines, milestones, initiatives, dependencies, and user journeys editable on one canvas — not locked in a presentation export.
+A visual roadmap makes relationships obvious: what depends on what, what ships when, and which initiatives share a theme. Keep timelines, milestones, initiatives, dependencies, and user journeys editable on one canvas.
 
 - Timeline and milestone views
 - Dependencies between initiatives
@@ -53,17 +53,17 @@ A visual roadmap makes relationships obvious: what depends on what, what ships w
 
 ## Bring the evidence with the plan
 
-Connect the sources that justify the roadmap — docs, email, files, conversations, and meeting notes — so AI and teammates work from the same evidence, not a summary someone pasted once.
+Connect the sources that justify the roadmap (docs, email, files, conversations, and meeting notes) so AI and teammates work from the same evidence, not a summary someone pasted once.
 
-- Notion — PRDs, specs, and discovery notes
-- Google Drive — decks, research files, and briefs
-- Gmail — stakeholder threads tied to decisions
-- Slack — conversations that changed priorities
-- Fireflies / Read AI — meeting notes beside the plan
+- Notion: PRDs, specs, and discovery notes
+- Google Drive: decks, research files, and briefs
+- Gmail: stakeholder threads tied to decisions
+- Slack: conversations that changed priorities
+- Fireflies / Read AI: meeting notes beside the plan
 
 ## Use AI to explore and structure
 
-AI can help summarize research, group ideas into themes, spot gaps, compare priority options, and turn notes into planning artifacts. It does not automatically decide your roadmap — product judgment stays with the team.
+AI can help summarize research, group ideas into themes, spot gaps, compare priority options, and turn notes into planning artifacts. It does not automatically decide your roadmap. Product judgment stays with the team.
 
 - Summarize linked research and feedback
 - Group ideas into themes
@@ -73,7 +73,7 @@ AI can help summarize research, group ideas into themes, spot gaps, compare prio
 
 ## Move from roadmap to execution
 
-A roadmap that never reaches delivery is just a slide. Keep planning connected to how work gets done — Kanban-style boards, Jira workflows, tasks, and the engineering context that implements the plan.
+A roadmap that never reaches delivery is just a slide. Keep planning connected to how work gets done: Kanban-style boards, Jira workflows, tasks, and the engineering context that implements the plan.
 
 ```text
 Roadmap
@@ -113,7 +113,7 @@ Start free: https://drawsyai.com
 
 ### What is an AI product roadmap tool?
 
-An AI product roadmap tool helps teams turn research, ideas, and priorities into a visual plan — with AI helping structure and explore options while humans own decisions. Drawsy AI is an AI workspace used for that planning work.
+An AI product roadmap tool helps teams turn research, ideas, and priorities into a visual plan with AI helping structure and explore options while humans own decisions. Drawsy AI is an AI workspace used for that planning work.
 
 ### Can AI create a product roadmap?
 
@@ -121,7 +121,7 @@ AI can help summarize evidence, group themes, and draft planning artifacts from 
 
 ### Can I connect Jira?
 
-Roadmap planning on Drawsy AI is designed to connect to execution — including task workflows and Jira where available — so the plan does not stay stranded as a slide.
+Roadmap planning on Drawsy AI is designed to connect to execution (including task workflows and Jira where available) so the plan does not stay stranded as a slide.
 
 ### Can I use research in my roadmap?
 
@@ -133,7 +133,7 @@ Yes. Keep the roadmap connected to engineering workflows and architecture so del
 
 ### Is Drawsy AI a project management tool?
 
-No. Drawsy AI is a visual AI workspace for planning and context. It does not replace your project tracker — it connects planning artifacts to the systems and tasks around them.
+No. Drawsy AI is a visual AI workspace for planning and context. It does not replace your project tracker. It connects planning artifacts to the systems and tasks around them.
 
 ### Can I create a visual roadmap?
 

@@ -54,8 +54,8 @@ const sections: ContentSection[] = [
       "These are two documented command-line interface (CLI) examples. We build Companion and haven’t compared the tools’ performance. Check the [Companion installation options](/companion#download) for your setup."
     ],
     bullets: [
-      "[Codex CLI](https://learn.chatgpt.com/docs/codex/cli) — use it if you already run Codex from your terminal. Confirm you can sign in first.",
-      "[OpenCode](https://opencode.ai/docs/) — use it if your project already has a working OpenCode provider configuration. Check provider access before connecting."
+      "[Codex CLI](https://learn.chatgpt.com/docs/codex/cli): use it if you already run Codex from your terminal. Confirm you can sign in first.",
+      "[OpenCode](https://opencode.ai/docs/): use it if your project already has a working OpenCode provider configuration. Check provider access before connecting."
     ],
     diagram: "companion-bridge"
   },
@@ -274,7 +274,7 @@ export const localAiCodingAgentAiCanvasPost: BlogPost = {
     title: "Try the local agent + canvas workflow",
     description:
       "Keep your project on your machine. Use Drawsy AI for visual context. Connect your preferred AI harness through Companion.",
-    primaryLabel: "Download Drawsy AI Companion",
+    primaryLabel: "Download Companion",
     primaryHref: "/companion#download",
     secondaryLabel: "Open the canvas",
     secondaryHref: canvasLink,

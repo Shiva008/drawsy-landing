@@ -117,10 +117,10 @@ export const pricingPlans: PricingPlan[] = [
 
 export const compareRows = [
   { feature: "Media storage", free: "This device", pro: "10 GB cloud", pro2: "10 GB cloud", enterprise: "Custom" },
-  { feature: "Cloud sync", free: "—", pro: "✓", pro2: "✓", enterprise: "Custom" },
-  { feature: "Presentation sync", free: "—", pro: "✓", pro2: "✓", enterprise: "Custom" },
-  { feature: "Kanban sync", free: "—", pro: "✓", pro2: "✓", enterprise: "Custom" },
+  { feature: "Cloud sync", free: "No", pro: "✓", pro2: "✓", enterprise: "Custom" },
+  { feature: "Presentation sync", free: "No", pro: "✓", pro2: "✓", enterprise: "Custom" },
+  { feature: "Kanban sync", free: "No", pro: "✓", pro2: "✓", enterprise: "Custom" },
   { feature: "Kanban invitations", free: "Local import", pro: "Live boards", pro2: "Live boards", enterprise: "Custom" },
-  { feature: "Cloud comments", free: "—", pro: "✓", pro2: "✓", enterprise: "Custom" },
-  { feature: "Cloud Workspace", free: "—", pro: "—", pro2: "100 hrs / month", enterprise: "Custom" },
+  { feature: "Cloud comments", free: "No", pro: "✓", pro2: "✓", enterprise: "Custom" },
+  { feature: "Cloud Workspace", free: "No", pro: "No", pro2: "100 hrs / month", enterprise: "Custom" },
 ] as const;

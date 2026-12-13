@@ -114,7 +114,7 @@ export function VerifyEmailPanel({
           className="btn-drawsy-cta"
           onClick={handleRefresh}
         >
-          {busy ? "Checking…" : "I've verified — continue"}
+          {busy ? "Checking…" : "Continue after verification"}
         </button>
         <button
           type="button"

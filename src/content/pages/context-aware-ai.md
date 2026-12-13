@@ -12,7 +12,7 @@ Context-aware AI focuses on how an AI system uses relevant context when respondi
 
 ## Context-aware AI vs ordinary AI
 
-Without project context, the model mainly sees your prompt and whatever conversation history is present. With relevant context, it can also see authorized project information — and still may be wrong. Context improves grounding; it does not guarantee correctness.
+Without project context, the model mainly sees your prompt and whatever conversation history is present. With relevant context, it can also see authorized project information and still may be wrong. Context improves grounding; it does not guarantee correctness.
 
 ```text
 Without project context
@@ -43,11 +43,11 @@ Context-aware response
 
 Different systems expose different layers. A useful taxonomy looks like this:
 
-- User context — preferences, goals, and standing instructions
-- Task context — what you are trying to accomplish right now
-- Project context — architecture, requirements, decisions, and documents
-- Tool context — information retrieved from connected systems you authorize
-- Workspace context — what is currently represented on the canvas or board
+- User context: preferences, goals, and standing instructions
+- Task context: what you are trying to accomplish right now
+- Project context: architecture, requirements, decisions, and documents
+- Tool context: information retrieved from connected systems you authorize
+- Workspace context: what is currently represented on the canvas or board
 
 ## Context-aware AI vs RAG
 
@@ -57,9 +57,9 @@ They are not the same thing. A system can retrieve documents and still ignore th
 
 ## Context-aware AI vs chatbots
 
-A chatbot interface answers through conversation. That alone does not decide whether the system is context-aware. A chatbot can also be context-aware — the distinction is not the chat UI itself; it is whether the system can appropriately use relevant external or environmental context.
+A chatbot interface answers through conversation. That alone does not decide whether the system is context-aware. A chatbot can also be context-aware. The distinction is not the chat UI itself; it is whether the system can appropriately use relevant external or environmental context.
 
-A typical chat session may rely on the conversation and whatever you paste in. A context-aware system can additionally incorporate project state, documents, code, workspace content, and connected tools — when those sources are authorized and in scope.
+A typical chat session may rely on the conversation and whatever you paste in. A context-aware system can additionally incorporate project state, documents, code, workspace content, and connected tools when those sources are authorized and in scope.
 
 ```text
 Typical chat context
@@ -76,9 +76,9 @@ Context-aware system (may also include)
 
 ## Example: planning a new service
 
-Ask a generic model: “Design an API for a notification service.” It can produce a plausible architecture from public patterns — naming conventions, queue choices, and endpoint shapes that may not match your stack.
+Ask a generic model: “Design an API for a notification service.” It can produce a plausible architecture from public patterns: naming conventions, queue choices, and endpoint shapes that may not match your stack.
 
-With project context — existing architecture, current API conventions, database constraints, product requirements, and open decisions — the same request can stay inside those boundaries: reuse patterns your team already uses, surface conflicts with known constraints, and call out decisions that are still unresolved.
+With project context (existing architecture, current API conventions, database constraints, product requirements, and open decisions) the same request can stay inside those boundaries: reuse patterns your team already uses, surface conflicts with known constraints, and call out decisions that are still unresolved.
 
 The difference is behavior under constraints, not a longer marketing claim about “smarter AI.”
 
@@ -100,7 +100,7 @@ Response shaped by those constraints
 
 At query time the system typically builds a context package: selected workspace elements, metadata from linked objects, and retrieved passages from connectors. Prompt policies tell the model to prefer that package, cite when possible, and admit uncertainty when context is missing.
 
-Some features add tool use — fetching a fresh file from a repo or re-querying a data source — but the principle stays the same: ground before generate. User actions shape awareness. Framing a diagram, linking a doc, or tagging a decision card tells the system what belongs in scope.
+Some features add tool use (fetching a fresh file from a repo or re-querying a data source) but the principle stays the same: ground before generate. User actions shape awareness. Framing a diagram, linking a doc, or tagging a decision card tells the system what belongs in scope.
 
 - Selection and framing on visual workspaces
 - Connector retrieval with permission checks
@@ -109,7 +109,7 @@ Some features add tool use — fetching a fresh file from a repo or re-querying 
 
 ## Context-aware does not mean context-perfect
 
-Connected sources can be incomplete. Information can be stale. Permissions and scope matter. Models can misunderstand or over-weight the wrong snippet. Humans should verify consequential outputs — especially for technical, legal, or customer-facing decisions.
+Connected sources can be incomplete. Information can be stale. Permissions and scope matter. Models can misunderstand or over-weight the wrong snippet. Humans should verify consequential outputs, especially for technical, legal, or customer-facing decisions.
 
 When AI cites your docs, errors in those docs propagate. Treat context-aware AI as an interface to project information, not an oracle.
 
@@ -119,7 +119,7 @@ When AI cites your docs, errors in those docs propagate. Treat context-aware AI 
 
 ## How Drawsy AI uses context
 
-Drawsy AI combines the visual context represented on the canvas with authorized connected sources, allowing AI and agents to work from the project information you choose to expose — rather than only a blank chat prompt.
+Drawsy AI combines the visual context represented on the canvas with authorized connected sources, allowing AI and agents to work from the project information you choose to expose rather than only a blank chat prompt.
 
 You control connectors and what stays on the board. Try a narrow workflow at https://drawsyai.com: sketch a small system, link one doc or repo, frame the diagram, ask a specific question, and check the answer against your source.
 
@@ -158,7 +158,7 @@ Open the canvas: https://drawsyai.com
 
 ### What is context-aware AI?
 
-Context-aware AI is AI that uses relevant information about the task, user, project, or environment when generating a response or taking an action — not only a blank prompt.
+Context-aware AI is AI that uses relevant information about the task, user, project, or environment when generating a response or taking an action.
 
 ### How is context-aware AI different from a chatbot?
 
@@ -178,4 +178,4 @@ Not always. Better grounding helps when context is relevant and current, but inc
 
 ### How does Drawsy AI use context-aware AI?
 
-Drawsy AI combines canvas content with authorized connected sources so AI and agents can work from the project information you choose to expose — rather than only a blank prompt.
+Drawsy AI combines canvas content with authorized connected sources so AI and agents can work from the project information you choose to expose rather than only a blank prompt.

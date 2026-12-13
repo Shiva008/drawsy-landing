@@ -163,10 +163,10 @@ const sections: ContentSection[] = [
       "Attach the proposed diagram and the observed results to the code review. For the receipt example, include these independent checks."
     ],
     bullets: [
-      "Worker paused — checkout still confirms the order.",
-      "Worker resumed — the expected receipt reaches the test inbox.",
-      "Queue unavailable — the request remains recoverable.",
-      "Request repeated — the test inbox still contains one receipt for that order."
+      "Worker paused: checkout still confirms the order.",
+      "Worker resumed: the expected receipt reaches the test inbox.",
+      "Queue unavailable: the request remains recoverable.",
+      "Request repeated: the test inbox still contains one receipt for that order."
     ]
   },
   {

@@ -82,19 +82,20 @@ export function initSakuraRig(): () => void {
 
     var g = document.createElementNS(NS, "g");
     g.setAttribute("class", "badge"); g.style.opacity = 0;
+    // Scale only the shell on hover and drag so small logos and labels stay sharp.
     g.innerHTML =
       '<g class="b-in">' +
       '<circle class="b-glow" cy="8" r="72"/>' +
       '<circle class="b-ripple" r="' + R + '"/>' +
       '<circle class="b-face" r="' + R + '"/>' +
       '<ellipse class="b-shine" cx="-15" cy="-30" rx="21" ry="8" transform="rotate(-22 -15 -30)"/>' +
+      '</g>' +
       '<circle class="b-loop" cy="' + (-R) + '" r="3"/>' +
       '<g class="b-mark" transform="translate(0,-12)">' +
       '<text class="b-mono" y="7">' + it.name.charAt(0) + '</text>' +
       '<image class="b-logo" x="-16" y="-16" width="32" height="32" preserveAspectRatio="xMidYMid meet"/>' +
       '</g>' +
-      '<text class="b-name" y="28">' + it.name + '</text>' +
-      '</g>';
+      '<text class="b-name" y="28">' + it.name + '</text>';
     badgesEl.appendChild(g);
     var img = g.querySelector(".b-logo"), mono = g.querySelector(".b-mono");
     img.addEventListener("load", function () { mono.style.display = "none"; });

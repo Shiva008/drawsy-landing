@@ -548,7 +548,7 @@ function FragmentedChatCopyPasteDiagram() {
         ))}
       </div>
       <p className="mt-3 text-center text-[12px] text-stone-600">
-        Intelligence is not the bottleneck — the workspace around AI is.
+        The workspace can limit what AI can do.
       </p>
     </DiagramShell>
   );

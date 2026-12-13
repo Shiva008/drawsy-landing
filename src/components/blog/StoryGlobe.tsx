@@ -283,16 +283,16 @@ export function StoryGlobe({ stories }: { stories: Story[] }) {
     <header>
       <h1>Drawsy AI <span>Blog</span></h1>
       <span className="drag-hint">Scroll or drag to explore</span>
-      <a href="#archive"><LayoutGrid size={16} aria-hidden /> All stories</a>
+      <a className="drawsy-action-light" href="#archive"><LayoutGrid size={16} aria-hidden /> All stories</a>
     </header>
     <div className="atlas-tools">
-      <button type="button" className="tour" onClick={() => toggle.current()}>
+      <button type="button" className="tour drawsy-action-light" onClick={() => toggle.current()}>
         {playing ? <Pause size={16} /> : <Play size={16} />}{playing ? "Pause tour" : "Play the tour"}
       </button>
       <div className="orbit-nav">
-        <button type="button" aria-label="Previous story" onClick={() => select(-1)}><NavArrow direction="back" /></button>
+        <button type="button" className="drawsy-action-light" aria-label="Previous story" onClick={() => select(-1)}><NavArrow direction="back" /></button>
         <span aria-live={playing ? "off" : "polite"}><b>{story.coverTitle}</b> {index + 1} / {count}</span>
-        <button type="button" aria-label="Next story" onClick={() => select(1)}><NavArrow /></button>
+        <button type="button" className="drawsy-action-light" aria-label="Next story" onClick={() => select(1)}><NavArrow /></button>
       </div>
       <Link className="drawsy-action" href={"/blog/" + story.slug}>Read story <NavArrow /></Link>
     </div>

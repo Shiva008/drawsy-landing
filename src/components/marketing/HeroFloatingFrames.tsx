@@ -130,7 +130,7 @@ export function HeroFloatingFrames() {
             aria-pressed={hasPreview ? undefined : isFocused}
             aria-label={
               hasPreview ? `Preview ${shot.label}` : isFocused
-                ? `${shot.label} (in focus — click to reset)`
+                ? `${shot.label} (in focus, click to reset)`
                 : `Focus ${shot.label}`
             }
             onClick={() => {

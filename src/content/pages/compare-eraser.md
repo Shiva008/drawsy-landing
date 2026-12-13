@@ -1,6 +1,6 @@
 # Drawsy AI vs Eraser
 
-> Two tools relevant to technical architecture — different jobs for the diagram: Eraser is built for AI-assisted technical diagramming and engineering documentation; Drawsy AI is built for a broader project workspace where architecture stays connected to context, AI, coding agents, and a path toward implementation.
+> Eraser and Drawsy AI serve different architecture needs. Eraser is built for AI-assisted technical diagramming and engineering documentation; Drawsy AI is built for a broader project workspace where architecture stays connected to context, AI, coding agents, and a path toward implementation.
 
 ## Where Drawsy AI and Eraser differ
 
@@ -12,13 +12,13 @@ Eraser and Drawsy AI both matter to developers and technical teams. Their center
 
 Both can be relevant for technical diagrams, software architecture, developer workflows, documentation adjacent to systems, and AI-assisted technical work.
 
-Eraser is especially strong at turning prompts, code, and docs into structured diagrams — including cloud architecture, sequence diagrams, ERDs, and related technical visuals — with MCP and agent integrations for coding assistants.
+Eraser is especially strong at turning prompts, code, and docs into structured diagrams (including cloud architecture, sequence diagrams, ERDs, and related technical visuals) with MCP and agent integrations for coding assistants.
 
 Drawsy AI overlaps on architecture visualization and AI, then continues into connected project sources, Companion-supported coding workflows, and a canvas → agent → code → running software loop.
 
 ## Quick comparison
 
-Focus on workflow role. Both products keep adding AI and agent surfaces — so “who has AI” is not a useful differentiator.
+Focus on workflow role. Both products keep adding AI and agent surfaces, so “who has AI” is not a useful differentiator.
 
 |  | Drawsy AI | Eraser |
 | --- | --- | --- |
@@ -81,7 +81,7 @@ Choose Eraser when technical diagramming and documentation are the main job.
 
 Choose Drawsy AI when architecture is one layer inside a larger project workspace.
 
-- The canvas is part of ongoing project work — not only a diagram file
+- The canvas is part of ongoing project work, not only a diagram file
 - Architecture needs to stay connected to project context and sources
 - AI should reason over canvas + authorized project context together
 - Coding agents are part of how the team ships from the same visual layer
@@ -91,11 +91,11 @@ Choose Drawsy AI when architecture is one layer inside a larger project workspac
 
 Both can support software architecture. Do not choose based on “Eraser can’t do architecture” or “Drawsy AI can’t diagram.”
 
-If you need Drawsy AI’s full architecture story — existing systems, AWS infrastructure maps, DRAW.md, agents, and live previews — use [AI System Architecture Tool](/use-cases/system-architecture). This comparison page owns the Eraser decision; that page owns the architecture topic.
+If you need Drawsy AI’s full architecture story (existing systems, AWS infrastructure maps, DRAW.md, agents, and live previews) use [AI System Architecture Tool](/use-cases/system-architecture). This comparison page owns the Eraser decision; that page owns the architecture topic.
 
 ## Code and project context
 
-Eraser can take code, docs, and related inputs into strong technical diagrams — including referencing repositories and files as diagram inputs. That is a real strength for engineering documentation.
+Eraser can take code, docs, and related inputs into strong technical diagrams, including referencing repositories and files as diagram inputs. That is a real strength for engineering documentation.
 
 Drawsy AI connects project sources onto a shared visual workspace so architecture, decisions, and AI share [connected context](/connected-context) on the canvas:
 
@@ -111,7 +111,7 @@ Architecture
 
 ## Architecture → implementation
 
-When the next step after the diagram is building, Drawsy AI’s differentiation is continuing on the same workspace — not exporting a diagram into a disconnected coding chat.
+When the next step after the diagram is building, Drawsy AI’s differentiation is continuing on the same workspace without exporting a diagram into a disconnected coding chat.
 
 ![Architecture on a Drawsy AI canvas connected to project context toward implementation](https://app.drawsyai.com/assets/use-cases/system-architecture.jpg)
 
@@ -132,7 +132,7 @@ Live preview
 
 ## Keep architecture close to the repository
 
-DRAW.md is Drawsy AI’s bridge for keeping architecture close to the code — a repository-side document that can render into editable canvas content and stay available to coding agents.
+DRAW.md is Drawsy AI’s bridge for keeping architecture close to the code. It is a repository-side document that can render into editable canvas content and stay available to coding agents.
 
 It is a differentiator for project-connected architecture work, not a claim that Eraser lacks documentation. For the full explanation, see the DRAW.md section on [AI System Architecture Tool](/use-cases/system-architecture).
 
@@ -148,7 +148,7 @@ Coding agent
 
 ## Which should I choose?
 
-Choose Eraser if technical diagramming and engineering documentation are the primary job — especially when you want AI/MCP-driven diagram generation as the product center.
+Choose Eraser if technical diagramming and engineering documentation are the primary job, especially when you want AI/MCP-driven diagram generation as the product center.
 
 Choose Drawsy AI if your work combines architecture with project context, AI, coding agents, and a path toward implementation on one visual workspace.
 
@@ -160,7 +160,7 @@ Start free at https://drawsyai.com. Sign in at /login when you need boards to pe
 
 Drawsy AI is not claiming to be “Eraser with more AI.” Eraser’s AI diagramming, cloud architecture visuals, docs workflow, and MCP agent integrations are real.
 
-Drawsy AI is a better fit when the diagram must live inside a broader project → context → agent → software loop — and a weaker fit when you only need a focused technical diagramming/docs tool.
+Drawsy AI is a better fit when the diagram must live inside a broader project → context → agent → software loop and a weaker fit when you only need a focused technical diagramming/docs tool.
 
 Start free: https://drawsyai.com
 
@@ -168,15 +168,15 @@ Start free: https://drawsyai.com
 
 ### What is the difference between Drawsy AI and Eraser?
 
-Eraser centers on technical diagrams and documentation — prompt-to-diagram, diagram-as-code, architecture visuals, and agent integrations that generate or update diagrams. Drawsy AI centers on a visual project workspace: architecture sits beside connected project context, AI, coding agents, and a path toward running software.
+Eraser centers on technical diagrams and documentation: prompt-to-diagram, diagram-as-code, architecture visuals, and agent integrations that generate or update diagrams. Drawsy AI centers on a visual project workspace: architecture sits beside connected project context, AI, coding agents, and a path toward running software.
 
 ### Is Drawsy AI an Eraser alternative?
 
-Yes, when you need more than a focused diagramming/docs workflow — especially if architecture must stay tied to project sources, agents, and implementation. If your primary job is producing and maintaining technical diagrams and docs, Eraser may still be the better fit.
+Yes, when you need more than a focused diagramming/docs workflow, especially if architecture must stay tied to project sources, agents, and implementation. If your primary job is producing and maintaining technical diagrams and docs, Eraser may still be the better fit.
 
 ### Does Eraser support AI and coding agents?
 
-Yes. Eraser offers AI diagram generation and editing, and MCP / agent integrations so coding agents can create and update diagrams in an Eraser workspace. Drawsy AI also works with AI and coding agents — the difference is Drawsy AI’s center of gravity around canvas + project context + implementation, not exclusive ownership of diagram AI.
+Yes. Eraser offers AI diagram generation and editing, and MCP / agent integrations so coding agents can create and update diagrams in an Eraser workspace. Drawsy AI also works with AI and coding agents. The difference is Drawsy AI’s center of gravity around canvas + project context + implementation, not exclusive ownership of diagram AI.
 
 ### Which is better for software architecture?
 
@@ -184,11 +184,11 @@ Both can support architecture work. Eraser is strong when the deliverable is a t
 
 ### Can Drawsy AI visualize AWS or cloud infrastructure?
 
-Yes — as part of the system architecture workspace, with AWS resource context brought onto an editable canvas. Eraser also has strong cloud architecture diagramming. Choose based on whether you need a focused diagramming tool or a broader project workspace.
+Yes as part of the system architecture workspace, with AWS resource context brought onto an editable canvas. Eraser also has strong cloud architecture diagramming. Choose based on whether you need a focused diagramming tool or a broader project workspace.
 
 ### What is DRAW.md in Drawsy AI?
 
-DRAW.md keeps architecture close to the repository — a project document that can render into editable canvas content and stay available to coding agents. It is detailed on the system architecture page rather than fully restated here.
+DRAW.md keeps architecture close to the repository. It is a project document that can render into editable canvas content and stay available to coding agents. It is detailed on the system architecture page rather than fully restated here.
 
 ### Which should I choose: Eraser or Drawsy AI?
 

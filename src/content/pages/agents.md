@@ -1,6 +1,6 @@
 # Drawsy AI Agents
 
-> Grounded in the work — not a separate chat silo.
+> Grounded in the work.
 
 Drawsy AI Agents operate with canvas objects, connected sources and prior decisions.
 They help research, expand structure, analyze options and move work forward while staying scoped to relevant project context.

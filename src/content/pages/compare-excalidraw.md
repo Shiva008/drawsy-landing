@@ -1,6 +1,6 @@
 # Drawsy AI vs Excalidraw
 
-> Two visual tools, different jobs for the diagram: Excalidraw is built for lightweight, fast, hand-drawn diagramming; Drawsy AI is built for situations where the diagram is part of a larger project workflow — with connected sources, AI, agents, and a path toward implementation.
+> Two visual tools, different jobs for the diagram: Excalidraw is built for lightweight, fast, hand-drawn diagramming; Drawsy AI is built for situations where the diagram is part of a larger project workflow with connected sources, AI, agents, and a path toward implementation.
 
 ## Quick comparison
 
@@ -21,7 +21,7 @@ The central question is not “which canvas has more features.” It is: do you 
 
 Both put ideas on an infinite canvas quickly. Both work well for technical sketches, system maps, and visual explanation. Both support collaborative editing in their ecosystems.
 
-Excalidraw’s strength is staying light: open, sketch, share — with a hand-drawn feel that lowers the cost of thinking out loud. Drawsy AI keeps a visual-first surface while organizing the diagram as part of ongoing project work.
+Excalidraw’s strength is staying light: open, sketch, share with a hand-drawn feel that lowers the cost of thinking out loud. Drawsy AI keeps a visual-first surface while organizing the diagram as part of ongoing project work.
 
 ## The diagram has a different role
 
@@ -64,7 +64,7 @@ Choose Excalidraw when simplicity is the point.
 - You want to sketch something quickly and move on
 - You prefer a hand-drawn visual style that stays low-friction
 - You need a lightweight diagramming experience without a broader project workspace
-- The diagram is the deliverable — not a hub for ongoing project context
+- The diagram is the deliverable, not a hub for ongoing project context
 - You want open-source / minimal-setup diagramming for personal or ephemeral work
 
 ## Drawsy AI is better when…
@@ -80,17 +80,17 @@ Choose Drawsy AI when the sketch has to stay connected to the work around it.
 
 ## For developers: diagrams or development context?
 
-Excalidraw is excellent when the primary task is drawing — a quick service map, a whiteboard sketch in a meeting, a diagram for a PR or doc.
+Excalidraw is excellent when the primary task is drawing: a quick service map, a whiteboard sketch in a meeting, a diagram for a PR or doc.
 
 Drawsy AI is designed for situations where the diagram is one artifact inside a larger technical workflow: repository context, requirements, infrastructure, agents, and implementation sitting around the same visual layer.
 
-If you are evaluating an Excalidraw alternative for developers or architecture work, start with [AI System Architecture Tool](/use-cases/system-architecture) and [An AI Workspace for Developers](/use-cases/developers) — those pages own the workflow depth; this page owns the comparison.
+If you are evaluating an Excalidraw alternative for developers or architecture work, start with [AI System Architecture Tool](/use-cases/system-architecture) and [An AI Workspace for Developers](/use-cases/developers).
 
 ## From diagram to implementation
 
-When a sketch becomes the living map of a system, Drawsy AI’s role is to keep that map inside the development loop — not only to export a prettier PNG.
+When a sketch becomes the living map of a system, Drawsy AI’s role is to keep that map inside the development loop beyond exporting a prettier PNG.
 
-![Architecture and project context on a Drawsy AI canvas — from diagram toward implementation](https://app.drawsyai.com/assets/use-cases/system-architecture.jpg)
+![Architecture and project context on a Drawsy AI canvas from diagram toward implementation](https://app.drawsyai.com/assets/use-cases/system-architecture.jpg)
 
 ```text
 Diagram
@@ -116,13 +116,13 @@ Excalidraw’s product line includes generative features such as text-to-diagram
 
 Choose based on center of gravity: Excalidraw optimizes for diagram generation and lightweight visual work; Drawsy AI optimizes for diagrams that stay tied to project context and development workflows.
 
-For the broader canvas category — not this comparison — see [What is an AI canvas?](/ai-canvas).
+For the broader canvas category, see [What is an AI canvas?](/ai-canvas).
 
 ## Context and connected sources
 
 Excalidraw workflows are primarily about the scene you draw and share. That is enough for many technical communication jobs.
 
-Drawsy AI adds connected project sources beside the canvas so [connected context](/connected-context) can inform questions, plans, and agent work — useful when the diagram must stay honest to the repo, docs, and decisions around it.
+Drawsy AI adds connected project sources beside the canvas so [connected context](/connected-context) can inform questions, plans, and agent work. This is useful when the diagram must stay honest to the repo, docs, and decisions around it.
 
 Learn the practice behind that approach in [context engineering](/context-engineering) and [AI coding agents](/ai-coding-agents) when the next step is implementation.
 
@@ -130,7 +130,7 @@ Learn the practice behind that approach in [context engineering](/context-engine
 
 Keep Excalidraw when you want maximum simplicity: a quick sketch, a hand-drawn illustration, a lightweight embed, or a diagram that does not need a project workspace wrapped around it.
 
-Drawsy AI is not trying to replace every fast Excalidraw habit. It is the better primary tool when visual work must compound into durable technical context — and a weaker fit when you only need to draw and share.
+Drawsy AI is not trying to replace every fast Excalidraw habit. It is the better primary tool when visual work must compound into durable technical context and a weaker fit when you only need to draw and share.
 
 ## Using both
 
@@ -140,9 +140,9 @@ Start free at https://drawsyai.com. Rebuild the diagrams that need to persist, c
 
 ## What Drawsy AI is not claiming
 
-Drawsy AI is not claiming Excalidraw lacks AI, MCP, collaboration, or diagram generation. Those capabilities exist in Excalidraw’s product line — especially on Excalidraw+.
+Drawsy AI is not claiming Excalidraw lacks AI, MCP, collaboration, or diagram generation. Those capabilities exist in Excalidraw’s product line, especially on Excalidraw+.
 
-Drawsy AI is a better fit when the diagram must live inside a project → context → agent → software loop — and a weaker fit when you only need fast, lightweight sketching.
+Drawsy AI is a better fit when the diagram must live inside a project → context → agent → software loop and a weaker fit when you only need fast, lightweight sketching.
 
 Start free: https://drawsyai.com
 
@@ -154,7 +154,7 @@ Excalidraw centers on fast sketching and lightweight diagrams. Drawsy AI centers
 
 ### Is Drawsy AI an Excalidraw alternative?
 
-Yes, when you need more than a diagram file — especially for developers and teams whose architecture, research, or plans must stay linked to project context. For quick standalone sketches, Excalidraw may still be the better choice.
+Yes, when you need more than a diagram file, especially for developers and teams whose architecture, research, or plans must stay linked to project context. For quick standalone sketches, Excalidraw may still be the better choice.
 
 ### Is Excalidraw better for simple diagrams?
 
@@ -162,7 +162,7 @@ Often yes. If the primary task is drawing something quickly in a hand-drawn styl
 
 ### Can Drawsy AI be used for software architecture?
 
-Yes. Drawsy AI is used as an AI system architecture tool — mapping systems with project context, infrastructure, and a path toward agents and implementation. See the system architecture use case for that workflow.
+Yes. Drawsy AI is used as an AI system architecture tool for mapping systems with project context, infrastructure, and a path toward agents and implementation. See the system architecture use case for that workflow.
 
 ### Can developers connect project context to Drawsy AI?
 
@@ -170,7 +170,7 @@ Yes. Connectors bring authorized project sources onto the same canvas as the dia
 
 ### Can AI and coding agents work with Drawsy AI diagrams?
 
-Yes. Drawsy AI’s AI and agents can work from canvas state plus connected context, and Companion bridges supported local coding workflows. Excalidraw also offers generative AI and agent-oriented integrations in its product line — the difference is Drawsy AI’s center of gravity around project context and development workflow, not exclusive ownership of diagram AI.
+Yes. Drawsy AI’s AI and agents can work from canvas state plus connected context, and Companion bridges supported local coding workflows. Excalidraw also offers generative AI and agent-oriented integrations in its product line. The difference is Drawsy AI’s center of gravity around project context and development workflow, not exclusive ownership of diagram AI.
 
 ### Which should I use: Excalidraw or Drawsy AI?
 
