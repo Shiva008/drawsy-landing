@@ -264,6 +264,10 @@ html.is-site-intro .site-intro {
 
 ::selection {
   background: color-mix(in srgb, var(--theme-primary) 28%, white);
+  /* Gradient lettering uses transparent fill, so restore ink during selection. */
+  color: var(--foreground);
+  -webkit-text-fill-color: currentColor;
+  text-shadow: none;
 }
 
 /* Pricing and account entry share the landing page's warm sky. */
@@ -2597,28 +2601,24 @@ html:has(.hero-diagram-preview[open]) {
 
 .landing-audience-cascade-card.tone-designers {
   background: var(--surface);
-  border: 1px solid var(--border-subtle);
-  color: var(--foreground);
-}
-
-.landing-audience-cascade-card.tone-designers .landing-audience-cascade-body {
-  color: var(--muted);
+  border: 1px solid rgba(22, 22, 22, 0.1);
+  color: #161616;
 }
 
 .landing-audience-cascade-card.tone-product-managers {
-  background: var(--tone-pm);
+  background: #00b038;
   border: none;
   color: var(--on-primary);
 }
 
 .landing-audience-cascade-card.tone-developers {
-  background: var(--tone-dev);
+  background: #2d6cea;
   border: none;
   color: var(--on-primary);
 }
 
 .landing-audience-cascade-card.tone-everyone {
-  background: var(--tone-everyone);
+  background: #ff7c25;
   border: none;
   color: var(--on-primary);
 }
