@@ -46,7 +46,7 @@ export function EnterpriseContact({ href, label }: { href: string; label: string
         <label>Work email<input type="email" name="email" autoComplete="email" required maxLength={254} /></label>
         <label>Organization (optional)<input name="company" autoComplete="organization" maxLength={80} /></label>
         <label>How can we help?<textarea name="message" required rows={4} maxLength={800} placeholder="Tell us about your team, seats or integration needs." /></label>
-        <button type="submit">Open email app</button>
+        <button className="drawsy-action" type="submit">Open email app</button>
         <button type="submit" value="copy">Copy message</button>
         <p role="status">{status}</p>
       </form>
