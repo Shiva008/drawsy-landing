@@ -5,9 +5,9 @@ import { getSmoothScroller } from "@/components/motion/SmoothScroll";
 import Image from "next/image";
 import Link from "next/link";
 import { LayoutGrid, Pause, Play } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import type { BlogPost } from "@/content/blog";
-import { tourCamera } from "./globeTour";
+import { tourCamera, introWeight } from "./globeTour";
 
 type Story = Pick<BlogPost, "slug" | "title" | "hero" | "coverTitle" | "category" | "readingTimeMinutes">;
 
@@ -25,13 +25,19 @@ function useGlobe(count: number) {
     const canvas = el.querySelector("canvas")!;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
-    const cards = Array.from(el.querySelectorAll<HTMLElement>(".planet"));
+    const cards = Array.from(el.querySelectorAll<HTMLElement>("a.planet"));
+    const echoes = el.querySelectorAll<HTMLElement>(".planet-echo");
+    // Each row and column shares its angles. Cache the fixed sample points.
+    const samples = Array.from({ length: 57 }, (_, i) => {
+      const angle = (i - 28) / 7 / 5.15;
+      return [Math.sin(angle * 1.22), Math.cos(angle * 1.22), Math.sin(angle * .76), Math.cos(angle * .76)];
+    });
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     let w = 0, h = 0, size = 0;
     let x = 0, y = 0, targetX = 0, targetY = 0;
     let frame = 0, last = 0, timer = 0;
     let zoom = 0;
-    let tour: { startX: number; startY: number; elapsed: number; paused: boolean } | null = null;
+    let tour: { startX: number; startY: number; offsetX: number; offsetY: number; zoom: number; elapsed: number; paused: boolean } | null = null;
     let wheelStart = 0, wheelDistance = 0, lastPageWheel = 0;
     let drag: { id: number; left: number; top: number; x: number; y: number } | null = null;
     let moved = false;
@@ -40,26 +46,26 @@ function useGlobe(count: number) {
     function paint() {
       if (!size || !ctx) return;
       const radius = size * 5.15, focus = size * 4.9;
-      const tilt = (w < 760 ? .29 : .4) * (1 - zoom);
+      const tilt = (.29 + .11 * Math.min(1, Math.max(0, (w - 640) / 240))) * (1 - zoom);
       const scale = 1 + zoom * (Math.min(.89 * w / size, .88 * h / size, 2.35) - 1);
       const c = Math.cos(tilt), s = Math.sin(tilt);
-      function project(u: number, v: number) {
-        const a = u * 1.22 / 5.15, b = v * .76 / 5.15;
-        const X = radius * Math.sin(a) * Math.cos(b);
-        const Y = radius * Math.sin(b);
-        const Z = radius * (Math.cos(a) * Math.cos(b) - 1);
-        return [X * scale, (c * Y - s * Z) * scale, (s * Y + c * Z) * scale, a, b];
-      }
       ctx.clearRect(-w/2, -h/2, w, h);
       ctx.beginPath();
+      const r = radius * scale;
       for (let k = -20; k <= 20; k++) {
         for (const vertical of [true, false]) {
           const t = k / 5 - (vertical ? x : y) % .2;
-          for (let j = -28; j <= 28; j++) {
-            const [X,Y,Z] = vertical ? project(t, j/7) : project(j/7, t);
-            const scale = focus / (focus - Z);
-            if (j === -28) ctx.moveTo(X * scale, Y * scale);
-            else ctx.lineTo(X * scale, Y * scale);
+          const angle = t * (vertical ? 1.22 : .76) / 5.15;
+          const sin = Math.sin(angle), cos = Math.cos(angle);
+          for (let j = 0; j < samples.length; j++) {
+            const sample = samples[j];
+            const X = r * (vertical ? sin * sample[3] : sample[0] * cos);
+            const Y = r * (vertical ? sample[2] : sin);
+            const Z = r * ((vertical ? cos * sample[3] : sample[1] * cos) - 1);
+            const perspective = focus / (focus - s * Y - c * Z);
+            const px = X * perspective, py = (c * Y - s * Z) * perspective;
+            if (!j) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
           }
         }
       }
@@ -69,40 +75,65 @@ function useGlobe(count: number) {
       const col = Math.round(x), row = Math.round(y);
       const center = wrap(col + 2 * row);
       setIndex(center);
-      // Keep the closest copy of each post. Fade only at the wrap seam.
+      // Crossfade the two positions at the wrap seam. Only the closer
+      // position owns a link, and only while it is clearly visible.
+      function place(card: HTMLElement, u: number, v: number, distance: number, active: boolean) {
+        const fade = Math.min(1, Math.max(0, (1.8 - distance) / .6));
+        const opacity = fade * fade * (3 - 2 * fade) * (active ? 1 : Math.max(0, 1 - zoom * 1.5));
+        card.style.visibility = opacity ? "visible" : "hidden";
+        card.style.opacity = String(opacity);
+        if (card instanceof HTMLAnchorElement && card.inert !== (opacity < .75)) {
+          card.inert = opacity < .75;
+        }
+        if (!opacity) return;
+        const a = u * 1.22 / 5.15, b = v * .76 / 5.15;
+        const X = r * Math.sin(a) * Math.cos(b);
+        const Y = r * Math.sin(b);
+        const Z = r * (Math.cos(a) * Math.cos(b) - 1);
+        const detail = zoom > 0 && active ? 2 : 1;
+        card.classList.toggle("is-detailed", detail === 2);
+        // Apply latitude, then longitude, then the camera tilt, as on the mesh.
+        card.style.transform = `translate(-50%,-50%) translate3d(${X}px,${c*Y-s*Z}px,${s*Y+c*Z}px) rotateX(${tilt}rad) rotateY(${a}rad) rotateX(${-b}rad) scale(${scale / detail})`;
+      }
       cards.forEach((card, i) => {
-        let distance = Infinity, nextDistance = Infinity, u = 0, v = 0;
-        for (let dx = -1; dx <= 1; dx++) {
-          for (let dy = -1; dy <= 1; dy++) {
+        let distance = Infinity, u = 0, v = 0;
+        let other = Infinity, ou = 0, ov = 0;
+        for (let dx = -2; dx <= 2; dx++) {
+          for (let dy = -2; dy <= 2; dy++) {
             if (wrap(center + dx + 2 * dy) !== i) continue;
             const a = col + dx - x, b = row + dy - y;
             const d = Math.abs(a) + Math.abs(b);
             if (d < distance) {
-              nextDistance = distance;
+              other = distance; ou = u; ov = v;
               distance = d; u = a; v = b;
-            } else nextDistance = Math.min(nextDistance, d);
+            } else if (d < other) {
+              other = d; ou = a; ov = b;
+            }
           }
         }
-        const [X,Y,Z,a,b] = project(u,v);
-        const opacity = Math.max(0, Math.min(1, (1.5 - distance) * 2, (nextDistance - distance) * 2)) *
-          (i === center ? 1 : Math.max(0, 1 - zoom * 1.5));
-        card.style.visibility = opacity ? "visible" : "hidden";
-        card.style.opacity = String(opacity);
-        // Rasterize the active SVG and label at full size before camera zoom.
-        const detail = zoom > 0 && i === center ? 2 : 1;
-        card.style.width = detail === 2 ? "calc(2 * var(--tile))" : "";
-        card.style.padding = detail === 2 ? "10px" : "";
-        card.style.transform = `translate(-50%,-50%) translate3d(${X}px,${Y}px,${Z}px) rotateX(${tilt-b}rad) rotateY(${a}rad) scale(${scale / detail})`;
+        place(card, u, v, distance, i === center);
+        place(echoes[i], ou, ov, other, false);
       });
+    }
+    function resetGlobe() {
+      tour = null;
+      drag = null;
+      wheelDistance = lastPageWheel = 0;
+      clearTimeout(timer);
+      timer = 0;
+      cancelAnimationFrame(frame);
+      frame = zoom = 0;
+      x = targetX = Math.round(x);
+      y = targetY = Math.round(y);
+      setPlaying(false);
     }
     const observer = new ResizeObserver(() => {
       w = el.clientWidth; h = el.clientHeight;
-      if (!w || !h) wheelDistance = 0;
-      cards[0].style.width = "";
-      size = cards[0].offsetWidth;
+      if (!w || !h) { size = 0; resetGlobe(); return; }
+      size = parseFloat(getComputedStyle(echoes[0]).width);
       const ratio = Math.min(devicePixelRatio, 1.5);
-      canvas.width = w * ratio; canvas.height = h * ratio;
-      ctx.setTransform(ratio, 0, 0, ratio, w * ratio / 2, h * ratio / 2);
+      canvas.width = Math.round(w * ratio); canvas.height = Math.round(h * ratio);
+      ctx.setTransform(canvas.width / w, 0, 0, canvas.height / h, canvas.width / 2, canvas.height / 2);
       el.style.perspective = size * 4.9 + "px";
       paint();
     });
@@ -112,12 +143,14 @@ function useGlobe(count: number) {
         tour.elapsed += Math.max(0, Math.min(64, now - last));
         last = now;
         const camera = tourCamera(tour.elapsed, count, reduced.matches);
-        const nextX = tour.startX + camera.x;
-        const nextY = tour.startY + camera.y;
-        const changed = x !== nextX || y !== nextY || zoom !== camera.zoom;
+        const weight = reduced.matches ? 0 : introWeight(tour.elapsed);
+        const nextX = tour.startX + camera.x + weight * tour.offsetX;
+        const nextY = tour.startY + camera.y + weight * tour.offsetY;
+        const nextZoom = camera.zoom + weight * tour.zoom;
+        const changed = x !== nextX || y !== nextY || zoom !== nextZoom;
         x = targetX = nextX;
         y = targetY = nextY;
-        zoom = camera.zoom;
+        zoom = nextZoom;
         if (changed) paint();
         if (camera.done) {
           tour = null;
@@ -152,7 +185,10 @@ function useGlobe(count: number) {
       if (tour && !tour.paused) return pause();
       clearTimeout(timer);
       timer = 0;
-      if (!tour) tour = { startX: Math.round(x), startY: Math.round(y), elapsed: 0, paused: false };
+      if (!tour) {
+        const startX = Math.round(x), startY = Math.round(y);
+        tour = { startX, startY, offsetX: x - startX, offsetY: y - startY, zoom, elapsed: 0, paused: false };
+      }
       tour.paused = false;
       setPlaying(true);
       follow();
@@ -293,8 +329,11 @@ export function StoryGlobe({ stories }: { stories: Story[] }) {
             <Image src={post.hero} width={1200} height={630} alt="" draggable={false} loading="eager" />
             <span><b>{post.coverTitle}</b><small>{post.readingTimeMinutes} min</small></span>
           </>;
-          return <Link key={post.slug} className="planet" data-slot={slot} href={"/blog/" + post.slug}
-            aria-label={"Read " + post.title} draggable={false}>{cover}</Link>;
+          return <Fragment key={post.slug}>
+            <Link className="planet" data-slot={slot} href={"/blog/" + post.slug}
+            aria-label={"Read " + post.title} draggable={false}>{cover}</Link>
+            <div className="planet planet-echo" inert aria-hidden="true">{cover}</div>
+          </Fragment>;
         })}
       </div>
     </div>

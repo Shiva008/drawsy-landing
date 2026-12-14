@@ -1,6 +1,19 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { tourCamera } from "../src/components/blog/globeTour.ts";
+import { introWeight, tourCamera } from "../src/components/blog/globeTour.ts";
+
+test("unfinished movement blends out within the original tour intro", () => {
+  assert.equal(introWeight(0), 1);
+  let previous = 1;
+  for (let ms = 10; ms <= 1450; ms += 10) {
+    const weight = introWeight(ms);
+    assert.ok(weight <= previous && previous - weight < .014);
+    assert.ok(tourCamera(ms, 5, false).zoom + weight <= 1);
+    previous = weight;
+  }
+  assert.equal(previous, 0);
+  assert.equal(introWeight(20000), 0);
+});
 
 test("tour focuses every story in order and returns to the initial globe", () => {
   const focused = new Set();

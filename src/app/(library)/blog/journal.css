@@ -2,7 +2,7 @@
 .journal { --edge: #ebd6c8; }
 .atlas {
   position: relative;
-  height: clamp(640px, calc(100svh - var(--landing-nav-height)), 1040px);
+  height: min(calc(100svh - var(--landing-nav-height)), 1040px);
   overflow: hidden;
   background: radial-gradient(ellipse 58% 70% at 50% 25%, #ffdfc0, #fff7ee 88%);
   isolation: isolate;
@@ -35,7 +35,7 @@
 .drag-hint { position: absolute; left: 50%; transform: translateX(-50%); color: #87431f; font-size: 14px; }
 .sphere {
   position: absolute;
-  inset: 0 0 44px;
+  inset: 0 0 clamp(44px, 314px - 30vw, 86px);
   touch-action: pinch-zoom;
   user-select: none;
   cursor: grab;
@@ -45,7 +45,7 @@
 .sphere:active { cursor: grabbing; }
 .sphere canvas, .orbit { position: absolute; inset: 0; width: 100%; height: 100%; }
 .orbit {
-  --tile: min(29cqw, 39cqh);
+  --tile: min(54cqw, max(29cqw, 390px - 20cqw), 39cqh);
   transform-style: preserve-3d;
   pointer-events: none;
 }
@@ -66,10 +66,13 @@
 .planet[data-slot="2"] { transform: translate(-50%, -50%) translate3d(0,110%,3cqh) rotateX(8deg); }
 .planet[data-slot="-1"] { transform: translate(-50%, -50%) translate3d(-121%,4%,-3cqw) rotateX(23deg) rotateY(-16deg); }
 .planet[data-slot="1"] { transform: translate(-50%, -50%) translate3d(121%,4%,-3cqw) rotateX(23deg) rotateY(16deg); }
+.planet-echo, .planet[inert] { pointer-events: none; }
+.planet-echo { visibility: hidden; }
+.planet.is-detailed { width: calc(2 * var(--tile)); padding: 10px; --detail: 2; }
 .planet img { display: block; width: 100%; height: auto; border-radius: 4% / 8%; }
 .planet > span { display: flex; justify-content: space-between; align-items: center; padding: 3cqw; line-height: 1; }
-.planet b { font-size: 6cqw; letter-spacing: -.04em; }
-.planet small { font-size: 4cqw; font-weight: 650; }
+.planet b { font-size: max(6cqw, 13px * var(--detail, 1)); letter-spacing: -.04em; }
+.planet small { font-size: max(4cqw, 10px * var(--detail, 1)); font-weight: 650; }
 .planet:is(:hover,:focus-visible) { box-shadow: 0 3px 0 #e88645, 0 16px 28px #99450e38, 0 0 0 2px #ff934e; }
 .atlas-tools {
   position: absolute;
@@ -169,11 +172,10 @@
 }
 @media (max-width: 759px) {
   .drag-hint { display: none; }
-  .orbit { --tile: min(62cqw, 37cqh); }
   .atlas header { padding: 16px 16px 32px; }
   .atlas header a { font-size: 13px; padding-inline: 9px; gap: 5px; }
   .atlas h1 { font-size: 24px; }
-  .sphere { bottom: 86px; perspective: 310vw; }
+  .sphere { perspective: 310vw; }
   .planet[data-slot="-2"] { transform: translate(-50%, -50%) translate3d(0,-116%,-11cqh) rotateX(30deg); }
   .planet[data-slot="2"] { transform: translate(-50%, -50%) translate3d(0,110%,0) rotateX(5deg); }
   .atlas-tools { grid-template-columns: 1fr 1fr; padding: 32px 14px 16px; gap: 12px; font-size: 14px; }
@@ -185,6 +187,23 @@
 }
 @media (max-width: 560px) {
   .stories { grid-template-columns: 1fr; }
+}
+@media (max-height: 704px) {
+  .atlas-tools { padding-block: 12px; }
+  .atlas header { padding-block: 12px 20px; }
+}
+@media (max-width: 759px) and (max-height: 704px) {
+  .orbit { --tile: min(54cqw, 36cqh); }
+}
+@media (max-height: 520px) {
+  .drag-hint { display: none; }
+  .planet b { font-size: 8cqw; }
+  .planet small { font-size: 6cqw; }
+}
+@media (min-width: 600px) and (max-width: 759px) and (max-height: 520px) {
+  .sphere { bottom: 54px; }
+  .atlas-tools { grid-template-columns: 1fr auto 1fr; }
+  .orbit-nav { grid-area: auto; }
 }
 @media (max-width: 460px) {
   .archive-tools label { flex: 1 1 100%; }

@@ -7,6 +7,11 @@ function ease(t: number) {
   return t * t * t * (10 + t * (6 * t - 15));
 }
 
+// Blend any unfinished manual movement into the existing intro.
+export function introWeight(ms: number) {
+  return 1 - ease(Math.min(1, Math.max(0, ms / intro)));
+}
+
 export function tourCamera(ms: number, count: number, reduced: boolean) {
   const elapsed = Math.max(0, ms - intro);
   const step = Math.floor(elapsed / (focus + travel));
