@@ -8,225 +8,146 @@ import type { BlogPost } from "../types";
 const slug = "ai-workspace-context-canvas-agents";
 const title = "AI Workspace vs. Chat: When to Use a Shared Canvas";
 const description =
-  "Compare chat and a shared AI canvas for software projects. See how teams keep requirements, diagrams and decisions together when handing work to an agent.";
+  "Decide when to keep a task in chat and when to move it to a shared canvas. Follow a duplicate order investigation from support ticket to engineering handoff.";
 
 const tldr =
-  "Use chat for a question you can answer in one conversation. Use a shared canvas when a project spans several sessions or people. For example, put the architecture diagram, the requirement and the decision behind it together so the next developer can see why the team chose that design.";
+  "Use chat for a question you can resolve in one exchange. Move to a shared canvas when someone needs to compare sources, challenge a conclusion or pick up the work later. A good test is whether a teammate can tell what remains undecided without reading the conversation.";
 
 const sections: ContentSection[] = [
   {
     id: "intro",
-    heading: "When does a chat thread stop helping?",
-    body: [
-      "Ask “Why did this order appear twice?” in chat if you have the relevant log. If support, engineering and product each hold a different clue, start a shared investigation on a canvas."
-    ]
-  },
-  {
-    id: "chat-problem",
-    heading: "What gets lost in a handoff?",
-    level: 3,
-    body: [
-      "A chat transcript records the order of the conversation. A developer taking over the duplicate order investigation needs the current theory, the evidence for it and the test that could disprove it."
+    previousIds: [
+      "chat-problem",
+      "answers-to-action",
+      "context-problem"
     ],
-    diagram: "fragmented-chat-copy"
-  },
-  {
-    id: "answers-to-action",
-    heading: "When should you bring in a coding agent?",
-    level: 3,
+    heading: "Two receipts, one customer",
     body: [
-      "Bring in an [AI coding agent](/ai-coding-agents) when you need someone to trace the request through the repository. Keep the discussion in chat if you only need an explanation of a log entry."
+      "Imagine a customer writes, “I tapped Pay once and got two receipts.” Support wants to reply quickly. A chat assistant can draft a useful first response asking for the two order numbers and the approximate time of purchase.",
+      "Then the customer sends two different order numbers. Someone needs to compare those orders with a payment record. A well-written reply can still be wrong if it implies that the customer paid twice.",
+      "This is where we’d move the investigation to a shared board. The support rep needs the customer’s words, the engineer needs the request history, and both need to see which facts are still missing."
     ]
-  },
-  {
-    id: "context-problem",
-    heading: "Which facts does the agent need?",
-    level: 3,
-    body: [
-      "Give the agent a sample request with customer details removed, the order creation code and the rule for retries. Leave unrelated tickets out so the agent can focus on the second request."
-    ]
-  },
-  {
-    id: "prompt-to-context",
-    heading: "How do you turn the question into a task?",
-    level: 3,
-    body: [
-      "Replace “Fix duplicate orders” with “Trace two attempts to submit the same cart. Show where each order is saved and identify the test that covers retries. Wait for review before editing.” This is [context engineering](/blog/context-engineering-for-ai-agents) in practice."
-    ],
-    diagram: "prompt-vs-context"
   },
   {
     id: "why-canvas",
-    heading: "What does a canvas add to chat?",
-    body: [
-      "An [AI canvas](/ai-canvas) lets you put two request timelines side by side. Draw a line from each request to the order it created. Two lines ending at different orders make the suspected duplicate easy to spot."
+    previousIds: [
+      "what-is-workspace",
+      "canvases-real",
+      "many-ways",
+      "evolution",
+      "next-gen"
     ],
-    diagram: "chat-vs-canvas"
-  },
-  {
-    id: "canvases-real",
-    heading: "How do other tools use a canvas?",
-    level: 3,
+    heading: "Chat or canvas?",
     body: [
-      "[Google’s Canvas in AI Mode](https://blog.google/products-and-platforms/products/search/ai-mode-canvas-writing-coding/) gives people a place to develop plans and code. [GitHub’s canvas guide](https://github.blog/ai-and-ml/github-copilot/how-to-build-interactive-experiences-with-canvases/) describes interactive views for work that spans several sources.",
-      "We build Drawsy AI. We chose these published examples to illustrate two uses of a canvas. We haven’t benchmarked the products against each other."
-    ]
-  },
-  {
-    id: "what-is-workspace",
-    heading: "What is an AI workspace?",
-    body: [
-      "An [AI workspace](/ai-workspace) brings project material and tools together so people can ask questions and act on the answers. A canvas is one way to arrange that material. Chat can still handle individual questions."
+      "Choose the smallest workspace that keeps the evidence in view. An [AI workspace](/ai-workspace) can include both a conversation and an [editable canvas](/ai-canvas). The difference is what the next person has to do to catch up.",
+      "In chat, a correction arrives after the original claim. On a canvas, you can put the correction beside the claim and mark the old interpretation as superseded. That extra upkeep pays off when people return to the same material."
     ],
-    diagram: "ai-workspace-layers"
+    table: {
+      headers: [
+        "Task",
+        "Start with",
+        "What to keep"
+      ],
+      rows: [
+        [
+          "Draft a reply",
+          "Chat",
+          "The reviewed message"
+        ],
+        [
+          "Compare order and payment records",
+          "Canvas",
+          "Source links and the unresolved discrepancy"
+        ],
+        [
+          "Choose a fix across teams",
+          "Canvas",
+          "The decision, owner and test"
+        ],
+        [
+          "Polish the final update",
+          "Chat",
+          "A short list of confirmed facts"
+        ]
+      ]
+    }
   },
   {
     id: "scattered-tools",
-    heading: "Which sources belong on the board?",
-    level: 3,
-    body: [
-      "Link to the current ticket and the relevant code revision. Copy only the small excerpt that explains the problem. If the ticket changes, the next developer can check the original."
+    previousIds: [
+      "progress",
+      "for-roles",
+      "missing-layer"
     ],
-    diagram: "scattered-tools"
-  },
-  {
-    id: "many-ways",
-    heading: "How should you organize the investigation?",
-    level: 3,
+    heading: "A board the next shift can use",
     body: [
-      "Group evidence by the question it answers. For the duplicate order example, give each of these three views a specific job."
+      "Give every claim a source and put the open decision at the top. For this fictional case, the decision is whether support has enough evidence to offer a refund. Keep customer details in the restricted support system. Use anonymized references on the board.",
+      "At 10:02, support links orders A and B. At 10:06, engineering finds two requests carrying the same checkout reference. The payment record is still missing. A shift change at 10:10 is a good moment to test the board. Can the next rep explain why the refund is on hold?"
     ],
-    bullets: [
-      "Timeline: compare the first submission with the retry.",
-      "System map: identify the service that writes the order.",
-      "Decision note: explain what should happen on a retry."
-    ]
-  },
-  {
-    id: "progress",
-    heading: "How do you know the board is useful?",
-    level: 3,
-    body: [
-      "Ask a teammate to find the next test without reading the transcript. If they have to ask which theory is current, mark discarded explanations and put the open question beside the evidence."
-    ],
-    diagram: "progress-not-chat"
+    table: {
+      headers: [
+        "Evidence",
+        "What it establishes",
+        "Next check"
+      ],
+      rows: [
+        [
+          "Two receipts",
+          "The customer got two messages",
+          "Support compares order numbers"
+        ],
+        [
+          "Orders A and B",
+          "Two order records exist",
+          "Engineering traces the retry"
+        ],
+        [
+          "Same checkout reference",
+          "The requests may be related",
+          "Payments checks captured amounts and transaction IDs"
+        ]
+      ]
+    }
   },
   {
     id: "then-agent",
-    heading: "Who decides what the agent can change?",
-    body: [
-      "The team decides how retries should work. Ask the agent to propose a change only after someone confirms whether a repeated request should return the original order."
+    previousIds: [
+      "prompt-to-context",
+      "local-agents",
+      "companion",
+      "files-yours",
+      "context-design"
     ],
-    diagram: "visual-dev-workflow"
-  },
-  {
-    id: "local-agents",
-    heading: "When do you need a local agent?",
-    level: 3,
+    heading: "Give the coding agent one question",
     body: [
-      "Use a local agent when the task depends on files or tests on your machine. A discussion of the customer’s expected experience can stay on the board."
-    ]
-  },
-  {
-    id: "companion",
-    heading: "How does Drawsy AI connect to a project?",
-    level: 3,
-    body: [
-      "[Drawsy AI Companion](/companion) connects the browser canvas to a selected folder and a supported coding tool on your computer. Follow the [local agent setup guide](/blog/local-ai-coding-agent-ai-canvas) to check the connection."
-    ],
-    diagram: "companion-bridge"
-  },
-  {
-    id: "files-yours",
-    heading: "What data can leave the computer?",
-    level: 3,
-    body: [
-      "A local tool can send prompts and code to a hosted model. Check the provider settings and your team’s sharing rules before including project data."
-    ]
-  },
-  {
-    id: "missing-layer",
-    heading: "How does a team share a decision?",
-    body: [
-      "Write down the expected behavior next to the evidence. In the order example, a decision might read “A retry with the same request ID returns the existing order. A new purchase gets a new ID.”"
-    ],
-    diagram: "missing-layer"
-  },
-  {
-    id: "for-roles",
-    heading: "What does each teammate contribute?",
-    level: 3,
-    body: [
-      "For a checkout investigation, assign responsibility for each open question. These roles can overlap on a small team."
-    ],
-    bullets: [
-      "Support: supply a sanitized report and the time of each attempt.",
-      "Product: distinguish an accidental retry from a second purchase.",
-      "Engineering: link the test that distinguishes those two cases."
-    ]
-  },
-  {
-    id: "next-gen",
-    heading: "Where should the agent stop?",
-    level: 3,
-    body: [
-      "Ask the agent to stop when it finds two plausible ways to identify a retry. Using a cart number could block a legitimate second order. The team needs to choose which identifier represents a single purchase."
-    ]
-  },
-  {
-    id: "evolution",
-    heading: "When should you switch back to chat?",
-    level: 3,
-    body: [
-      "Switch back to chat for a narrow follow-up such as “Which test covers a repeat request?” Save the answer on the board only if it changes the investigation."
-    ],
-    diagram: "interface-evolution"
-  },
-  {
-    id: "context-design",
-    heading: "What should survive the next session?",
-    level: 3,
-    body: [
-      "Keep the decision, a link to its test and an owner for any unresolved question. Remove outdated instructions so a returning developer can tell which behavior to preserve."
-    ]
-  },
-  {
-    id: "productivity",
-    heading: "Is the extra setup worth it?",
-    body: [
-      "Skip the board for a short question with a single source. For recurring work, try one handoff and ask the next developer which facts they still had to look up."
-    ]
-  },
-  {
-    id: "drawsy-fits",
-    heading: "How can you try this in Drawsy AI?",
-    level: 3,
-    body: [
-      "Follow the [Drawsy AI setup guide](/how-to) and put a requirement beside the diagram it affects. Add the test result under the connection it verifies."
+      "Ask the agent to trace how a retry could create a second order. Keep the payment investigation with the person who has access to the ledger. A code path can explain how a duplicate could happen, but only transaction records can establish what the customer paid.",
+      "If you use Drawsy AI, [connect a local coding agent](/blog/local-ai-coding-agent-ai-canvas) to the relevant project. Give it a small, sanitized example and a clear stopping point.",
+      "“Trace two checkout requests with the same reference through the order handler. Identify the check that prevents a second insert. Cite the file and test that cover it. If the check is missing, propose a failing test and stop before editing.”",
+      "An engineer can then compare the cited code with the version running at the time. The [six-step context guide](/blog/context-engineering-for-ai-agents) covers how to narrow an assignment like this."
     ]
   },
   {
     id: "future",
-    heading: "What should you do after the fix?",
-    level: 3,
+    previousIds: [
+      "productivity",
+      "drawsy-fits"
+    ],
+    heading: "When to go back to chat",
     body: [
-      "Link the reviewed change from the board and close the investigation. If the fix changed a service boundary, [update the architecture map in the repository](/blog/why-we-built-draw-md)."
+      "Go back to chat once the evidence supports a single message. Suppose the payments team confirms a single charge and engineering cancels the duplicate order. Support can now draft a reply from those two facts. Leave the retry bug in the issue tracker with its reproduction steps.",
+      "If the next person can work from that ticket alone, close the board. Keeping two copies of a changing decision gives the team another place to check."
     ]
   }
 ];
 
 const faqs = [
   {
-    question: "Can a saved chat be enough?",
-    answer: "Yes. If everyone can find the decision and its evidence in one short thread, keep using it."
+    question: "Would a shared chat link be enough?",
+    answer: "Yes, if the decision is easy to find and everyone has permission to see the thread. Try sending a summary and a link before creating a board."
   },
   {
-    question: "Do we have to move our tickets into Drawsy AI?",
-    answer: "No. Keep the ticket in the tool your team maintains. Link the relevant decision to it and check that reviewers can open the source."
-  },
-  {
-    question: "What if the team disagrees about the diagram?",
-    answer: "Mark the disputed connection as a question. Ask the service owner to trace a sample request before anyone uses that connection as an instruction."
+    question: "What if the team already uses a ticket tracker?",
+    answer: "Keep ownership and status in the tracker. Use a canvas temporarily when comparing evidence side by side helps resolve the ticket."
   }
 ];
 
@@ -243,9 +164,8 @@ export const aiWorkspaceContextCanvasAgentsPost: BlogPost = {
   description,
   tldr,
   publishedAt: "2026-08-23T12:00:00.000Z",
-  updatedAt: "2026-12-13T15:55:00.000Z",
+  updatedAt: "2026-12-17T11:50:47.000Z",
   authorSlug: "shivam-nimbalkar",
-  reviewedBy: "Drawsy AI engineering team",
   category: "AI Workspace",
   tags: [
     "AI Workspace",
@@ -275,14 +195,14 @@ export const aiWorkspaceContextCanvasAgentsPost: BlogPost = {
   hero: "/blog/ai-workspace-context-canvas-agents-cover.svg",
   ogImage: "/blog/ai-workspace-context-canvas-agents-cover.png",
   heroAlt: "An orange line folds into a paper plane, illustrating the move from AI chat to action.",
-  readingTimeMinutes: 6,
+  readingTimeMinutes: 4,
   featured: false,
   sections,
   faqs,
   cta: {
     title: "Map your first investigation",
     description:
-      "Bring ideas, context, tools, and AI together on one canvas and then connect local agents when you need execution.",
+      "Put a claim beside its source and give the next check an owner.",
     primaryLabel: "Start building free",
     primaryHref: canvasLink,
     secondaryLabel: "Explore Companion",
@@ -295,7 +215,7 @@ export const aiWorkspaceContextCanvasAgentsPost: BlogPost = {
   relatedPages: [
     {
       title: "What Is an AI Workspace?",
-      description: "Canonical definition of the AI workspace.",
+      description: "How an AI workspace connects tools, people and project files.",
       href: "/ai-workspace",
     },
     {

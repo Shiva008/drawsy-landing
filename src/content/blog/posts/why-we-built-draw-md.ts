@@ -8,50 +8,36 @@ import type { BlogPost } from "../types";
 const slug = "why-we-built-draw-md";
 const title = "Why We Built DRAW.md to Keep Architecture in the Repository";
 const description =
-  "See how DRAW.md keeps architecture alongside code, turns a project document into an editable canvas and gives coding agents a map of your system.";
+  "Why we put the architecture map in DRAW.md, how it fits into code review and what a developer should check when a service changes hands.";
 
 const tldr =
-  "DRAW.md is a project file that stores architecture alongside your code. Drawsy AI can render it as an editable canvas so developers and coding agents can use the same system map. When a service boundary changes, review the map with the code change to keep them aligned.";
+  "We built DRAW.md so a developer changing a service can update its architecture map in the same pull request. Drawsy AI renders the project file as an editable canvas. A coding agent working in the repository can read the same map.";
 
 const sections: ContentSection[] = [
   {
     id: "intro",
-    heading: "Why keep a diagram in the repository?",
+    previousIds: [
+      "the-drift-problem",
+      "why-separate-hurts"
+    ],
+    heading: "The arrow that sends you to the wrong service",
     body: [
-      "We built DRAW.md so a developer could review an architecture change in the same place as the code. A picture in a slide deck can still explain yesterday’s system long after a developer has changed how it works."
-    ]
-  },
-  {
-    id: "the-drift-problem",
-    heading: "How does a diagram go stale?",
-    level: 3,
-    body: [
-      "Imagine checkout used to send a receipt directly. A developer moves delivery to a queue and a worker. The old arrow from checkout to email still looks plausible, but it sends anyone investigating a late receipt to the wrong service."
-    ]
-  },
-  {
-    id: "why-separate-hurts",
-    heading: "Why does the distinction matter to an agent?",
-    level: 3,
-    body: [
-      "A coding agent following the old diagram might suggest changing checkout timeouts. Give it the current map and ask where the worker picks up a pending request. Check its answer against the code."
+      "A stale diagram can send the person debugging an incident straight to the wrong logs. Imagine a support ticket about a missing receipt. The architecture slide shows checkout calling the email provider. You open the checkout logs, find a successful order and spend the next twenty minutes looking for a mail request that checkout never made.",
+      "In this example, a background worker took over delivery two releases ago. The code review covered the new worker and its tests. The slide lived in another tool, so nobody reviewing the change saw the old arrow.",
+      "That’s the problem we wanted to solve. The moment someone moves responsibility from one service to another is also the moment they know exactly how to redraw the connection."
     ]
   },
   {
     id: "what-is-draw-md",
-    heading: "What is DRAW.md?",
-    body: [
-      "DRAW.md is Drawsy AI’s project document for storing an architecture map alongside code. Drawsy AI can render it as editable canvas content. Developers still have to check that the map describes the version they intend to ship."
-    ]
-  },
-  {
-    id: "the-loop",
-    heading: "How does the map reach the canvas and the agent?",
-    body: [
-      "Keep DRAW.md with the project and use the [Drawsy AI architecture canvas](/use-cases/system-architecture) to inspect the relationships visually. Include the relevant part of the map when you give a coding agent its task."
+    previousIds: [
+      "the-loop",
+      "each-hop"
     ],
-    pre: [
-      "Repository → DRAW.md → editable canvas → selected agent context"
+    heading: "Why put the map in the repository?",
+    body: [
+      "A file in the repository gives the map a revision. Check out the release you’re investigating and you can inspect the architecture that the team recorded for that version. A link to the latest diagram can’t tell you which version a reviewer saw.",
+      "We chose two ways to work with the same document. On the [Drawsy AI canvas](/use-cases/system-architecture), you can follow a path across services and move the pieces around. In the repository, a developer can review the file beside the implementation and point a coding agent to the relevant services.",
+      "The shared document gives a reviewer a concrete question to ask. If the worker now owns delivery, why does the map still show checkout sending email?"
     ],
     image: {
       src: "/assets/use-cases/system-architecture.jpg",
@@ -59,72 +45,51 @@ const sections: ContentSection[] = [
     }
   },
   {
-    id: "each-hop",
-    heading: "Which source should a reviewer trust?",
-    level: 3,
-    body: [
-      "Use the repository to check implementation, DRAW.md to read the intended relationships and the running system to verify behavior. If those disagree, identify the revision you’re reviewing before changing the map."
-    ]
-  },
-  {
     id: "developer-workflow",
-    heading: "What should change in a pull request?",
+    previousIds: [
+      "synced-not-magic"
+    ],
+    heading: "A small change worth reviewing",
     body: [
-      "For a project that already tracks DRAW.md, review the map whenever a change moves responsibility between services. Here’s a review example for the receipt queue. The labels describe the design and do not specify file syntax.",
-      "1. Trace a test order in the current code. Confirm which service sends the receipt.\n2. Replace the direct delivery arrow on the proposed map with a queue and worker. Label who retries a failed delivery.\n3. Review the document change beside the code. Check that every new connection has a corresponding implementation.\n4. Pause the test worker and confirm checkout still completes. If it waits for email, reopen the design review."
-    ]
-  },
-  {
-    id: "synced-not-magic",
-    heading: "Does DRAW.md update after every merge?",
-    level: 3,
-    body: [
-      "Don’t assume a merge updates the diagram. Assign a reviewer to compare the document with the merged code. If the map still shows direct delivery, correct it before passing it to an agent."
+      "For the receipt example, replace the direct call with the handoff and show where unfinished work waits. The sketch below describes the change in plain language. It isn’t DRAW.md file syntax."
+    ],
+    pre: [
+      "Before\nCheckout → email provider\n\nAfter\nCheckout → orders and pending receipt requests\nPending receipt requests → receipt worker → email provider"
     ]
   },
   {
     id: "what-it-is-not",
-    heading: "What belongs outside DRAW.md?",
+    previousIds: [
+      "architecture-as-code-adjacent"
+    ],
+    heading: "What the diagram leaves out",
     body: [
-      "Keep long explanations in the team’s decision records. Link the relevant decision from the map when someone may need to know why a connection exists. Keep deployment settings in the project’s infrastructure files."
-    ]
-  },
-  {
-    id: "architecture-as-code-adjacent",
-    heading: "Is DRAW.md architecture as code?",
-    level: 3,
-    body: [
-      "DRAW.md supports versioning architecture documentation with code. Editing the diagram alone does not provision a queue, start a worker or change what runs in production."
+      "Keep the reason for introducing a worker in an [architecture decision record](https://adr.github.io/madr/). That’s where a future maintainer can learn why the team accepted delayed receipts and which alternatives it rejected. DRAW.md shows who does the work today.",
+      "The file can drift just like any other document. A drawing of a worker can’t establish that the worker is running. During an incident, match the repository revision to the deployed release, look up a pending receipt and follow its identifier through the worker logs.",
+      "For a concrete way to test that handoff, the [architecture tutorial](/blog/from-architecture-diagram-to-running-software) walks through checkout with delivery paused."
     ]
   },
   {
     id: "who-its-for",
-    heading: "When is a separate map worth maintaining?",
+    previousIds: [
+      "related"
+    ],
+    heading: "The review rule we’d use",
     body: [
-      "Keep a map when developers regularly need to trace work across services. For a small script with one obvious path, a short project note may explain enough."
-    ]
-  },
-  {
-    id: "related",
-    heading: "How can you check your current map?",
-    body: [
-      "Pick one arrow and ask a teammate to show where it runs in the code. If the team is changing that path, follow the [diagram to running software walkthrough](/blog/from-architecture-diagram-to-running-software) to check it in a preview."
+      "Update the map when a change would send a teammate to a different place to investigate a failure. A private helper rename can usually skip that review. Moving a retry from checkout into a worker deserves it.",
+      "Try the rule on your last pull request. Give a teammate the diagram and a symptom, then ask which service they would inspect first. If they choose the wrong one, you’ve found the first arrow to fix."
     ]
   }
 ];
 
 const faqs = [
   {
-    question: "Should every refactor change DRAW.md?",
-    answer: "No. A private function rename may leave the map accurate. Review the document when ownership, dependencies or visible behavior change."
+    question: "How should we show a service that hasn’t shipped?",
+    answer: "Keep the proposal on a separate board or branch. Label its status and link the proposed change so readers can distinguish it from the deployed path."
   },
   {
-    question: "Can we keep our existing architecture decisions?",
-    answer: "Yes. Keep the reasons and alternatives in the original record. A reviewer should be able to follow the link from the map to the decision."
-  },
-  {
-    question: "What if an agent proposes a connection that the code lacks?",
-    answer: "Mark it as a proposal and ask for the relevant file or a reproducible trace. Keep the current map accurate until the change is implemented."
+    question: "What if a coding agent draws a connection I can’t find?",
+    answer: "Ask for the call site or configuration that creates the connection. If it cannot be verified, leave it out of the current map and record the open question for review."
   }
 ];
 
@@ -141,9 +106,8 @@ export const whyWeBuiltDrawMdPost: BlogPost = {
   description,
   tldr,
   publishedAt: "2026-08-27T10:00:00.000Z",
-  updatedAt: "2026-12-13T15:55:00.000Z",
+  updatedAt: "2026-12-17T11:50:47.000Z",
   authorSlug: "shivam-nimbalkar",
-  reviewedBy: "Drawsy AI engineering team",
   category: "Architecture",
   tags: [
     "DRAW.md",
@@ -174,9 +138,9 @@ export const whyWeBuiltDrawMdPost: BlogPost = {
   sections,
   faqs,
   cta: {
-    title: "Map a service change",
+    title: "Review one service boundary",
     description:
-      "Compare the current service boundary with the proposed change on a Drawsy AI canvas.",
+      "Pick a failure your team knows and follow the diagram to the service that handles it.",
     primaryLabel: "Start building free",
     primaryHref: canvasLink,
     secondaryLabel: "AI System Architecture Tool",
@@ -190,7 +154,7 @@ export const whyWeBuiltDrawMdPost: BlogPost = {
   relatedPages: [
     {
       title: "From Architecture Diagram to Running Software",
-      description: "The full Understand → Live preview workflow.",
+      description: "Trace a receipt from checkout to a background worker.",
       href: "/blog/from-architecture-diagram-to-running-software",
     },
     {

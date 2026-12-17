@@ -70,7 +70,10 @@ export default async function Article({ params }: Props) {
       {toc.map(section => {
         const Heading = section.level === 3 ? "h3" : "h2";
         return <section key={section.id}>
-          <Heading id={section.id}>{section.heading}</Heading>
+          <Heading id={section.id}>
+            {section.previousIds?.map(id => <span key={id} id={id} aria-hidden="true" />)}
+            {section.heading}
+          </Heading>
           <Markdown>{section.body.join("\n\n")}</Markdown>
           {section.image && <Image src={section.image.src} alt={section.image.alt} width={1200} height={720} sizes="(max-width: 850px) 92vw, 780px" />}
           {section.diagram && <BlogDiagram name={section.diagram} />}

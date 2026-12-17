@@ -8,215 +8,118 @@ import type { BlogPost } from "../types";
 const slug = "local-ai-coding-agent-ai-canvas";
 const title = "How to Connect a Local AI Coding Agent to Your Canvas";
 const description =
-  "Connect Codex CLI or OpenCode to your canvas with Drawsy AI Companion. Choose a project folder and learn when a local agent may send data to a model provider.";
+  "Connect Drawsy AI Companion to a local coding agent, verify folder access with a sample file and troubleshoot missing files or sign-in issues.";
 
 const tldr =
-  "Install Drawsy AI Companion and one supported coding tool, such as Codex CLI or OpenCode. Start Companion, open the canvas and choose the project folder and agent. The agent can work with local files, but a cloud model may still receive data from your project.";
+  "Install Drawsy AI Companion, start a supported coding tool and connect a local folder from your canvas. Before opening a real repository, check that the agent can read a file whose contents you haven’t given it.";
 
 const sections: ContentSection[] = [
   {
     id: "intro",
-    heading: "What do you need before connecting?",
-    body: [
-      "Start with a folder you’re allowed to share with your chosen model, a working coding tool and [Drawsy AI Companion](/companion). Use a small sample project for the first connection. Check any provider sign-in requirements before opening the canvas."
-    ]
-  },
-  {
-    id: "what-is-ai-coding-agent",
-    heading: "What does the coding agent do?",
-    level: 3,
-    body: [
-      "An [AI coding agent](/ai-coding-agents) uses tools to inspect files, propose edits or run tests. The actions it can take depend on the tools and permissions available in your session."
-    ]
-  },
-  {
-    id: "assistant-vs-agent",
-    heading: "When is an assistant enough?",
-    level: 3,
-    body: [
-      "Use a text assistant to explain a pasted function. Choose an agent with file access when you need to trace that function across several files."
-    ]
-  },
-  {
-    id: "what-is-local",
-    heading: "Which parts run locally?",
-    level: 3,
-    body: [
-      "Companion and the local coding tool run on your computer. The tool may send prompts and file contents to a remote model. Check the configuration before connecting a private repository."
+    previousIds: [
+      "what-is-ai-coding-agent",
+      "assistant-vs-agent",
+      "what-is-local",
+      "codex-and-opencode",
+      "drawsy-companion",
+      "subscription"
     ],
-    diagram: "local-agent-machine"
-  },
-  {
-    id: "codex-and-opencode",
-    heading: "Which coding tool should you use?",
+    heading: "Choose one coding tool",
     body: [
-      "Keep the supported tool that already works in your terminal. A harness is the program that connects your model to tools such as file search. One is enough.",
-      "These are two documented command-line interface (CLI) examples. We build Companion and haven’t compared the tools’ performance. Check the [Companion installation options](/companion#download) for your setup."
-    ],
-    bullets: [
-      "[Codex CLI](https://learn.chatgpt.com/docs/codex/cli): use it if you already run Codex from your terminal. Confirm you can sign in first.",
-      "[OpenCode](https://opencode.ai/docs/): use it if your project already has a working OpenCode provider configuration. Check provider access before connecting."
+      "Use a supported coding tool you can already run on your computer. The tool, sometimes called a harness, manages the agent’s session and access to files. Companion connects that tool to Drawsy AI.",
+      "If you use [Codex CLI](https://learn.chatgpt.com/docs/codex/cli), open it in a test folder and complete sign-in. If you use [OpenCode](https://opencode.ai/docs/providers/), check that your provider is configured. Either is enough. If a simple request fails in the tool itself, resolve that first.",
+      "Companion is free. Your model provider may charge for requests. Check the provider account separately from your [Drawsy AI plan](/pricing)."
     ],
     diagram: "companion-bridge"
   },
   {
-    id: "why-canvas",
-    heading: "Why connect an agent to a canvas?",
+    id: "privacy",
+    heading: "Make a disposable test folder",
     body: [
-      "Use an [AI canvas](/ai-canvas) to keep a visual requirement beside the code it affects. A developer can then check whether the agent’s proposed change matches the design."
-    ],
-    diagram: "chat-vs-canvas"
-  },
-  {
-    id: "fragmented-workflow",
-    heading: "What can get lost between tools?",
-    level: 3,
-    body: [
-      "A developer reading a checkout ticket might miss a note on the design that says “Keep the cart after a failed payment.” Include that rule in the task so the agent can identify the relevant test."
-    ],
-    diagram: "fragmented-workflow"
-  },
-  {
-    id: "visual-workflow",
-    heading: "What should go on the board?",
-    level: 3,
-    body: [
-      "Place the failed payment screen beside the expected cart state. Link the test that covers a retry. Use sample data so a reviewer can repeat the example."
-    ],
-    diagram: "visual-dev-workflow"
-  },
-  {
-    id: "drawsy-companion",
-    heading: "What does Companion connect?",
-    level: 3,
-    body: [
-      "[Drawsy AI Companion](/companion) links your browser canvas to the local project and supported coding tool. The coding tool handles the model connection. Install and configure it separately."
-    ],
-    diagram: "companion-bridge"
+      "Create an empty folder called `canvas-check`. Inside it, create a file named `README.md` and put a short, unusual phrase of your own on the first line. Save it. Keep the phrase out of the canvas and the chat.",
+      "Use harmless text. A local tool can still send selected content to a remote model. Check its permissions and provider settings before using customer data, credentials or private source code. Use permissions to enforce limits. A prompt alone cannot restrict file access."
+    ]
   },
   {
     id: "setup",
-    heading: "How to connect and verify a project",
+    previousIds: [
+      "visual-workflow",
+      "why-canvas",
+      "fragmented-workflow"
+    ],
+    heading: "Connect the folder in Drawsy AI",
     body: [
-      "Use a sample folder with a recognizable file and a coding tool that can already answer a simple question in your terminal. These steps follow the [Companion setup guide](/companion#after-install).",
-      "1. [Download Companion](/companion#download) for Windows, macOS or Linux. Check that the installer matches your operating system.\n2. Install and start Companion. Leave it running while you use the canvas.\n3. Open [Drawsy AI](https://drawsyai.com) on the same computer and sign in if prompted. Check that the canvas can connect to Companion.\n4. Choose the sample folder and your available coding agent. Confirm the project name matches the folder you selected.\n5. Ask the agent to list the top-level files without editing them. Compare its answer with the folder on disk.",
-      "If the file list is wrong, stop and check the selected folder. If no agent appears, confirm the tool starts in a fresh terminal and check that Companion is running. Retry the read-only request before allowing edits."
+      "Open [Companion downloads](/companion#download) on the computer with the test folder. Check the selected operating system and choose one installation method. For the desktop app, select Download and follow the installer. Launch Companion if it didn’t open automatically.",
+      "With Companion running, open [Drawsy AI](https://drawsyai.com), sign in if prompted and create a canvas. Connect a project and choose `canvas-check`. Confirm that the selected folder is the one containing your file. The [illustrated setup steps](/companion#after-install) show the sequence.",
+      "Use the connected agent to send the request below. If the tool asks to read a different directory or change files, stop and inspect the request."
+    ],
+    pre: [
+      "Read the first line of README.md in the connected folder.\nQuote it exactly and give the relative file path.\nIf you cannot read it, report the error. Leave the files unchanged."
     ]
   },
   {
     id: "canvas-in-practice",
-    heading: "What should you ask after verifying the connection?",
+    previousIds: [
+      "use-debugging"
+    ],
+    heading: "Verify the connection twice",
     body: [
-      "With a sample checkout project connected through Companion, ask the agent “Find the test that covers a failed payment. Tell me which file checks the cart after failure. If no test exists, say so. Leave the files unchanged.” Open the named file yourself before relying on the answer."
-    ]
+      "Compare the reply with the saved line. Now replace the line with a different phrase, save the file and ask the agent to read it again. Seeing the second phrase gives you evidence that the agent can retrieve the current contents. It tells you nothing about write access."
+    ],
+    table: {
+      headers: [
+        "Symptom",
+        "First check"
+      ],
+      rows: [
+        [
+          "No connection",
+          "Confirm Companion is running on the computer with the folder."
+        ],
+        [
+          "Sign-in error",
+          "Try a request directly in the coding tool and check the provider account."
+        ],
+        [
+          "File missing",
+          "Check the project root, file name and read permissions."
+        ],
+        [
+          "Old phrase returned",
+          "Confirm the edit is saved. Ask for a fresh read in a new session."
+        ]
+      ]
+    }
   },
   {
     id: "use-cases",
-    heading: "Six ways to use the connection",
-    body: [
-      "Choose an example that matches your immediate task. Each pairs an item on the canvas with something you can verify in the project."
-    ]
-  },
-  {
-    id: "use-architecture",
-    heading: "System architecture",
-    level: 3,
-    body: [
-      "Trace an arrow on a service diagram to the function that makes the request. Mark an unverified connection as an open question."
-    ]
-  },
-  {
-    id: "use-planning",
-    heading: "Product planning",
-    level: 3,
-    body: [
-      "Match a proposed checkout rule to an existing test. Add a task for any behavior the current tests miss."
-    ]
-  },
-  {
-    id: "use-research",
-    heading: "Research",
-    level: 3,
-    body: [
-      "Link the library documentation and ask the agent to find the installed version. Check that the documented feature exists in that version."
-    ]
-  },
-  {
-    id: "use-debugging",
-    heading: "Debugging",
-    level: 3,
-    body: [
-      "Place a sanitized error beside the steps that reproduce it. Ask the agent to locate the failing code path and confirm it with a test."
+    previousIds: [
+      "use-architecture",
+      "use-planning",
+      "use-design",
+      "use-research",
+      "use-agents",
+      "canvas-vs-chat",
+      "future",
+      "try-it"
     ],
-    diagram: "debugging-canvas"
-  },
-  {
-    id: "use-design",
-    heading: "Technical design",
-    level: 3,
+    heading: "Try a read-only task in a real project",
     body: [
-      "Compare a proposed response format with the screen that reads it. Identify the fields the screen still needs before changing the format."
-    ]
-  },
-  {
-    id: "use-agents",
-    heading: "Code review",
-    level: 3,
-    body: [
-      "Ask the agent to match each changed file to a requirement. Investigate any edit that falls outside the agreed task."
-    ],
-    diagram: "agentic-control-surface"
-  },
-  {
-    id: "privacy",
-    heading: "Does local access keep all data on the computer?",
-    body: [
-      "No. Your harness may use a hosted model or have permissions beyond the selected folder. Check what the tool can read and what the provider receives. If your team cannot approve that data flow, stay with a sample project."
-    ]
-  },
-  {
-    id: "subscription",
-    heading: "Does Companion require a paid plan?",
-    body: [
-      "You can use [Companion](/companion) with a local agent on the free Drawsy AI plan. Your agent or model provider may charge separately. Check [Drawsy AI pricing](/pricing) if you need cloud features."
-    ]
-  },
-  {
-    id: "canvas-vs-chat",
-    heading: "When is chat enough?",
-    body: [
-      "Keep a quick explanation in chat. Switch to a [shared canvas](/blog/ai-workspace-context-canvas-agents) when a reviewer needs the requirement, evidence and result together."
-    ]
-  },
-  {
-    id: "future",
-    heading: "What should stay in your editor?",
-    level: 3,
-    body: [
-      "Review the actual changes in your editor and run the project’s tests. Link the result to the decision on the board so a teammate can verify it."
-    ]
-  },
-  {
-    id: "try-it",
-    heading: "How do you move to a real project?",
-    body: [
-      "Choose an approved project folder and repeat the file check. Once the agent identifies the right project, give it [one scoped task](/blog/context-engineering-for-ai-agents) and ask for a plan."
+      "Choose an approved project and put a single expected behavior on the [canvas](/ai-canvas). For example, a designer expects a transparent background when exporting a diagram as a PNG. Put a sample export beside the expected result. View both on a dark background so an opaque white rectangle is easy to spot.",
+      "Ask the agent to trace the PNG export and identify where the background is painted. Request a file reference and a proposed test. Compare the cited branch with the exported file before authorizing an edit. If the agent finds only the on-screen renderer, ask where the export process branches off.",
+      "When the task grows, use the [context engineering guide](/blog/context-engineering-for-ai-agents) to decide which additional files and tests to include."
     ]
   }
 ];
 
 const faqs = [
   {
-    question: "What if the agent opens but cannot answer?",
-    answer: "Try a simple question directly in the terminal. If that fails too, check the tool’s account and provider configuration before changing Companion."
+    question: "Do I need to install the desktop app and the Node service?",
+    answer: "Choose one. Both provide the local connection. If you already have a working installation, try the file check before installing anything else."
   },
   {
-    question: "Can I use a different coding tool later?",
-    answer: "Yes, if Companion supports it. Configure the new tool separately and check its permissions before repeating the sample folder test."
-  },
-  {
-    question: "Do I need Cloud Workspace for this?",
-    answer: "No. Cloud Workspace runs the agent in a separate cloud environment. Use Companion when you want to work with a folder on your own computer."
+    question: "Can a teammate use my local folder by opening a shared board?",
+    answer: "A board link is insufficient for this setup. Have the teammate connect an authorized project on their own computer. Review any file excerpts on the board before sharing it."
   }
 ];
 
@@ -233,9 +136,8 @@ export const localAiCodingAgentAiCanvasPost: BlogPost = {
   description,
   tldr,
   publishedAt: "2026-08-23T10:00:00.000Z",
-  updatedAt: "2026-12-13T15:55:00.000Z",
+  updatedAt: "2026-12-17T11:50:47.000Z",
   authorSlug: "shivam-nimbalkar",
-  reviewedBy: "Drawsy AI engineering team",
   category: "AI Development",
   tags: [
     "AI Coding Agents",
@@ -266,14 +168,14 @@ export const localAiCodingAgentAiCanvasPost: BlogPost = {
   hero: "/blog/local-ai-coding-agent-ai-canvas-cover.svg",
   ogImage: "/blog/local-ai-coding-agent-ai-canvas-cover.png",
   heroAlt: "A line draws a robot with a signal running through its screen, representing a local coding agent.",
-  readingTimeMinutes: 6,
+  readingTimeMinutes: 4,
   featured: false,
   sections,
   faqs,
   cta: {
-    title: "Try the local agent + canvas workflow",
+    title: "Check your first connection",
     description:
-      "Keep your project on your machine. Use Drawsy AI for visual context. Connect your preferred AI harness through Companion.",
+      "Install Companion on the computer where you saved the sample file.",
     primaryLabel: "Download Companion",
     primaryHref: "/companion#download",
     secondaryLabel: "Open the canvas",

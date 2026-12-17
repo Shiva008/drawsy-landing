@@ -7,6 +7,8 @@ export type ContentSectionImage = {
 
 export type ContentSection = {
   id?: string;
+  /** Published fragment links retained when sections are merged. */
+  previousIds?: string[];
   heading: string;
   /** Default 2. Use 3 for subsections under an H2. */
   level?: 2 | 3;

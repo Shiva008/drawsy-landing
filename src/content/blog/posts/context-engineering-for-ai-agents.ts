@@ -4,261 +4,154 @@ import type { BlogPost } from "../types";
 const slug = "context-engineering-for-ai-agents";
 const title = "Context Engineering for AI Agents in Six Steps";
 const description =
-  "Choose the files, instructions and tools a coding agent needs. Follow six steps to scope a task, preserve decisions and check the result against tests.";
+  "Build a context brief for a coding agent in six steps. Use a pagination example to catch broken clients, missing records and duplicate results.";
 
 const tldr =
-  "Context engineering means choosing what an AI agent sees at each step of a task. Start with the change you want and the test that will prove it works. Give the agent the relevant files, constraints and decisions, then use test results to guide the next step.";
+  "Context engineering means choosing the instructions, evidence, tools and feedback an AI agent gets for a task. Start with a behavior the agent must preserve. Give it a way to check that behavior before you ask it to change the code.";
 
 const sections: ContentSection[] = [
   {
     id: "intro",
-    heading: "What can a coding agent miss?",
+    previousIds: [
+      "what-is-context-engineering",
+      "vs-prompt-engineering",
+      "why-agents",
+      "coding-agents"
+    ],
+    heading: "The pagination change that breaks an old client",
     body: [
-      "A coding agent can break a screen when it adds pagination, which divides a long list into pages. Imagine the project list used to return an array. The agent now returns an object containing that array and a page count. The screen that reads the array stops working."
+      "Imagine asking a coding agent to add pagination to a project list. The agent returns an object with a list of items and a page count. The new screen works. An older client still calls `.map()` on the response and fails because it expects an array.",
+      "You could refine the prompt with more detail about page sizes. The missing piece is a caller the agent has never seen. A link to that caller and a test for the old response shape make the compatibility requirement concrete.",
+      "Prompt engineering shapes the request. [Context engineering](/context-engineering) also covers what the agent can retrieve as it works. [Anthropic’s engineering guide](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) describes the tradeoffs in selecting that information as a task progresses."
     ]
   },
   {
-    id: "what-is-context-engineering",
-    heading: "What is context engineering?",
-    body: [
-      "[Context engineering](/context-engineering) means selecting the information and tools available to an agent as a task unfolds. [Anthropic’s engineering guide](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) explains how to choose relevant information when the model has limited space for it."
+    id: "five-layers",
+    previousIds: [
+      "agent-context-stack",
+      "layer-instructions",
+      "layer-knowledge",
+      "layer-memory",
+      "layer-tools",
+      "layer-feedback",
+      "more-isnt-better"
     ],
-    diagram: "simple-agent"
-  },
-  {
-    id: "agent-context-stack",
-    heading: "What does a project agent need to see?",
-    level: 3,
+    heading: "What belongs in the brief?",
     body: [
-      "For pagination, show the agent both ends of the request. The server decides which projects to send. The screen that displays the list determines which response shapes still work."
-    ],
-    diagram: "agent-context-stack"
-  },
-  {
-    id: "vs-prompt-engineering",
-    heading: "When should you change the prompt or the context?",
-    level: 3,
-    body: [
-      "Change the prompt when the goal is unclear. Change the context when the agent understands the goal but lacks evidence about the project. For example, the instruction “keep returning an array” belongs in the prompt. A test showing which fields the screen reads belongs in the context."
+      "Include information that changes a decision or helps the agent detect a mistake. For the project list, one production caller is more useful than a folder full of abandoned interface sketches. Keep the rest available for a specific follow-up."
     ],
     table: {
       headers: [
-        "Prompt engineering",
-        "Context engineering"
+        "Input",
+        "Example for the project list"
       ],
       rows: [
         [
-          "Ask for two pages of results",
-          "Provide the ordered sample projects"
+          "Instruction",
+          "Keep the response an array."
         ],
         [
-          "Specify the array constraint",
-          "Include the code that reads the array"
+          "Evidence",
+          "The current handler and the older client that reads the array."
         ],
         [
-          "Ask for proof of correct ordering",
-          "Supply the existing test and the latest failure"
+          "Prior decision",
+          "An unpaged request must still return every project."
+        ],
+        [
+          "Tools",
+          "Read the relevant files and run the project tests locally."
+        ],
+        [
+          "Feedback",
+          "Compare the project IDs on consecutive pages with the complete list."
         ]
       ]
     }
   },
   {
-    id: "why-agents",
-    heading: "Why does context change during a task?",
-    level: 3,
-    body: [
-      "A test failure gives [coding agents](/ai-coding-agents) new evidence. If the page renders but repeats a project, the next thing to inspect is the query’s sort order."
-    ],
-    diagram: "repo-tree"
-  },
-  {
-    id: "five-layers",
-    heading: "Five kinds of context to check",
-    body: [
-      "Use these five questions to diagnose an agent’s mistake. Each question covers a different input to the same pagination task."
-    ]
-  },
-  {
-    id: "layer-instructions",
-    heading: "1. Instructions: what must stay the same?",
-    level: 3,
-    body: [
-      "Specify the behavior the agent must preserve. For this example, give the agent these constraints before it proposes a change."
-    ],
-    pre: [
-      "Keep the project list response as an array.\nKeep the existing behavior when no page is requested.\nAdd tests for consecutive pages and the original request."
-    ]
-  },
-  {
-    id: "layer-knowledge",
-    heading: "2. Knowledge: where is the evidence?",
-    level: 3,
-    body: [
-      "Link to the project list handler and the screen that reads its result. If the documentation describes an older version, flag the difference for the owner."
-    ]
-  },
-  {
-    id: "layer-memory",
-    heading: "3. Memory: which decisions still apply?",
-    level: 3,
-    body: [
-      "Record why the team kept the array response. In this example, an older client still reads that format. Include the condition for revisiting the decision, such as retiring that client."
-    ],
-    diagram: "decision-memory"
-  },
-  {
-    id: "layer-tools",
-    heading: "4. Tools: what can the agent do?",
-    level: 3,
-    body: [
-      "Give the agent a way to read the relevant code and run the list tests. It doesn’t need access to a production database for a test with sample projects."
-    ]
-  },
-  {
-    id: "layer-feedback",
-    heading: "5. Feedback: what happened?",
-    level: 3,
-    body: [
-      "Return the failed assertion and its inputs. “Page two begins with Birch, which also ends page one” gives the agent a specific overlap to investigate."
-    ],
-    diagram: "feedback-loop"
-  },
-  {
-    id: "more-isnt-better",
-    heading: "What should you leave out?",
-    body: [
-      "Leave out information that cannot change the implementation or the test. A meeting about the color of project cards can wait. A decision about how to sort projects with identical names matters now."
-    ]
-  },
-  {
-    id: "coding-agents",
-    heading: "Where can you find a missing constraint?",
-    level: 3,
-    body: [
-      "Look at the change that introduced the current behavior. A reviewer may have recorded why the list sorts by creation time. Verify that the decision still applies before adding it to the task."
-    ],
-    diagram: "coding-agent-pipeline"
-  },
-  {
     id: "workflow",
-    heading: "How to prepare context in six steps",
+    previousIds: [
+      "architecture",
+      "ai-workspaces"
+    ],
+    heading: "Six steps for a compatible change",
     body: [
-      "Start with a development copy of a project, access to its tests and permission to inspect the client and server. This worked example uses four fictional projects in a fixed order. Substitute your project’s actual contract before making changes."
+      "Use a small, fixed dataset for the first check. In this example, a user can see four projects called Alder, Birch, Cedar and Dune. The endpoint already sorts by name. Keep the data unchanged during the test so a missing record has a clear explanation."
     ]
   },
   {
     id: "step-1",
-    heading: "Step 1. Define the acceptance test",
-    level: 3,
+    heading: "1. Define the result",
     body: [
-      "Write the expected result first. For projects Alder, Birch, Cedar and Dune, a page size of two should return Alder and Birch, then Cedar and Dune. Both responses should be arrays."
-    ]
+      "Write down what each caller should receive. With a page size of two, page one should contain Alder and Birch. Page two should contain Cedar and Dune. A request without pagination should still return an array of all four."
+    ],
+    level: 3
   },
   {
     id: "step-2",
-    heading: "Step 2. Identify the files",
-    level: 3,
+    heading: "2. Find the code that sets the rules",
     body: [
-      "Find the request handler, the query that orders projects, the client that reads the response and the existing tests. You should be able to trace one project from storage to the screen."
-    ]
+      "Trace one request from the old client to the handler and its database query. Include the existing permission filter. Applying that filter after pagination could leave a short page even when the user has more projects to see."
+    ],
+    level: 3
   },
   {
     id: "step-3",
-    heading: "Step 3. Retrieve the relevant evidence",
-    level: 3,
+    heading: "3. Resolve conflicts in the evidence",
     body: [
-      "Read the query and the client’s list loop. Give the agent the ordering rule and the fields the client uses. If two projects can share the same sort value, check how the query breaks ties."
-    ]
+      "If a design sketch shows a page count but the client expects an array, record which requirement governs this change. Here the team keeps the array and defers the count. Ask the owner before proceeding if nobody has made that decision."
+    ],
+    level: 3
   },
   {
     id: "step-4",
-    heading: "Step 4. Separate facts from instructions",
-    level: 3,
+    heading: "4. Ask for a plan before edits",
     body: [
-      "Label the observed behavior and the requested change separately. The agent should be able to tell which part of the request is negotiable."
+      "Give the agent read access to the files you identified and ask it to flag any change that would force an update to the old client.",
+      "“Read the project list handler, its query and the legacy caller. Propose optional page and page size parameters. Preserve the array, permission filter and unpaged behavior. Show where you would add tests. Stop if this requires a client change.”"
     ],
-    pre: [
-      "Fact: the client reads an array.\nConstraint: keep the array and the original unpaged request.\nTask: add optional paging and test two consecutive pages."
-    ],
-    diagram: "facts-constraints"
+    level: 3
   },
   {
     id: "step-5",
-    heading: "Step 5. Preserve the decision",
-    level: 3,
+    heading: "5. Run the old and new requests",
     body: [
-      "Write a note beside the test explaining why the response must stay compatible. A future reviewer should be able to identify the dependent client."
-    ]
+      "Review the plan, then let the agent make the scoped change in a development branch. Run the existing client test and the two page requests. Check the IDs as well as the lengths. Two pages of two items can still omit Dune."
+    ],
+    level: 3
   },
   {
     id: "step-6",
-    heading: "Step 6. Validate and report the result",
-    level: 3,
+    heading: "6. Turn a failure into a regression test",
     body: [
-      "Run the original request and both paged requests against the same four projects. Check that joining the two arrays reproduces the original list in order. If Birch appears twice, give the agent the two results and ask it to inspect where the next page starts."
-    ]
-  },
-  {
-    id: "architecture",
-    heading: "How should you reuse context?",
-    body: [
-      "Save the stable instructions and retrieve fresh results on each run. [The VS Code context guide](https://code.visualstudio.com/docs/agents/guides/context-engineering-guide) shows how to organize project guidance in an editor."
+      "Suppose the second page returns Birch and Cedar. For one-based page numbers, the offset should be `(page - 1) * pageSize`. On page two the query must skip two rows. Check the actual query before attributing the duplicate to the offset.",
+      "Now give two projects the same name. Use a unique tie-breaker such as `ORDER BY name, id`. [PostgreSQL’s documentation](https://www.postgresql.org/docs/current/queries-limit.html) explains why a limited query needs a predictable order. Keep both tests so the next change has to handle ties too."
     ],
-    diagram: "context-builder"
+    level: 3
   },
   {
     id: "evaluate",
-    heading: "How can you review the handoff?",
-    level: 3,
-    body: [
-      "Ask another developer to check the task before the agent edits files. These checks cover the pagination example."
+    previousIds: [
+      "future",
+      "takeaway"
     ],
-    bullets: [
-      "Relevance: does each file affect ordering or output?",
-      "Coverage: can the agent see both the server and the client?",
-      "Freshness: did the test run on the branch under review?",
-      "Consistency: does the contract match what the client reads?",
-      "Traceability: can a reviewer find the decision about older clients?"
-    ]
-  },
-  {
-    id: "future",
-    heading: "What if the model still changes the response?",
-    level: 3,
+    heading: "Keep the evidence that catches mistakes",
     body: [
-      "Ask the agent to explain the failing client test before proposing another patch. If it cannot find the consumer, supply the file path and pause edits until it can describe the expected shape."
-    ]
-  },
-  {
-    id: "ai-workspaces",
-    heading: "When does a shared workspace help?",
-    level: 3,
-    body: [
-      "Use an [AI workspace](/ai-workspace) when several people need the same decision and test evidence. Put the response sample beside the client requirement and link to the current test run."
-    ],
-    diagram: "workspace-flow"
-  },
-  {
-    id: "takeaway",
-    heading: "What should you try on the next task?",
-    body: [
-      "Pick one failing test. Give the agent the assertion, the code it exercises and the rule you need to preserve. Review the proposed explanation before authorizing a change."
+      "Rerun the example with one extra project the user cannot access. The visible IDs should stay the same. If they change, give the agent the failing case and the permission rule before adding more background.",
+      "Save the compatibility test in the repository. If you also use a [shared canvas](/blog/ai-workspace-context-canvas-agents), link the test beside the decision to defer the count. A future developer can then find both the reason and the executable check."
     ]
   }
 ];
 
 const faqs = [
   {
-    question: "Does passing the four-project example prove pagination is correct?",
-    answer: "No. Also test empty results, a partial last page and equal sort values. If records can change between requests, agree on how the application should handle that case."
+    question: "Will a stable sort prevent duplicates if projects change between requests?",
+    answer: "No. An insert before the current offset can move a row onto the next page. For a changing list, decide whether readers need a snapshot or a cursor and test concurrent edits separately."
   },
   {
-    question: "What if the project has no tests yet?",
-    answer: "Save a sample request and its expected response in a development environment. Compare it with the response after the change and use the example to write a regression test."
-  },
-  {
-    question: "Should the agent remember every test run?",
-    answer: "Keep the decision and a link to the relevant result. Refresh the output after a code change so old failures do not guide the next edit."
+    question: "How do I compare two versions of a brief?",
+    answer: "Use the same repository revision, model, permissions and fixtures. Run each brief in fresh sessions and compare failed checks and manual corrections across runs. A single successful run is weak evidence."
   }
 ];
 
@@ -275,9 +168,8 @@ export const contextEngineeringForAiAgentsPost: BlogPost = {
   description,
   tldr,
   publishedAt: "2026-08-13T10:00:00.000Z",
-  updatedAt: "2026-12-13T15:55:00.000Z",
+  updatedAt: "2026-12-17T11:50:47.000Z",
   authorSlug: "shivam-nimbalkar",
-  reviewedBy: "Drawsy AI engineering team",
   category: "AI Agents",
   tags: [
     "AI Agents",
@@ -304,14 +196,14 @@ export const contextEngineeringForAiAgentsPost: BlogPost = {
   hero: "/blog/context-engineering-for-ai-agents-cover.svg",
   ogImage: "/blog/context-engineering-for-ai-agents-cover.png",
   heroAlt: "A magnifying glass follows a line through a signal, illustrating context selection for AI agents.",
-  readingTimeMinutes: 6,
+  readingTimeMinutes: 5,
   featured: false,
   sections,
   faqs,
   cta: {
-    title: "See context on a visual workspace",
+    title: "Build a brief for your next change",
     description:
-      "Keep requirements, architecture, and decisions next to the work and then connect agents when you are ready.",
+      "Pair one requirement with the code that depends on it and a test that would catch a regression.",
     primaryLabel: "Start building free",
     primaryHref: canvasLink,
     secondaryLabel: "Read the local agent guide",
@@ -329,7 +221,7 @@ export const contextEngineeringForAiAgentsPost: BlogPost = {
     },
     {
       title: "What Is Context Engineering?",
-      description: "Canonical definition of context engineering as a discipline.",
+      description: "How to choose what an agent needs for a task.",
       href: "/context-engineering",
     },
     {
