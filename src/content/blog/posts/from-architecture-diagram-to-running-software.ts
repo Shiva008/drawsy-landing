@@ -54,7 +54,11 @@ const sections: ContentSection[] = [
     body: [
       "Point the [coding agent](/blog/local-ai-coding-agent-ai-canvas) to the checkout handler, order repository, mail adapter and test command. Include an existing worker if the project already has one. Ask for a plan against those files before approving a migration.",
       "“Show where the order commits today. Propose the smallest change that saves one pending receipt per order in that transaction. Reuse the existing mail adapter. Preserve the checkout response and payment logic. List the files you need to change and the tests that would fail today.”",
-      "If the plan introduces a new queue service, ask which requirement needs it. A worker reading pending database rows may be sufficient for this exercise."
+      "If the plan introduces a new queue service, ask which requirement needs it. A worker reading pending database rows may be sufficient for this exercise.",
+      "Review the proposed patch against this transaction sketch. The two inserts must use the same database connection and transaction. Force the second insert to fail and check that neither row remains."
+    ],
+    pre: [
+      "Pseudocode for checkout\n  begin transaction\n    order = save_order(cart)\n    save_pending_receipt(order.id)\n  commit or roll back both writes on error\n  return confirmation only after commit"
     ]
   },
   {
@@ -105,6 +109,15 @@ const sections: ContentSection[] = [
     ]
   },
   {
+    id: "diagram-sync",
+    heading: "Keeping the architecture diagram in sync with code",
+    body: [
+      "Review the diagram in the same pull request as the checkout change. Trace each arrow to a call or a stored record. If checkout still calls the mail provider directly, the new worker diagram is ahead of the code.",
+      "For an automated check, have your build flag changes to the checkout handler or receipt worker when the [DRAW.md file](/blog/why-we-built-draw-md#draw-md-example) hasn’t changed. Ask the reviewer to update the map or explain why the existing arrows still hold.",
+      "A file check can catch a forgotten review. It can’t redraw the system or verify an arrow. Keep the worker test in the build even when the diagram changes."
+    ]
+  },
+  {
     id: "live-preview",
     previousIds: [
       "live-preview-payoff",
@@ -146,7 +159,7 @@ export const fromArchitectureDiagramToRunningSoftwarePost: BlogPost = {
   description,
   tldr,
   publishedAt: "2026-08-27T14:00:00.000Z",
-  updatedAt: "2026-12-17T11:50:47.000Z",
+  updatedAt: "2026-12-17T16:58:12.000Z",
   authorSlug: "shivam-nimbalkar",
   category: "Architecture",
   tags: [

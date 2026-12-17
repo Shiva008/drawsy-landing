@@ -77,7 +77,7 @@ const sections: ContentSection[] = [
     ],
     heading: "Six steps for a compatible change",
     body: [
-      "Use a small, fixed dataset for the first check. In this example, a user can see four projects called Alder, Birch, Cedar and Dune. The endpoint already sorts by name. Keep the data unchanged during the test so a missing record has a clear explanation."
+      "Start with a development copy of the endpoint, the legacy client and permission to create test records. Use a small, fixed dataset for the first check. In this example, a user can see four projects called Alder, Birch, Cedar and Dune. The endpoint already sorts by name. Keep the data unchanged during the test so a missing record has a clear explanation."
     ]
   },
   {
@@ -117,7 +117,8 @@ const sections: ContentSection[] = [
     id: "step-5",
     heading: "5. Run the old and new requests",
     body: [
-      "Review the plan, then let the agent make the scoped change in a development branch. Run the existing client test and the two page requests. Check the IDs as well as the lengths. Two pages of two items can still omit Dune."
+      "Review the plan, then let the agent make the scoped change in a development branch. Run the existing client test and the two page requests. Check the IDs as well as the lengths. Two pages of two items can still omit Dune.",
+      "Repeat the test with an empty list and then with three visible projects. Expect an empty array in the first case and one item on the second page in the other. Finally, give two projects the same name across the page boundary. If their order varies, add a stable tie-breaker such as project ID and compare the IDs across both pages."
     ],
     level: 3
   },
@@ -168,7 +169,7 @@ export const contextEngineeringForAiAgentsPost: BlogPost = {
   description,
   tldr,
   publishedAt: "2026-08-13T10:00:00.000Z",
-  updatedAt: "2026-12-17T11:50:47.000Z",
+  updatedAt: "2026-12-17T16:58:12.000Z",
   authorSlug: "shivam-nimbalkar",
   category: "AI Agents",
   tags: [

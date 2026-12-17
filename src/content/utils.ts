@@ -48,7 +48,8 @@ export function sectionsToMarkdown(
     }
     if (section.pre?.length) {
       for (const block of section.pre) {
-        parts.push("```text", block.trimEnd(), "```", "");
+        const fence = block.includes("```") ? "````" : "```";
+        parts.push(fence + "text", block.trimEnd(), fence, "");
       }
     }
     if (section.table) {

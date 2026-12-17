@@ -27,6 +27,7 @@ const sections: ContentSection[] = [
     heading: "Choose one coding tool",
     body: [
       "Use a supported coding tool you can already run on your computer. The tool, sometimes called a harness, manages the agent’s session and access to files. Companion connects that tool to Drawsy AI.",
+      "On Windows, macOS or Linux, start the tool in a test project and verify that it answers a simple question. If it uses a command-line interface (CLI), run it in your terminal. Resolve any sign-in error there before connecting the canvas.",
       "If you use [Codex CLI](https://learn.chatgpt.com/docs/codex/cli), open it in a test folder and complete sign-in. If you use [OpenCode](https://opencode.ai/docs/providers/), check that your provider is configured. Either is enough. If a simple request fails in the tool itself, resolve that first.",
       "Companion is free. Your model provider may charge for requests. Check the provider account separately from your [Drawsy AI plan](/pricing)."
     ],
@@ -136,7 +137,7 @@ export const localAiCodingAgentAiCanvasPost: BlogPost = {
   description,
   tldr,
   publishedAt: "2026-08-23T10:00:00.000Z",
-  updatedAt: "2026-12-17T11:50:47.000Z",
+  updatedAt: "2026-12-17T16:58:12.000Z",
   authorSlug: "shivam-nimbalkar",
   category: "AI Development",
   tags: [

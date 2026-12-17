@@ -8,7 +8,7 @@ import type { BlogPost } from "../types";
 const slug = "why-we-built-draw-md";
 const title = "Why We Built DRAW.md to Keep Architecture in the Repository";
 const description =
-  "Why we put the architecture map in DRAW.md, how it fits into code review and what a developer should check when a service changes hands.";
+  "See a DRAW.md file with a Mermaid diagram, where it belongs in a repository and how to review the map when a worker takes over email delivery.";
 
 const tldr =
   "We built DRAW.md so a developer changing a service can update its architecture map in the same pull request. Drawsy AI renders the project file as an editable canvas. A coding agent working in the repository can read the same map.";
@@ -55,6 +55,18 @@ const sections: ContentSection[] = [
     ],
     pre: [
       "Before\nCheckout → email provider\n\nAfter\nCheckout → orders and pending receipt requests\nPending receipt requests → receipt worker → email provider"
+    ]
+  },
+  {
+    id: "draw-md-example",
+    heading: "A DRAW.md file you can try",
+    body: [
+      "Save the example below as `DRAW.md` at the root of a test project. Drawsy AI looks for a Mermaid diagram inside the Markdown file when you select the project folder. Mermaid describes the boxes and arrows in text.",
+      "Select the folder in Drawsy AI and look for the path from Checkout through the outbox and worker to the mail provider. If the diagram is missing, check the filename, the selected folder and the opening and closing backticks around the Mermaid block.",
+      "This map follows the receipt request. Checkout saves that request alongside the order in one transaction. The worker reads the pending request later. Changing an arrow in the file won’t change the running service."
+    ],
+    pre: [
+      "# Receipt delivery\n\n```mermaid\nflowchart LR\n  Checkout --> Outbox\n  Outbox --> Worker\n  Worker --> Mail[Mail provider]\n```"
     ]
   },
   {
@@ -106,7 +118,7 @@ export const whyWeBuiltDrawMdPost: BlogPost = {
   description,
   tldr,
   publishedAt: "2026-08-27T10:00:00.000Z",
-  updatedAt: "2026-12-17T11:50:47.000Z",
+  updatedAt: "2026-12-17T16:58:12.000Z",
   authorSlug: "shivam-nimbalkar",
   category: "Architecture",
   tags: [

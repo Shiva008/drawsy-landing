@@ -8,7 +8,7 @@ import type { BlogPost } from "../types";
 const slug = "ai-workspace-context-canvas-agents";
 const title = "AI Workspace vs. Chat: When to Use a Shared Canvas";
 const description =
-  "Decide when to keep a task in chat and when to move it to a shared canvas. Follow a duplicate order investigation from support ticket to engineering handoff.";
+  "Decide when to keep a task in chat and when to move it to a shared canvas. Follow a receipt issue from support through a product design review to a coding agent.";
 
 const tldr =
   "Use chat for a question you can resolve in one exchange. Move to a shared canvas when someone needs to compare sources, challenge a conclusion or pick up the work later. A good test is whether a teammate can tell what remains undecided without reading the conversation.";
@@ -71,6 +71,15 @@ const sections: ContentSection[] = [
         ]
       ]
     }
+  },
+  {
+    id: "design-handoff",
+    heading: "A shared canvas for product design reviews",
+    body: [
+      "Give the design agent the checkout screen, the customer’s report and the order status together. Ask it to sketch what the customer sees while payment is pending. Keep the original screen beside the proposal so the designer can spot exactly what changed.",
+      "Suppose the request times out. The team needs to decide whether it’s safe to show Pay again. A timeout alone doesn’t tell you whether the store accepted the order. Mark that state as unresolved until an engineer confirms how to look up the first attempt.",
+      "Hand the coding agent a test it can run in a sandbox. Delay the first response, tap Pay twice and count the orders and receipt requests separately. Two emails might still trace back to one order."
+    ]
   },
   {
     id: "scattered-tools",
@@ -164,7 +173,7 @@ export const aiWorkspaceContextCanvasAgentsPost: BlogPost = {
   description,
   tldr,
   publishedAt: "2026-08-23T12:00:00.000Z",
-  updatedAt: "2026-12-17T11:50:47.000Z",
+  updatedAt: "2026-12-17T16:58:12.000Z",
   authorSlug: "shivam-nimbalkar",
   category: "AI Workspace",
   tags: [
