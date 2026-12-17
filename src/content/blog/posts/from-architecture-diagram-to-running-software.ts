@@ -24,7 +24,7 @@ const sections: ContentSection[] = [
     ],
     heading: "Trace the wait in checkout",
     body: [
-      "Start with a development checkout and a fake mail service you can pause. In this hypothetical store, the server saves an order, asks the mail service to send a receipt and waits for a reply before showing confirmation. When mail stalls, the customer waits for an order that already exists.",
+      "Use a development checkout with a test database and a fake mail service you can pause. Keep real payments and customer addresses out of this exercise. In this hypothetical store, the server saves an order, asks the mail service to send a receipt and waits for a reply before showing confirmation. When mail stalls, the customer waits for an order that already exists.",
       "Draw the current calls on an [architecture canvas](/use-cases/system-architecture). Label each arrow with what the caller waits for. Check the handler against the drawing. If the handler already returns before sending mail, investigate the delay before adding a worker."
     ],
     pre: [
@@ -70,7 +70,7 @@ const sections: ContentSection[] = [
     ],
     heading: "Test the change with the worker stopped",
     body: [
-      "Run the checkout locally against a test database and mail stub. Stop the worker, submit one order and record the order number. Look up that same number in the database before restarting the worker. A confirmation screen alone cannot tell you whether the receipt request survived."
+      "Run each checkout test with a fresh database and a fake mail service that records attempts. The table gives expected results for this example. Stop the worker, submit one order and record the order number. Look up that same number in the database before restarting the worker. A confirmation screen alone cannot tell you whether the receipt request survived."
     ],
     table: {
       headers: [
@@ -80,11 +80,11 @@ const sections: ContentSection[] = [
       rows: [
         [
           "Worker paused",
-          "Checkout succeeds. One order and one pending receipt share the order ID."
+          "Checkout succeeds. One order and one pending receipt share the order identifier (ID)."
         ],
         [
-          "Worker restarted",
-          "The stub accepts the receipt. The worker records completion."
+          "Worker restarted after a pause",
+          "The fake service accepts the pending receipt. The worker records completion."
         ],
         [
           "Receipt write fails",
@@ -92,7 +92,7 @@ const sections: ContentSection[] = [
         ],
         [
           "Worker crashes after acceptance",
-          "A retry uses the same delivery identifier. Check the stub for duplicate sends."
+          "A retry uses the same delivery identifier. Check the fake mail service for duplicate sends."
         ]
       ]
     }
@@ -105,7 +105,7 @@ const sections: ContentSection[] = [
     heading: "A retry can still send two emails",
     body: [
       "Check what the mail provider actually guarantees. A unique row in the database prevents a second request record, but the worker can send that same row twice. If the provider supports deduplication, reuse a stable key for each attempt at the same receipt and test the provider’s retention window.",
-      "If the provider cannot identify a previous send, document the risk. Decide how to reconcile an unknown outcome before enabling automatic retries. A stub that always succeeds will hide this problem."
+      "If the provider cannot identify a previous send, document the risk. Decide how to reconcile an unknown outcome before enabling automatic retries. A fake mail service that always succeeds will hide this problem."
     ]
   },
   {
@@ -125,7 +125,7 @@ const sections: ContentSection[] = [
     ],
     heading: "Compare the preview with the order record",
     body: [
-      "Open the running checkout alongside the diagram. With mail paused, verify that the confirmation shows the saved order number and avoids promising that an email has arrived. Restart delivery and match the receipt to that number.",
+      "Compare the checkout confirmation in your test store with the saved order while the receipt worker is stopped. The screen should show the order number without promising that email has arrived. Restart the worker and match the receipt to that number. If the receipt never arrives, check the pending row before investigating the mail adapter.",
       "Attach the test results and the changed diagram to the review. If your team keeps architecture in [DRAW.md](/blog/why-we-built-draw-md), include the new worker and the retry behavior in the same change."
     ],
     image: {
@@ -159,7 +159,7 @@ export const fromArchitectureDiagramToRunningSoftwarePost: BlogPost = {
   description,
   tldr,
   publishedAt: "2026-08-27T14:00:00.000Z",
-  updatedAt: "2026-12-17T16:58:12.000Z",
+  updatedAt: "2026-12-17T17:12:30.000Z",
   authorSlug: "shivam-nimbalkar",
   category: "Architecture",
   tags: [

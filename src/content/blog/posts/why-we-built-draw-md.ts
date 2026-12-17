@@ -22,7 +22,7 @@ const sections: ContentSection[] = [
     ],
     heading: "The arrow that sends you to the wrong service",
     body: [
-      "A stale diagram can send the person debugging an incident straight to the wrong logs. Imagine a support ticket about a missing receipt. The architecture slide shows checkout calling the email provider. You open the checkout logs, find a successful order and spend the next twenty minutes looking for a mail request that checkout never made.",
+      "A stale diagram can send the person debugging an incident straight to the wrong logs. Imagine a support ticket about a missing receipt. The architecture slide shows checkout calling the email provider. The checkout logs show a successful order. You spend twenty minutes looking for a mail request that checkout never made.",
       "In this example, a background worker took over delivery two releases ago. The code review covered the new worker and its tests. The slide lived in another tool, so nobody reviewing the change saw the old arrow.",
       "That’s the problem we wanted to solve. The moment someone moves responsibility from one service to another is also the moment they know exactly how to redraw the connection."
     ]
@@ -51,7 +51,7 @@ const sections: ContentSection[] = [
     ],
     heading: "A small change worth reviewing",
     body: [
-      "For the receipt example, replace the direct call with the handoff and show where unfinished work waits. The sketch below describes the change in plain language. It isn’t DRAW.md file syntax."
+      "When a worker takes over receipt delivery, replace the arrow from checkout to the email provider in DRAW.md. Show where pending requests wait. The sketch below describes the change in plain language. It isn’t DRAW.md file syntax."
     ],
     pre: [
       "Before\nCheckout → email provider\n\nAfter\nCheckout → orders and pending receipt requests\nPending receipt requests → receipt worker → email provider"
@@ -61,7 +61,7 @@ const sections: ContentSection[] = [
     id: "draw-md-example",
     heading: "A DRAW.md file you can try",
     body: [
-      "Save the example below as `DRAW.md` at the root of a test project. Drawsy AI looks for a Mermaid diagram inside the Markdown file when you select the project folder. Mermaid describes the boxes and arrows in text.",
+      "Create an empty folder you can open as a project in Drawsy AI. Save the example below as `DRAW.md` directly inside that folder. Drawsy AI looks for a Mermaid diagram inside the Markdown file when you select the project folder. [Mermaid flowcharts](https://mermaid.js.org/syntax/flowchart.html) describe the boxes and arrows in text. Here `LR` sets the direction from left to right.",
       "Select the folder in Drawsy AI and look for the path from Checkout through the outbox and worker to the mail provider. If the diagram is missing, check the filename, the selected folder and the opening and closing backticks around the Mermaid block.",
       "This map follows the receipt request. Checkout saves that request alongside the order in one transaction. The worker reads the pending request later. Changing an arrow in the file won’t change the running service."
     ],
@@ -89,7 +89,7 @@ const sections: ContentSection[] = [
     heading: "The review rule we’d use",
     body: [
       "Update the map when a change would send a teammate to a different place to investigate a failure. A private helper rename can usually skip that review. Moving a retry from checkout into a worker deserves it.",
-      "Try the rule on your last pull request. Give a teammate the diagram and a symptom, then ask which service they would inspect first. If they choose the wrong one, you’ve found the first arrow to fix."
+      "Review your last pull request for changes in service ownership. Give a teammate the diagram and a symptom, then ask which service they would inspect first. If they choose the wrong one, you’ve found the first arrow to fix."
     ]
   }
 ];
@@ -118,7 +118,7 @@ export const whyWeBuiltDrawMdPost: BlogPost = {
   description,
   tldr,
   publishedAt: "2026-08-27T10:00:00.000Z",
-  updatedAt: "2026-12-17T16:58:12.000Z",
+  updatedAt: "2026-12-17T17:12:30.000Z",
   authorSlug: "shivam-nimbalkar",
   category: "Architecture",
   tags: [

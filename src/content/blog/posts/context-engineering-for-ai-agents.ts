@@ -20,7 +20,7 @@ const sections: ContentSection[] = [
     ],
     heading: "The pagination change that breaks an old client",
     body: [
-      "Imagine asking a coding agent to add pagination to a project list. The agent returns an object with a list of items and a page count. The new screen works. An older client still calls `.map()` on the response and fails because it expects an array.",
+      "Show the coding agent who reads the project list before asking it to split results into pages. Suppose the agent returns an object with a list of items and a page count. The new screen works. An older client still calls `.map()` on the response and fails because it expects an array.",
       "You could refine the prompt with more detail about page sizes. The missing piece is a caller the agent has never seen. A link to that caller and a test for the old response shape make the compatibility requirement concrete.",
       "Prompt engineering shapes the request. [Context engineering](/context-engineering) also covers what the agent can retrieve as it works. [Anthropic’s engineering guide](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) describes the tradeoffs in selecting that information as a task progresses."
     ]
@@ -56,7 +56,7 @@ const sections: ContentSection[] = [
         ],
         [
           "Prior decision",
-          "An unpaged request must still return every project."
+          "An unpaged request must return every project the caller can access."
         ],
         [
           "Tools",
@@ -64,7 +64,7 @@ const sections: ContentSection[] = [
         ],
         [
           "Feedback",
-          "Compare the project IDs on consecutive pages with the complete list."
+          "Compare project identifiers (IDs) across pages with the full authorized list."
         ]
       ]
     }
@@ -100,7 +100,7 @@ const sections: ContentSection[] = [
     id: "step-3",
     heading: "3. Resolve conflicts in the evidence",
     body: [
-      "If a design sketch shows a page count but the client expects an array, record which requirement governs this change. Here the team keeps the array and defers the count. Ask the owner before proceeding if nobody has made that decision."
+      "Document the response contract before editing. If a design sketch shows a page count but the client expects an array, record which requirement governs this change. Here the team keeps the array and defers the count. Ask the owner before proceeding if nobody has made that decision."
     ],
     level: 3
   },
@@ -126,7 +126,7 @@ const sections: ContentSection[] = [
     id: "step-6",
     heading: "6. Turn a failure into a regression test",
     body: [
-      "Suppose the second page returns Birch and Cedar. For one-based page numbers, the offset should be `(page - 1) * pageSize`. On page two the query must skip two rows. Check the actual query before attributing the duplicate to the offset.",
+      "Add a failing test for a repeated project. Suppose the second page returns Birch and Cedar. For one-based page numbers, the offset should be `(page - 1) * pageSize`. On page two the query must skip two rows. Check the actual query before attributing the duplicate to the offset.",
       "Now give two projects the same name. Use a unique tie-breaker such as `ORDER BY name, id`. [PostgreSQL’s documentation](https://www.postgresql.org/docs/current/queries-limit.html) explains why a limited query needs a predictable order. Keep both tests so the next change has to handle ties too."
     ],
     level: 3
@@ -139,7 +139,7 @@ const sections: ContentSection[] = [
     ],
     heading: "Keep the evidence that catches mistakes",
     body: [
-      "Rerun the example with one extra project the user cannot access. The visible IDs should stay the same. If they change, give the agent the failing case and the permission rule before adding more background.",
+      "Test the paginated project list with a hidden project sorted between Alder and Birch. Page one should still contain Alder and Birch. Compare the full set of visible IDs before and after adding the hidden project. If they change, give the agent the failing case and the permission rule before adding more background.",
       "Save the compatibility test in the repository. If you also use a [shared canvas](/blog/ai-workspace-context-canvas-agents), link the test beside the decision to defer the count. A future developer can then find both the reason and the executable check."
     ]
   }
@@ -169,7 +169,7 @@ export const contextEngineeringForAiAgentsPost: BlogPost = {
   description,
   tldr,
   publishedAt: "2026-08-13T10:00:00.000Z",
-  updatedAt: "2026-12-17T17:05:13.000Z",
+  updatedAt: "2026-12-17T17:12:30.000Z",
   authorSlug: "shivam-nimbalkar",
   category: "AI Agents",
   tags: [
