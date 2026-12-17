@@ -118,7 +118,7 @@ const sections: ContentSection[] = [
     heading: "5. Run the old and new requests",
     body: [
       "Review the plan, then let the agent make the scoped change in a development branch. Run the existing client test and the two page requests. Check the IDs as well as the lengths. Two pages of two items can still omit Dune.",
-      "Repeat the test with an empty list and then with three visible projects. Expect an empty array in the first case and one item on the second page in the other. Finally, give two projects the same name across the page boundary. If their order varies, add a stable tie-breaker such as project ID and compare the IDs across both pages."
+      "Repeat the test with an empty list and then with three visible projects. Expect an empty array in the first case and one item on the second page in the other."
     ],
     level: 3
   },
@@ -169,7 +169,7 @@ export const contextEngineeringForAiAgentsPost: BlogPost = {
   description,
   tldr,
   publishedAt: "2026-08-13T10:00:00.000Z",
-  updatedAt: "2026-12-17T16:58:12.000Z",
+  updatedAt: "2026-12-17T17:05:13.000Z",
   authorSlug: "shivam-nimbalkar",
   category: "AI Agents",
   tags: [
